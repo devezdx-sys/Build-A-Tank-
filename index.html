@@ -3107,6 +3107,20 @@ const SceneRenderer = (() => {
   function init(element) { canvas = element; ctx = canvas.getContext('2d'); }
 
   // Each part sprite is drawn once to stay light on phones.
+  let sharpness = 1.5;
+  const soften = () => { sharpness = 1; };
+  // Enemy parts are painted once, then stamped as pictures every frame.
+  const stamps = new WeakMap();
+  function stamp(it, cell, turn = 0) {
+    let s = stamps.get(it);
+    if (!s || Math.abs(s.cell - cell) > .1) stamps.set(it, s = sprite(it, cell));
+    ctx.save();
+    ctx.translate(it.x * cell, it.y * cell);
+    ctx.rotate(turn);
+    ctx.drawImage(s.c, -s.size / 2 * cell, -s.size / 2 * cell, s.size * cell, s.size * cell);
+    ctx.restore();
+  }
+
   function sprite(it, cell) {
     const size = Math.ceil((Math.hypot(...Geometry.size(it)) + 1) * cell);
     const c = document.createElement('canvas'), dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -3678,8 +3692,9 @@ const SceneRenderer = (() => {
         if (p.shape === 'barrel') {
           const own = k.guns?.find((g) => g.src === it), gun = { ...it, aim: own?.aim || 0, kick: own?.kick || 0 }, m = Weapons.pose({ body: { x: 0, y: 0, a: 0 } }, gun);
           PartRenderer.draw(ctx, gun, c * TANK_SIZE, { turn: m.turn, slide: m.slide * c * TANK_SIZE, ...(own && Weapons.look(own)) });
-        } else if (p.shape === 'wheel') PartRenderer.draw(ctx, { ...it, angle: roll / (p.h * (it.scale || 1) * TANK_SIZE / 2) * 180 / Math.PI }, c * TANK_SIZE);
-        else PartRenderer.draw(ctx, it, c * TANK_SIZE, p.shape === 'track' ? { roll: roll * c } : undefined);
+        } else if (p.shape === 'wheel') stamp(it, c * TANK_SIZE, roll / (p.h * (it.scale || 1) * TANK_SIZE / 2));
+        else if (p.shape === 'track') PartRenderer.draw(ctx, it, c * TANK_SIZE, { roll: roll * c });
+        else stamp(it, c * TANK_SIZE);
       }
       ctx.restore();
       return;
@@ -4057,7 +4072,7 @@ const SceneRenderer = (() => {
   }
 
   function draw({ cam, rig, crates, spikes = [], wrecks = [], heals = [], pools = [], sick, fires = [], lowHp, paper, paths, checkpoint, mate }) {
-    const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(sharpness, window.devicePixelRatio || 1);
     if (!W) return;
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4223,7 +4238,7 @@ const SceneRenderer = (() => {
     ctx = main;
   }
 
-  return { init, sprite, draw, preview };
+  return { soften, init, sprite, draw, preview };
 })();
 </script>
   <script>
@@ -5246,17 +5261,22 @@ const GameEngine = (() => {
   }
 
   let hudAt = 0, frames = 0, since = 0;
+  let slow = 0;
   function frame(now) {
     frames++;
     cam.cell += (cam.base * Settings.zoom - cam.cell) * .25;   // smooth zoom
     if (now - since >= 500) {
-      document.getElementById('fps').textContent = `${Math.min(999, Math.round(frames * 1000 / (now - since)))} FPS`;
+      const fps = Math.min(999, Math.round(frames * 1000 / (now - since)));
+      document.getElementById('fps').textContent = `${fps} FPS`;
+      // Two slow readings in a row: draw at normal resolution for the rest of the session.
+      slow = fps < 40 && !document.hidden ? slow + 1 : 0;
+      if (slow >= 2) SceneRenderer.soften();
       frames = 0; since = now;
     }
-    const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000));
+    let left = Math.min(.2, Math.max(0, (now - last) / 1000));
     last = now;
     Sfx.listenAt(cam.x);
-    update(dt);
+    do { const dt = Math.min(1 / 30, left); update(dt); left -= dt; } while (left > .001);
     road();
     if (co) sync(now);
     SceneRenderer.draw({ cam, rig, crates, spikes, wrecks, heals, pools, sick: poison > 0, fires, lowHp: hp < MAX_HP * .3, paper, paths: paths(), checkpoint, mate: friend() });
