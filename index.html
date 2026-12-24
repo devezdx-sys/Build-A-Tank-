@@ -231,9 +231,11 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
 
 #room > div { text-align: center; }
 #room p { margin: 0; }
-#room p:empty, #room output:empty, #room [hidden] { display: none; }
-#room output { font-size: 36px; letter-spacing: 8px; color: #e8772e; }
-#room input { box-sizing: border-box; width: 100%; padding: 6px 10px; border: 2px solid #d6b08c; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 22px; text-align: center; letter-spacing: 6px; text-transform: uppercase; }
+#room p:empty, #room [hidden] { display: none; }
+#room input { box-sizing: border-box; width: 100%; padding: 8px 10px; border: 2px solid #d6b08c; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 18px; text-align: center; }
+#room ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow-y: auto; }
+#room li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 0; text-align: left; }
+#room li button { width: auto; margin: 0; }
 #road { position: absolute; left: max(24px, env(safe-area-inset-left)); bottom: max(6px, env(safe-area-inset-bottom)); width: calc(clamp(56px, 18vh, 76px) * 2 + 26px); z-index: 1; pointer-events: none; text-align: center; white-space: nowrap; color: #fff; text-shadow: 0 1px 3px #000c; font-size: 18px; font-weight: 700; line-height: 1.1; }
 #road[hidden] { display: none; }
 #road i { display: inline-block; width: 13px; font-style: normal; }
@@ -271,10 +273,12 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
   <div id="room" class="modal" hidden><div>
     <strong>Multiplayer</strong>
     <p></p>
-    <output></output>
     <button data-create data-go>Create Room</button>
-    <input maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="Room code">
     <button data-join data-go>Join Room</button>
+    <input maxlength="16" autocomplete="off" spellcheck="false" placeholder="Room name" aria-label="Room name">
+    <button data-make data-go>Create</button>
+    <ul></ul>
+    <button data-refresh>Refresh</button>
     <button data-close>Cancel</button>
   </div></div>
   <section id="maps" hidden>
@@ -4227,7 +4231,7 @@ const SceneRenderer = (() => {
 // Does not handle buttons/DOM; that is the job of ui/TestScreen.js.
 // Two phones, one room. PeerJS only introduces them; game data then goes phone to phone.
 const Net = (() => {
-  const PREFIX = 'buildtank-coop1-', CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const PREFIX = 'buildtank-room1-', SLOTS = 10;
   let peer = null, conn = null, timer = 0;
   const on = {};
   function close() {
@@ -4242,30 +4246,48 @@ const Net = (() => {
     c.on('data', (m) => { if (conn === c) on.message?.(m); });
     c.on('close', () => { if (conn !== c) return; conn = null; on.lost?.(); });
   }
-  function host(code, ready, fail) {
+  function host(name, opened, ready, fail, slot = 0) {
     close();
     if (typeof Peer === 'undefined') return fail('Multiplayer needs internet');
-    const id = Array.from({ length: 4 }, () => CHARS[Math.random() * CHARS.length | 0]).join('');
-    const p = peer = new Peer(PREFIX + id);
-    p.on('open', () => { if (peer === p) code(id); });
-    p.on('connection', (c) => { if (peer !== p || conn) return c.close(); link(c, ready); });
+    const p = peer = new Peer(PREFIX + slot);
+    p.on('open', () => { if (peer === p) opened(); });
+    p.on('connection', (c) => {
+      // A probe only asks for the room name, then hangs up.
+      if (c.metadata?.probe) { c.on('open', () => c.send({ name, busy: !!conn })); return; }
+      if (peer !== p || conn) return c.close();
+      link(c, ready);
+    });
     p.on('error', (e) => {
       if (peer !== p || conn) return;
-      if (e.type === 'unavailable-id') return host(code, ready, fail);
-      close(); fail('Could not create a room');
+      if (e.type === 'unavailable-id' && slot + 1 < SLOTS) return host(name, opened, ready, fail, slot + 1);
+      close(); fail(e.type === 'unavailable-id' ? 'All rooms are taken. Try again later' : 'Could not create a room');
     });
   }
-  function join(id, ready, fail) {
+  // found(slot, name) is called for every open room.
+  function list(found, fail) {
+    close();
+    if (typeof Peer === 'undefined') return fail('Multiplayer needs internet');
+    const p = peer = new Peer();
+    p.on('open', () => {
+      for (let slot = 0; peer === p && slot < SLOTS; slot++) {
+        const c = p.connect(PREFIX + slot, { metadata: { probe: true }, reliable: true, serialization: 'json' });
+        c.on('data', (m) => { if (peer === p && !m.busy) found(slot, String(m.name).slice(0, 16)); c.close(); });
+      }
+    });
+    // Empty slots answer with peer-unavailable: that is expected.
+    p.on('error', (e) => { if (peer === p && e.type !== 'peer-unavailable') { close(); fail('Could not connect'); } });
+  }
+  function join(slot, ready, fail) {
     close();
     if (typeof Peer === 'undefined') return fail('Multiplayer needs internet');
     const p = peer = new Peer();
     const stop = (text) => { if (peer !== p) return; close(); fail(text); };
-    p.on('open', () => { if (peer === p) link(p.connect(PREFIX + id, { reliable: true, serialization: 'json' }), ready); });
-    p.on('error', (e) => stop(e.type === 'peer-unavailable' ? 'Room not found' : 'Could not connect'));
-    timer = setTimeout(() => stop('Could not connect. Try the same Wi-Fi'), 20000);
+    p.on('open', () => { if (peer === p) link(p.connect(PREFIX + slot, { reliable: true, serialization: 'json' }), ready); });
+    p.on('error', (e) => stop(e.type === 'peer-unavailable' ? 'Room closed' : 'Could not connect'));
+    timer = setTimeout(() => stop('Could not connect. Check your internet'), 20000);
   }
   const send = (m) => { if (conn?.open) conn.send(m); };
-  return { on, host, join, send, close };
+  return { on, host, list, join, send, close };
 })();
 
 const GameEngine = (() => {
@@ -6085,13 +6107,37 @@ document.querySelector('#maps .round').onclick = () => { leaveRoom(); goTo('menu
 let team = null;
 const room = document.getElementById('room');
 const roomEl = (q) => room.querySelector(q);
-function roomView(text, code = '', choosing = false) {
+// Which controls each lobby screen shows.
+const VIEWS = { home: ['[data-create]', '[data-join]'], create: ['input', '[data-make]'], join: ['ul', '[data-refresh]'], wait: [] };
+let searching = 0;
+function roomView(text, view = 'wait') {
+  clearTimeout(searching);
   roomEl('p').textContent = text;
-  roomEl('output').textContent = code;
-  for (const q of ['[data-create]', 'input', '[data-join]']) roomEl(q).hidden = !choosing;
+  for (const q of Object.values(VIEWS).flat()) roomEl(q).hidden = !VIEWS[view].includes(q);
   room.hidden = false;
 }
-const roomHome = (text = 'Play together against enemies') => roomView(text, '', true);
+const roomHome = (text = 'Play together against enemies') => roomView(text, 'home');
+
+function enterRoom(slot) {
+  roomView('Connecting…');
+  Net.join(slot, () => { team = { host: false }; roomView('Connected! Waiting for the host to pick a map…'); }, roomHome);
+}
+function showRooms() {
+  roomView('Searching for rooms…', 'join');
+  const list = roomEl('ul');
+  list.replaceChildren();
+  searching = setTimeout(() => { if (!list.children.length) roomEl('p').textContent = 'No open rooms yet. Tap Refresh'; }, 5000);
+  Net.list((slot, name) => {
+    const row = document.createElement('li'), label = document.createElement('span'), join = document.createElement('button');
+    label.textContent = `▶ ${name}`;
+    join.textContent = 'Join';
+    join.dataset.go = '';
+    join.onclick = () => enterRoom(slot);
+    row.append(label, join);
+    list.append(row);
+    roomEl('p').textContent = 'Join room';
+  }, roomHome);
+}
 
 function leaveRoom() {
   Net.close();
@@ -6114,19 +6160,19 @@ function launch(seed) {
   MenuScreen.toast('Friend joined the battle');
 }
 
-roomEl('[data-create]').onclick = () => {
+roomEl('[data-create]').onclick = () => roomView('Create room', 'create');
+roomEl('[data-join]').onclick = showRooms;
+roomEl('[data-refresh]').onclick = showRooms;
+roomEl('[data-make]').onclick = () => {
+  const name = roomEl('input').value.trim();
+  if (!name) { roomView('Type a room name', 'create'); return; }
   roomView('Creating room…');
   Net.host(
-    (code) => roomView('Give this code to your friend', code),
+    name,
+    () => roomView(`Room “${name}” is open. Waiting for your friend…`),
     () => { team = { host: true }; room.hidden = true; MenuScreen.toast('Friend connected. Pick a map'); toMaps(); },
     roomHome,
   );
-};
-roomEl('[data-join]').onclick = () => {
-  const code = roomEl('input').value.trim().toUpperCase();
-  if (code.length !== 4) { roomHome('Type the 4-letter room code'); return; }
-  roomView('Connecting…');
-  Net.join(code, () => { team = { host: false }; roomView('Connected! Waiting for the host to pick a map…'); }, roomHome);
 };
 roomEl('[data-close]').onclick = () => { leaveRoom(); showScreen('menu'); };
 
