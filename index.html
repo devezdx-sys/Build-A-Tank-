@@ -68,10 +68,11 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
 #maps { position: relative; height: 100%; box-sizing: border-box; padding: 4vh 70px; display: flex; flex-direction: column; justify-content: center; gap: 5vh; background: #cdeff8d9; }
 #maps .round { position: absolute; top: 10px; right: 12px; }
 #mapstrip { flex: 1; min-height: 0; width: min(620px, 100%); margin: 0 auto; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: 100%; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; touch-action: pan-x; scrollbar-width: none; }
-#difficulty { display: flex; justify-content: center; gap: 10px; margin-bottom: -2vh; }
-#difficulty button { height: 34px; padding: 0 22px; border: 3px solid #fff; border-radius: 99px; background: #9a9eac; color: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
-#difficulty [data-mode="normal"][aria-pressed="true"] { background: #62c800; }
-#difficulty [data-mode="insane"][aria-pressed="true"] { background: #d9483b; }
+:is(#difficulty, #ldiff) { display: flex; justify-content: center; gap: 10px; margin-bottom: -2vh; }
+:is(#difficulty, #ldiff) button { height: 34px; padding: 0 22px; border: 3px solid #fff; border-radius: 99px; background: #9a9eac; color: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+:is(#difficulty, #ldiff) [data-mode="normal"][aria-pressed="true"] { background: #62c800; }
+:is(#difficulty, #ldiff) [data-mode="insane"][aria-pressed="true"] { background: #d9483b; }
+:is(#difficulty, #ldiff) #duo[aria-pressed="true"] { background: #17a9de; color: #fff; }
 #maps small { text-align: center; color: #4a3420; font-size: 15px; }
 #maps [data-map] { min-height: 0; scroll-snap-align: start; position: relative; padding: 0; border: 5px solid #fff; border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 0 4px 12px #0003; cursor: pointer; }
 #maps canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -229,13 +230,13 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
 [data-g="mg"] .badge i { left: 11px; top: 14px; width: 20px; height: 15px; clip-path: polygon(0 0, 75% 0, 100% 10%, 75% 20%, 0 20%, 0 40%, 75% 40%, 100% 50%, 75% 60%, 0 60%, 0 80%, 75% 80%, 100% 90%, 75% 100%, 0 100%); }
 [data-g="rocket"] .badge i { left: 9px; top: 15px; width: 25px; height: 12px; clip-path: polygon(0 0, 24% 22%, 70% 22%, 100% 50%, 70% 78%, 24% 78%, 0 100%, 10% 50%); }
 
-#room > div { text-align: center; }
-#room p { margin: 0; }
-#room p:empty, #room [hidden] { display: none; }
-#room input { box-sizing: border-box; width: 100%; padding: 8px 10px; border: 2px solid #d6b08c; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 18px; text-align: center; }
-#room ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow-y: auto; }
-#room li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 0; text-align: left; }
-#room li button { width: auto; margin: 0; }
+:is(#room, #mode) > div { text-align: center; }
+:is(#room, #mode) p { margin: 0; }
+:is(#room, #mode) p:empty, :is(#room, #mode) [hidden] { display: none; }
+:is(#room, #mode) input { box-sizing: border-box; width: 100%; padding: 8px 10px; border: 2px solid #d6b08c; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-size: 18px; text-align: center; }
+:is(#room, #mode) ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow-y: auto; }
+:is(#room, #mode) li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 0; text-align: left; }
+:is(#room, #mode) li button { width: auto; margin: 0; }
 #road { position: absolute; left: max(24px, env(safe-area-inset-left)); bottom: max(6px, env(safe-area-inset-bottom)); width: calc(clamp(56px, 18vh, 76px) * 2 + 26px); z-index: 1; pointer-events: none; text-align: center; white-space: nowrap; color: #fff; text-shadow: 0 1px 3px #000c; font-size: 18px; font-weight: 700; line-height: 1.1; }
 #road[hidden] { display: none; }
 #road i { display: inline-block; width: 13px; font-style: normal; }
@@ -247,6 +248,21 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
 #vitals div i { display: block; height: 100%; }
 #test.editing #road, #test.editing #vitals { display: none; }
 #finish p { text-align: center; }
+#lobby { position: relative; height: 100%; box-sizing: border-box; padding: 52px 16px 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 14px; background: #cdeff8d9; }
+#lobby[hidden] { display: none; }
+#lobby .round { position: absolute; top: 8px; right: 12px; }
+#lobby .slot { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 24px minmax(0, 1fr) 40px; justify-items: center; align-items: center; gap: 8px; min-width: 0; min-height: 0; overflow: hidden; padding: 8px; border: 4px solid #fff; border-radius: 16px; background: #fff8ea; color: #4a3420; font: inherit; font-weight: 700; cursor: pointer; }
+#lobby .slot canvas { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+#lobby .slot span { line-height: 20px; max-height: 40px; overflow: hidden; }
+#lobby .mid small { flex: none; height: 36px; line-height: 18px; overflow: hidden; }
+#lobby .mid { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; color: #4a3420; text-align: center; }
+#lobby .view { flex: 1; min-height: 0; position: relative; border: 5px solid #fff; border-radius: 8px; overflow: hidden; }
+#lobby .view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#lobby .view span { position: absolute; left: 8px; top: 8px; padding: 3px 10px; border-radius: 10px; background: #fff8ea; font-weight: 700; }
+#lobby .pick { display: flex; justify-content: center; gap: 10px; }
+#lobby .pick button { min-width: 46px; height: 44px; border: 3px solid #fff; border-radius: 99px; background: #f2a93b; color: #fff; font: inherit; font-weight: 700; font-size: 20px; cursor: pointer; }
+#lobby .pick [data-go] { flex: 1; background: #62c800; }
+#lobby button:disabled { filter: grayscale(1); opacity: .6; }
 </style>
 </head>
 <body>
@@ -281,6 +297,23 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
     <button data-refresh>Refresh</button>
     <button data-close>Cancel</button>
   </div></div>
+  <div id="mode" class="modal" hidden><div>
+    <strong></strong>
+    <button data-a data-go></button>
+    <button data-b data-go></button>
+    <button data-close>Cancel</button>
+  </div></div>
+  <section id="lobby" hidden>
+    <button class="round" aria-label="Close">✕</button>
+    <button class="slot" data-slot="friend"><b></b><canvas></canvas><span></span></button>
+    <div class="mid">
+      <div id="ldiff"><button data-mode="normal">Normal</button><button data-mode="insane">Insane</button></div>
+      <div class="view"><canvas></canvas><span></span></div>
+      <div class="pick"><button data-step="-1" aria-label="Previous map">‹</button><button data-go></button><button data-step="1" aria-label="Next map">›</button></div>
+      <small></small>
+    </div>
+    <button class="slot" data-slot="me"><b></b><canvas></canvas><span></span></button>
+  </section>
   <section id="maps" hidden>
     <button class="round" aria-label="Close">✕</button>
     <div id="difficulty"><button data-mode="normal" aria-pressed="true">Normal</button><button data-mode="insane" aria-pressed="false">Insane</button></div>
@@ -2159,10 +2192,35 @@ const GridBuilder = (() => {
     ctx.stroke();
   }
 
-  function render() {
-    const dpr = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  // Many pointer moves can arrive per frame: draw only once per frame.
+  let queued = 0, looseCount = 0;
+  function render() { queued ||= requestAnimationFrame(paint); }
+
+  // Each part is kept as an image, so dragging does not redraw every shape.
+  const images = new WeakMap();
+  function drawPart(it, dpr) {
+    if (def(it).lit) { PartRenderer.draw(ctx, it, cell); return; }
+    const size = Math.hypot(...Geometry.size(it)) * 1.3 + 3, key = `${cell}|${dpr}|${JSON.stringify({ ...it, x: 0, y: 0 })}`;
+    let s = images.get(it);
+    if (!s || s.key !== key) {
+      const c = s?.c || document.createElement('canvas');
+      c.width = c.height = Math.ceil(size * cell * dpr);
+      const g = c.getContext('2d');
+      g.scale(dpr, dpr);
+      PartRenderer.draw(g, { ...it, x: size / 2, y: size / 2 }, cell);
+      images.set(it, s = { c, key });
+    }
+    ctx.drawImage(s.c, (it.x - size / 2) * cell, (it.y - size / 2) * cell, size * cell, size * cell);
+  }
+
+  function paint() {
+    queued = 0;
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w) return;
-    canvas.width = w * dpr; canvas.height = h * dpr;
+    const cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cell = Math.min(w / COLS, h / ROWS);
     ox = (w - COLS * cell) / 2; oy = (h - ROWS * cell) / 2;
@@ -2182,8 +2240,8 @@ const GridBuilder = (() => {
     PartRenderer.lights.on = false;   // lamps only glow in Test mode
     for (const it of PartRenderer.layered(items)) {
       ctx.save();
-      if (selected.includes(it)) { ctx.shadowColor = '#0008'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5; }
-      PartRenderer.draw(ctx, it, cell);
+      if (selected.length <= 2 && !drag && selected.includes(it)) { ctx.shadowColor = '#0008'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5; }
+      drawPart(it, dpr);
       ctx.restore();
     }
     // Dashed frame for multi-selection and selection box.
@@ -2202,11 +2260,12 @@ const GridBuilder = (() => {
     PartRenderer.lights.on = lit;
     if (ghost) guides([ghost], w, h);
     else if (drag && drag.it && selected.length) guides(selected, w, h);
-    onChange({ selected, grouped: selected.some((it) => it.g), count: items.length, loose: Geometry.loose(items).length });
+    if (!drag) looseCount = Geometry.loose(items).length;
+    onChange({ selected, grouped: selected.some((it) => it.g), count: items.length, loose: looseCount });
   }
 
   // Lampu, sirine, dan bendera bergerak; gambar ulang hanya kalau ada di papan.
-  setInterval(() => { if (canvas && canvas.clientWidth && !drag && items.some((it) => def(it).lit)) render(); }, 120);
+  setInterval(() => { if (canvas && canvas.clientWidth && !drag && items.some((it) => def(it).lit)) render(); }, 300);
 
   // Screen coordinates -> grid cells.
   function toGrid(e) {
@@ -2760,7 +2819,7 @@ const Terrain = (() => {
     tarantula: { w: 6.4, h: 3.8, hp: 240, bullet: 1, solid: true, debris: '#4a2f21', beast: [7, 24, 1.1] },
     owl: { w: 4, h: 4.6, hp: 200, bullet: 1, solid: true, debris: '#7b5a3a', beast: [7, 20, 1] },
     carton: { w: 2.2, h: 1.9, hp: 1, bullet: 1, debris: '#b98a55' },
-    sirenhead: { w: 5.6, h: 20, hp: 1400, bullet: 1, solid: true, debris: '#2a1d1b', beast: [3.5, 70, 1.8] },
+    sirenhead: { w: 5.6, h: 20, hp: 2500, bullet: 1, solid: true, debris: '#2a1d1b', beast: [5, 90, 6] },
     dog: { w: 5.4, h: 3.6, hp: 180, bullet: 1, solid: true, debris: '#57505c', beast: [11, 16, .8] },
   });
 
@@ -2779,11 +2838,11 @@ const Terrain = (() => {
   function layout(m, rnd) {
     if (!m.spawn) return m.walls.map(([x, row]) => [x, row, 'crate']);
     const list = [], foes = ['red', 'green', 'blue', 'orange', 'grey', 'black', 'yellow'];
-    let next = 0, wild = Math.floor(rnd() * 3);
+    let next = Math.floor(rnd() * foes.length), wild = Math.floor(rnd() * 3);
     const end = goal();
     {
       const pool0 = insane ? [...m.spawn, 'foe', 'foe', 'beast', 'beast'] : m.spawn, calm = (k) => k !== 'foe' && k !== 'beast';
-      for (let d = 34, last = ''; d < end - 30; d += Math.max(13, (insane ? 14 + rnd() * 8 : 30 + rnd() * 26) * (1.2 - .5 * d / end))) {
+      for (let d = 34 + rnd() * 14, last = ''; d < end - 30; d += Math.max(13, (insane ? 14 + rnd() * 8 : 30 + rnd() * 26) * (1.2 - .5 * d / end))) {
         // Only on flat, low ground: never on a hill or a slope, nor inside a trench.
         const x = [0, 4, 8, 12, 16].map((o) => d + o).find((v) => (v + 25) % CP > 50 && m.h(v) > -.7 && Math.abs(m.h(v + 3) - m.h(v - 3)) < .6 && !(m.pits || []).some((p) => Math.abs(v - p) < 13));
         if (x === undefined) continue;
@@ -2796,7 +2855,9 @@ const Terrain = (() => {
           // One medium tank, a medium leading two minis, or a pair of medium tanks. Groups get likelier with distance.
           const medium = () => foes[next++ % foes.length], small = () => ['pip', 'nub', 'tick'][Math.floor(rnd() * 3)];
           const r = rnd() * (.7 + .6 * d / end);
-          const group = r < .35 ? [medium()] : r < .75 ? [medium(), small(), small()] : [medium(), medium()];
+          // Insane also sends packs of 2 or 3 minis.
+          const group = insane && rnd() < .4 ? Array.from({ length: rnd() < .5 ? 2 : 3 }, small)
+            : r < .35 ? [medium()] : r < .75 ? [medium(), small(), small()] : [medium(), medium()];
           let gx = x;
           group.forEach((kind, i) => {
             if (i) gx += (KINDS[group[i - 1]].w + KINDS[kind].w) / 2 + 2;
@@ -2820,8 +2881,8 @@ const Terrain = (() => {
   // 1 cell = 1 m. A checkpoint every CP metres.
   const CP = 500, goal = () => insane ? 4000 : 2000;
 
-  // Insane only spawns more and has a longer road (see layout); health and damage match Normal.
-  return { CP, goal, setInsane: (on) => { insane = on; }, reset, y, crater, share, STEP, MIN, MAX, KINDS, layout, map: () => map };
+  // Insane spawns more and has a longer road (see layout). Co-op health and damage: see threat() in the engine.
+  return { CP, goal, isInsane: () => insane, setInsane: (on) => { insane = on; }, reset, y, crater, share, STEP, MIN, MAX, KINDS, layout, map: () => map };
 })();
 </script>
   <script>
@@ -3084,15 +3145,18 @@ const Weapons = (() => {
     for (let i = 0; i < 9; i++) fx.push({ kind: 'chunk', x: k.x + (Math.random() - .5) * k.w, y: k.y + (Math.random() - .5) * k.h, floor,
       vx: Math.random() * 14 - 7, vy: crushed ? -Math.random() * 7 : -6 - Math.random() * 12, a: 0, va: Math.random() * 14 - 7, r: .3 + Math.random() * .4, color: k.debris, life: 1.4, max: 1.4 });
   }
-  // Siren Head attacks: 'warn' while charging, then 'scream' or 'stomp'.
-  function boss(move, x, y) {
-    const wave = (wy, r, color, life) => fx.push({ kind: 'wave', x, y: wy, r, color, life, max: life });
-    if (move === 'warn') wave(y - 8, 6, '#ff3b1f', .4);
-    else if (move === 'scream') { for (const [r, life] of [[18, .5], [28, .75], [36, 1]]) wave(y - 8, r, '#ff3b1f', life); shake = Math.max(shake, .25); }
-    else {
-      wave(y + 10, 22, '#ffb21b', .6); shake = Math.max(shake, .27);
-      for (let i = -20; i <= 20; i += 3) puff(x + i, Terrain.y(x + i), 0, -5 - Math.random() * 5, .8, .7, '#a98a6a');
-    }
+  // Siren Head attacks: 'warn' while charging, then 'scream' or 'stomp' toward one side (dir); 'land' = a thrown tank hits.
+  function boss(move, x, y, dir = 1) {
+    const add = (f) => fx.push({ ...f, max: f.life });
+    const arc = (r, life) => add({ kind: 'arc', x: x + dir * 2, y: y - 8.5, dir, r, color: '#ff3b1f', life });
+    const dust = (px) => puff(px, Terrain.y(px), 0, -5 - Math.random() * 6, .9, .8, '#a98a6a');
+    if (move === 'warn') arc(4, .4);
+    else if (move === 'scream') { for (const life of [.55, .7, .85, 1]) arc(40, life); shake = Math.max(shake, .25); }
+    else if (move === 'stomp') {
+      add({ kind: 'quake', x, y: 0, dir, r: 45, color: '#ffb21b', life: .9 });
+      for (let d = 2; d <= 45; d += 2.5) dust(x + dir * d);
+      shake = Math.max(shake, .27);
+    } else { for (let d = -6; d <= 6; d += 2) dust(x + d); shake = Math.max(shake, .27); }
   }
 
   return { RANGE, die, boss, group, ROCKET, isRocket, reset, pose, shoot, look, add, listen, splinter, sparks, smoke, explode, update, shells: () => shells, fx: () => fx, shake: () => shake };
@@ -3108,7 +3172,7 @@ const SceneRenderer = (() => {
 
   // Each part sprite is drawn once to stay light on phones.
   let sharpness = 1.5;
-  const soften = () => { sharpness = 1; };
+  const soften = (fps) => { sharpness = fps < 25 && sharpness <= 1 ? .75 : Math.min(sharpness, 1); };
   // Enemy parts are painted once, then stamped as pictures every frame.
   const stamps = new WeakMap();
   function stamp(it, cell, turn = 0) {
@@ -3494,6 +3558,22 @@ const SceneRenderer = (() => {
     ctx.globalAlpha = 1;
   }
 
+  // Guns and hatches are kept as images and redrawn only when their look changes.
+  const cached = new WeakMap(), coarse = (key, v) => (typeof v === 'number' ? Math.round(v * 30) / 30 : v);
+  function still(it, c, motion) {
+    const size = Math.hypot(...Geometry.size(it)) * 1.8 + 2, px = c * sharpness, key = `${px.toFixed(1)}|${it.color}|${JSON.stringify(motion, coarse)}`;
+    let s = cached.get(it);
+    if (!s) cached.set(it, s = { canvas: document.createElement('canvas') });
+    if (s.key !== key) {
+      s.key = key;
+      s.canvas.width = s.canvas.height = Math.ceil(size * px);
+      const g = s.canvas.getContext('2d');
+      g.scale(sharpness, sharpness);
+      PartRenderer.draw(g, { ...it, x: size / 2, y: size / 2 }, c, motion);
+    }
+    ctx.drawImage(s.canvas, (it.x - size / 2) * c, (it.y - size / 2) * c, size * c, size * c);
+  }
+
   function tank(rig, c) {
     const b = rig.body;
     const place = (it, x, y, turn) => {
@@ -3512,11 +3592,11 @@ const SceneRenderer = (() => {
       if (!it.floating) ctx.rotate(b.a);
       if (p.shape === 'barrel') {
         const s = Weapons.pose(rig, it);
-        PartRenderer.draw(ctx, it, c, { turn: s.turn, slide: s.slide * c, ...Weapons.look(it) });
+        still(it, c, { turn: s.turn, slide: s.slide * c, ...Weapons.look(it) });
       } else if (p.lit) {
-        PartRenderer.draw(ctx, it, c);
+        PartRenderer.draw(ctx, it, c);   // lamp glow reaches far outside the part, so no image
       } else if (p.shape === 'hatch') {
-        PartRenderer.draw(ctx, it, c, { up: it.up });
+        still(it, c, { up: it.up });
       } else if (p.shape === 'flamer') {
         PartRenderer.draw(ctx, it, c);
         if (it.flame > .05) {
@@ -3669,6 +3749,13 @@ const SceneRenderer = (() => {
         ctx.fillStyle = f.color; ctx.fillRect(-f.r * c, -f.r * c * .6, f.r * c * 2, f.r * c * 1.2); ctx.restore();
       } else if (f.kind === 'flat') {
         ctx.fillStyle = f.color; ctx.beginPath(); ctx.ellipse(f.x * c, f.y * c, f.r * c, .3 * c, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (f.kind === 'arc') {
+        const mid = f.dir > 0 ? .4 : Math.PI - .4;
+        ctx.strokeStyle = f.color; ctx.lineWidth = .55 * c; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(f.x * c, f.y * c, (1.5 + f.r * (1 - t)) * c, mid - .5, mid + .5); ctx.stroke();
+      } else if (f.kind === 'quake') {
+        ctx.strokeStyle = f.color; ctx.lineWidth = .45 * c; ctx.beginPath();
+        for (let d = 0, i = 0; d <= f.r * Math.min(1, (1 - t) * 1.6); d += 1.5, i++) { const px = f.x + f.dir * d; ctx.lineTo(px * c, (Terrain.y(px) - (i % 2 ? 1.6 : -.3)) * c); }
+        ctx.stroke();
       } else if (f.kind === 'wave') {
         ctx.strokeStyle = f.color; ctx.lineWidth = .6 * c; ctx.beginPath(); ctx.arc(f.x * c, f.y * c, f.r * (1 - t) * c, 0, Math.PI * 2); ctx.stroke();
       } else if (f.kind === 'ring') disc('#fff3b0', f.x * c, f.y * c, f.r * c * (1 - t * .7));
@@ -3984,7 +4071,7 @@ const SceneRenderer = (() => {
           limb(color, 8 + rim, [[12 * s, -180], [17 * s + swing * .5, -90], [14 * s + swing, 0], [26 * s + swing, 2]]);
         }
         ctx.translate(0, -180);
-        ctx.rotate(sway * .03 + lunge * .22);
+        ctx.rotate(sway * .03 + lunge * .1);
         ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(0, 0, 16 + rim / 2, 10 + rim / 2, 0, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = color; ctx.lineWidth = 10 + rim;
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(sway * 15, -75, 0, -150); ctx.stroke();
@@ -3996,8 +4083,8 @@ const SceneRenderer = (() => {
         limb(color, 9 + rim, [[-32, -148], [32, -148]]);
         for (const s of [-1, 1]) {
           // The front arm swipes forward when it attacks.
-          const hx = 36 * s + sway * 15 + (s > 0 ? lunge * 70 : 0), hy = 75 - (s > 0 ? lunge * 110 : 0);
-          limb(color, 6 + rim, [[32 * s, -148], [42 * s + sway * 10 + (s > 0 ? lunge * 30 : 0), -40 - (s > 0 ? lunge * 40 : 0)], [hx, hy]]);
+          const hx = 36 * s + sway * 15 + lunge * (s > 0 ? 70 : 110), hy = 75 - lunge * 330;
+          limb(color, 6 + rim, [[32 * s, -148], [42 * s + sway * 10 + lunge * 60, -40 - lunge * 190], [hx, hy]]);
           for (const f of [-1, 0, 1]) limb(color, 2 + rim, [[hx, hy], [hx + f * 5, hy + 17]]);
         }
         limb(color, 7 + rim, [[0, -150], [0, -235]]);
@@ -4008,7 +4095,10 @@ const SceneRenderer = (() => {
           if (rim) limb(color, rim, [...horn, horn[0]]);
           else {
             fill('#181413', horn);
-            ctx.fillStyle = '#080606'; ctx.beginPath(); ctx.ellipse(34, 0, 4, 17, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#080606'; ctx.beginPath(); ctx.ellipse(34, 0, 7, 17, 0, 0, Math.PI * 2); ctx.fill();
+            // Little white teeth; they chomp while it holds a tank.
+            const gap = lunge > .5 ? Math.abs(Math.sin(now * 5)) * 8 : 0;
+            for (const d of [-1, 1]) for (const tx of [30, 34, 38]) fill('#fff', [[tx - 2, d * (16 - gap)], [tx, d * (8 - gap)], [tx + 2, d * (16 - gap)]]);
             const wave = (now * 63) % 45;
             ctx.strokeStyle = `rgba(230, 60, 60, ${(1 - wave / 45) * .8})`; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.arc(34, 0, 10 + wave, -.5, .5); ctx.stroke();
@@ -4309,7 +4399,75 @@ const GameEngine = (() => {
   const SUBSTEPS = 10, RAM_DPS = 35, SAW_DPS = 200, SAW_FOE_DPS = 12, SAW_BEAST_DPS = 60, HEAL = 240, REPAIR_DROP = .25, REPAIR_DROP_MINI = .05, SAW_SPIN = 11, MAX_HP = 800, FOE_RANGE = Weapons.RANGE;
   let lastHp = 0, rig, crates, broken, hp, cam, input, last = 0, raf = 0, paper = 0;
   // Co-op. The host runs enemies and obstacles; each phone runs its own tank.
-  let co = null, healId = 0;
+  let co = null, healId = 0, ally = null;
+  // AI partner for solo play: drives near you and shoots what blocks the road, uses every gun by category and charges its shots.
+  function makeAlly(mine, cell) {
+    const pool = TankStore.templates().filter((t) => JSON.stringify(t.parts) !== JSON.stringify(mine.parts));
+    const r = TankRigBuilder.build(JSON.parse(JSON.stringify(duoAI.parts || pool[Math.floor(Math.random() * pool.length)].parts)));
+    prepare(r, cell);
+    const a = { rig: r, hp: MAX_HP, drive: 0, cool: 2, think: 0, error: 0, down: 0 };
+    placeAlly(a, -16);
+    return a;
+  }
+  function placeAlly(a, x) {
+    const b = a.rig.body;
+    b.x = x; b.y = Terrain.y(x) - a.rig.low - 6; b.a = b.vx = b.vy = b.va = 0;
+  }
+  // Run player-only code (collision with obstacles) for the partner's tank.
+  function asAlly(fn) { const mine = rig; rig = ally.rig; fn(); rig = mine; }
+  function allyThink(dt) {
+    if (!ally) return;
+    const b = ally.rig.body;
+    if (ally.hp <= 0) {   // destroyed: back after 8 seconds
+      if ((ally.down += dt) > 8) { ally.hp = MAX_HP; ally.down = 0; placeAlly(ally, rig.body.x - 16); }
+      return;
+    }
+    if (Math.abs(b.x - rig.body.x) > 40 || Math.abs(b.a) > 2) placeAlly(ally, rig.body.x - 16);
+    const near = (k) => k.x - b.x;
+    const seen = crates.filter((k) => (k.foe || k.beast || k.solid) && near(k) > 4 && near(k) < 55);
+    // Threats first: charging beasts, then enemy tanks, then whatever blocks the road.
+    const rank = (k) => near(k) + (k.beast ? (near(k) < 22 ? -60 : -10) : k.foe ? -30 : 0);
+    const target = seen.sort((i, j) => rank(i) - rank(j))[0];
+    // Decides only now and then, so it still reacts a bit like a person.
+    if ((ally.think -= dt) <= 0) {
+      ally.think = .25 + Math.random() * .3;
+      ally.error = Math.random() * 3 - 1.5;
+      const gap = rig.body.x + (ally.slot ?? -12) - b.x, lead = b.x - rig.body.x;
+      ally.drive = lead > 20 ? -1 : lead < -20 ? 1 : target && near(target) < 20 ? -1 : gap > 4 ? 1 : gap < -4 ? -1 : 0;
+    }
+    // Every few seconds it moves to another spot: in front, beside you or behind.
+    if ((ally.swap = (ally.swap ?? 4) - dt) <= 0) { ally.swap = 5 + Math.random() * 4; ally.slot = [12, 0, -12][Math.random() * 3 | 0]; }
+    ally.cool -= dt;
+    for (const it of ally.rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt); }
+    const barrels = ally.rig.items.filter((it) => !it.torn && PARTS_CATALOG.PARTS[it.type].shape === 'barrel');
+    if (!target) { barrels.forEach((it) => { it.hold = 0; }); return; }
+    const tough = (target.hp || 0) > 250;
+    // Every weapon aims, charges and fires on its own, according to its category.
+    for (const it of barrels) {
+      const def = PARTS_CATALOG.PARTS[it.type], group = groupOf(it), rocket = Weapons.isRocket(def), rapid = auto(group);
+      const pose = Weapons.pose(ally.rig, it), [mx, my] = pose.muzzle;
+      const d = target.x - mx, up = my - target.y;
+      // Bullets only up close; lobbed shells not point-blank.
+      const inRange = d > 0 && d < Weapons.RANGE && !(group === 'mg' && d > 35) && !(def.type === 'arty' && d < 10 && barrels.length > 1);
+      if (!inRange) { it.hold = 0; continue; }
+      // Cannons and artillery charge more for far or armoured targets, but snap-shoot a close threat.
+      const goal = rapid || rocket ? 0 : target.beast && d < 14 ? 0 : tough ? 1 : Math.max(0, Math.min(1, (d - 15) / 30));
+      let angle = Math.atan2(up, d);
+      if (!rocket && group !== 'mg') {
+        const v2 = (def.speed * power(goal)) ** 2, g = TankPhysics.G * .6, root = v2 * v2 - g * (g * d * d + 2 * up * v2);
+        angle = root < 0 ? Math.PI / 4 : Math.atan((v2 - Math.sqrt(root)) / (g * d));
+      }
+      const want = aimLimit(it.aim + angle * 180 / Math.PI - Math.atan2(-pose.dy, Math.abs(pose.dx)) * 180 / Math.PI + ally.error);
+      const turn = PARTS_CATALOG.stats(it).turn * dt;
+      it.aim += Math.max(-turn, Math.min(turn, want - it.aim));
+      if (it.wait) continue;
+      it.hold = Math.min(goal * 1.2, (it.hold || 0) + dt);
+      if (Math.abs(want - it.aim) > 4 || it.hold < goal * 1.2 || (!rapid && ally.cool > 0)) continue;
+      Weapons.shoot(ally.rig, it, power(goal));
+      it.hold = 0;
+      if (!rapid) ally.cool = .25;   // heavy guns don't all go off in the same instant
+    }
+  }
   const guest = () => !!co && !co.host;
   const friend = () => (co?.mate && performance.now() - co.mate.at < 3000 ? co.mate : null);
   const round = (v) => Math.round(v * 1000) / 1000;
@@ -4320,7 +4478,7 @@ const GameEngine = (() => {
     return m && Math.abs(m.rig.body.x - x) < Math.abs(rig.body.x - x) ? { body: m.rig.body, left: m.left, right: m.right, remote: true } : me;
   }
 
-  const guns = () => rig.items.filter((it) => PARTS_CATALOG.PARTS[it.type].shape === 'barrel');
+  const guns = () => rig.items.filter((it) => !it.torn && PARTS_CATALOG.PARTS[it.type].shape === 'barrel');
 
   const groupOf = (it) => Weapons.group(PARTS_CATALOG.PARTS[it.type]);
   const pads = () => [...new Map(guns().map((it) => [groupOf(it), { group: groupOf(it), type: it.type }])).values()];
@@ -4552,7 +4710,7 @@ const GameEngine = (() => {
       poison = 6;
       if (!rig.rust && (soak += dt) >= 2) { rig.rust = true; MenuScreen.toast('Your wheels are rusting'); }
     }
-    if (poison > 0) { poison -= dt; hp -= POISON_DPS * dt; }
+    if (poison > 0) { poison -= dt; hp -= POISON_DPS * threat() * dt; }
     // Rubber tyres rolling over ground spikes go flat. Tracks and iron or wooden wheels are safe.
     for (const w of rig.wheels) {
       if (w.it.flat || w.it.floating || !rubber(w.it)) continue;
@@ -4582,15 +4740,18 @@ const GameEngine = (() => {
   }
 
   function update(dt) {
+    allyThink(dt);
     for (const it of rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt); }
     const drive = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     const before = guest() ? new Map(crates.map((k) => [k, k.hp])) : null;
     for (let i = 0; i < SUBSTEPS; i++) {
       for (const it of rig.items) it.drop = -Infinity;
       TankPhysics.step(rig, drive * mobility(), dt / SUBSTEPS);
+      if (ally?.hp > 0) { TankPhysics.step(ally.rig, ally.drive, dt / SUBSTEPS); asAlly(() => block(ally.drive, dt / SUBSTEPS)); }
       block(drive, dt / SUBSTEPS);
     }
     for (const it of rig.items) if (!Number.isFinite(it.drop)) it.drop = 0;
+    holdTank(dt);
     afflict(dt, drive);
 
     cut(drive, dt);
@@ -4803,7 +4964,7 @@ const GameEngine = (() => {
     wrecks.push({ it: { ...it }, own: true, roll: true, face: 1, x, y, half: Geometry.size(it)[0] / 2, vx: (rig.body.vx || 0) + (Math.random() < .5 ? -9 : 9), vy: -7, rot: 0, va: 0, life: 4 });
     MenuScreen.toast('Your saw broke!');
   }
-  const fixSaws = () => rig.items.forEach((it) => { it.wear = 0; it.guard = 0; it.broken = false; it.spares = 0; });
+  const fixSaws = () => rig.items.forEach((it) => { if (it.torn) return; it.wear = 0; it.guard = 0; it.broken = false; it.spares = 0; });
   const bladed = (it) => PARTS_CATALOG.PARTS[it.type].shape === 'saw';
   const needsSpare = () => rig.items.some((it) => !it.floating && bladed(it) && (it.broken || it.wear || it.guard));
   // One spare blade takes 35% wear off. A broken saw needs two of them.
@@ -4910,20 +5071,52 @@ const GameEngine = (() => {
 
   // Wild animals run at the tank and bite when they reach it.
   // Siren Head alternates a long range scream and a heavy stomp, with a warning first. [range, damage]
-  const SIREN = { scream: [36, 45], stomp: [22, 60] };
-  const bossFx = (move, k) => { Weapons.boss(move, k.x, k.y); if (co) Net.send({ t: 'boss', move, x: k.x, y: k.y }); };
+  const SIREN = { scream: [40, 55], stomp: [45, 70] }, DROP_DMG = 90, CHEW = 2.8;
+  const bossFx = (move, k) => { Weapons.boss(move, k.x, k.y, k.dir); if (co) Net.send({ t: 'boss', move, x: k.x, y: k.y, dir: k.dir }); };
+
+  // Grab: lift the tank to the speakers, chew (may tear a gun off), then throw it. Damage comes from the landing.
+  let held = null;
+  function grab(id) { if (!held) held = { id, t: 0, x: rig.body.x, y: rig.body.y }; }
+  function tearGun() {
+    const list = guns();
+    if (list.length < 2) return;   // never the last gun
+    const it = list[Math.floor(Math.random() * list.length)], [x, y] = TankPhysics.world(rig.body, it.x, it.y);
+    wrecks.push({ it: { ...it }, own: true, face: 1, x, y, half: Geometry.size(it)[0] / 2, vx: Math.random() * 14 - 7, vy: -8, rot: 0, va: 5, life: 4 });
+    it.broken = it.torn = true;
+    MenuScreen.toast('Siren Head tore off a gun!');
+  }
+  function holdTank(dt) {
+    if (!held) return;
+    const b = rig.body, k = crates.find((o) => o.id === held.id);
+    if (held.fall === undefined && !k) held.fall = 0;
+    if (held.fall !== undefined) {
+      held.fall += dt; b.va *= .85; b.a = Math.max(-.5, Math.min(.5, b.a)); b.vy = Math.min(b.vy, 18);
+      if ((held.fall > .35 && rig.wheels.some((w) => w.ground)) || held.fall > 3) { hp -= DROP_DMG * threat(); Weapons.boss('land', b.x, b.y); held = null; }
+      return;
+    }
+    held.t += dt;
+    const face = Math.sign(held.x - k.x) || -1, [left, right] = extent(), up = Math.min(1, held.t / 1.2), e = up * up * (3 - 2 * up);
+    b.x = held.x + (k.x + face * (2 + (right - left) * .5) - held.x) * e;
+    b.y = held.y + (Terrain.y(k.x) - 19 - held.y) * e;
+    b.a = -face * .2 * e + (up === 1 ? Math.sin(held.t * 10) * .08 : 0);
+    b.vx = b.vy = b.va = 0;
+    if (held.t > 2 && !held.bit) { held.bit = true; if (Math.random() < .5) tearGun(); }
+    if (held.t > CHEW) { held.fall = 0; b.vx = face * 16; b.vy = -5; }
+  }
   function sirenAttack(k, dt) {
     if (k.charge > 0) {
       k.charge -= dt; k.pulse -= dt;
       if (k.charge > 0) { if (k.pulse <= 0) { k.pulse = .3; bossFx('warn', k); } return true; }
-      const [range, dmg] = SIREN[k.move], m = friend();
+      const [range, base] = SIREN[k.move], dmg = base * threat(), m = friend(), kick = k.move === 'stomp' ? 6 : 0;
+      const inPath = (x) => (x - k.x) * k.dir > -3 && Math.abs(x - k.x) < range;
       bossFx(k.move, k);
-      if (Math.abs(rig.body.x - k.x) < range) hp -= dmg;
-      if (m && Math.abs(m.rig.body.x - k.x) < range) Net.send({ t: 'hurt', dmg: dmg });
+      if (inPath(rig.body.x)) { hp -= dmg; rig.body.vy -= kick; }
+      if (m && inPath(m.rig.body.x)) Net.send({ t: 'hurt', dmg, kick });
       return true;
     }
     k.rest = (k.rest ?? 2) - dt;
-    if (k.rest > 0 || Math.abs(nearest(k.x).body.x - k.x) > 32) return false;
+    if (k.rest > 0 || Math.abs(nearest(k.x).body.x - k.x) > 40) return false;
+    k.dir = k.face;
     k.move = k.move === 'scream' ? 'stomp' : 'scream';
     k.rest = 4.5; k.charge = 1.1; k.pulse = 0;
     return true;
@@ -4933,13 +5126,26 @@ const GameEngine = (() => {
     for (const k of crates) {
       if (!k.beast) continue;
       const { body, left, right, remote } = nearest(k.x);
-      const [speed, bite, every] = k.beast, face = Math.sign(body.x - k.x) || -1;
+      const [speed, base, every] = k.beast, bite = base * threat(), face = Math.sign(body.x - k.x) || -1;
       k.face = face;
       k.wait = Math.max(0, (k.wait ?? 0) - dt);
       k.lunge = Math.max(0, (k.lunge || 0) - dt * 2);
       if (Math.abs(body.x - k.x) > FOE_RANGE) continue;
-      if (k.kind === 'sirenhead' && sirenAttack(k, dt)) continue;
       const gap = (face > 0 ? left - k.x : k.x - right) - k.w / 2;
+      if (k.kind === 'sirenhead') {
+        k.y = Terrain.y(k.x) - k.h / 2;
+        if (k.hold > 0) { k.hold -= dt; k.lunge = Math.min(1, k.lunge + dt * 3); continue; }
+        if (gap <= 3 && !k.wait && !(k.charge > 0)) {
+          k.wait = every; k.hold = CHEW;
+          if (remote) Net.send({ t: 'grab', id: k.id }); else grab(k.id);
+          continue;
+        }
+        if (sirenAttack(k, dt)) continue;
+        // It sprints when you keep your distance.
+        const run = Math.min(Math.max(0, gap - 1), (gap > 12 ? 11 : speed) * dt);
+        k.x += face * run; k.walk = (k.walk || 0) + run;
+        continue;
+      }
       if (gap > .3) {
         const move = Math.min(gap - .2, speed * dt);
         k.x += face * move;
@@ -5012,7 +5218,7 @@ const GameEngine = (() => {
   let checkpoint = 0, lives = LIVES, kills = 0, began = 0, done = false, roadKey = '';
   function destroyed() {
     if (hp > 0) return;
-    hp = MAX_HP;
+    hp = MAX_HP; held = null;
     cure(); pools = []; fires.length = 0;
     Sfx.play('dead'); Sfx.buzz([90, 60, 180]);
     const shells = Weapons.shells();
@@ -5055,23 +5261,40 @@ const GameEngine = (() => {
     box.lastElementChild.textContent = `${left}m`;
   }
 
+  // The hitbox of a tank is its real parts, so tall and wide builds can be hit anywhere.
+  // Loose guns still float with the tank; other loose parts are left behind.
+  const solidParts = (r) => r.items.filter((it) => (PARTS_CATALOG.PARTS[it.type].shape === 'barrel' ? !it.broken : !it.floating));
+  const toLocal = (body, s) => { const c = Math.cos(body.a), n = Math.sin(body.a), dx = s.x - body.x, dy = s.y - body.y; return [dx * c + dy * n, dy * c - dx * n]; };
+  const onTank = (r, s) => { const [x, y] = toLocal(r.body, s); return solidParts(r).some((it) => within(it, x, y)); };
+  // Distance from a blast to the nearest part, for splash damage.
+  const tankGap = (r, s) => {
+    const [x, y] = toLocal(r.body, s);
+    return Math.min(Infinity, ...solidParts(r).map((it) => { const [w, h] = Geometry.half(it); return Math.hypot(Math.max(0, Math.abs(x - it.x) - w), Math.max(0, Math.abs(y - it.y - (it.drop || 0)) - h)); }));
+  };
+
+  // Co-op makes enemies and hazards tougher: x1.5 on Normal, x2 on Insane. Solo stays x1.
+  const threat = () => (co ? (Terrain.isInsane() ? 2 : 1.5) : 1);
+
+  // Splash reaches 2.5x further than the old blast + 1 (bullets without a blast keep 1) and does 35% of a direct hit (artillery 60%).
+  const splashReach = (s) => (s.blast ? (s.blast + 1) * 2.5 : 1), SPLASH = .35, SPLASH_ARTY = .6;
+
   // Enemy shells hit you or cover, never other enemies. Direct hit = full damage, splash = half.
   function foeImpact(s) {
-    const body = rig.body, dx = Math.abs(s.x - body.x), dy = Math.abs(s.y - body.y);
-    const hit = dx < 9 * TANK_SIZE && dy < 4 * TANK_SIZE, cover = crates.filter((k) => !k.foe && !k.beast && touches(k, s));
-    const m = friend(), theirs = !!m && Math.abs(s.x - m.rig.body.x) < 9 * TANK_SIZE && Math.abs(s.y - m.rig.body.y) < 4 * TANK_SIZE;
+    if (ally?.hp > 0 && onTank(ally.rig, s)) { ally.hp -= s.dmg; return true; }
+    const hit = onTank(rig, s), cover = crates.filter((k) => !k.foe && !k.beast && touches(k, s));
+    const m = friend(), theirs = !!m && onTank(m.rig, s);
     // March ahead only once the shell is at the tank, so shields only guard the side they sit on.
-    const shield = !cover.length && (hit || Math.hypot(dx, dy) < 14) ? shieldAt(s, hit ? 14 : 0) : null;
+    const shield = !cover.length && hit ? shieldAt(s, 14) : null;
     if (!shield && !hit && !theirs && !cover.length && s.y < Terrain.y(s.x)) return false;
-    if (shield) { blocked(s, shield); return true; }
+    if (shield) { blocked({ ...s, dmg: s.dmg * threat(), punch: s.punch && s.punch * threat() }, shield); return true; }
     Weapons.explode(s);
-    if (hit) { hp -= s.dmg; burnMe(s.x, s.y, heatOf(s)); const level = s.kind === 'bullet' ? 1 : 2; if (Math.random() < (level > 1 ? .5 : .03)) pop(wheelAt(s.x, s.y, .8, level), level); if (level > 1 && Math.random() < .5) snapTrack(s.x, s.y, .8); }
-    else if (!theirs && !cover.length && Math.hypot(dx, dy) <= s.blast + 1 + 5 * TANK_SIZE) hp -= s.dmg / 2;
+    if (hit) { hp -= s.dmg * threat(); burnMe(s.x, s.y, heatOf(s)); const level = s.kind === 'bullet' ? 1 : 2; if (Math.random() < (level > 1 ? .5 : .03)) pop(wheelAt(s.x, s.y, .8, level), level); if (level > 1 && Math.random() < .5) snapTrack(s.x, s.y, .8); }
+    else if (!cover.length && tankGap(rig, s) <= splashReach(s)) hp -= s.dmg * threat() * (s.heavy ? SPLASH_ARTY : SPLASH);
     if (!guest()) for (const k of crates) {
       if (k.foe || k.beast) continue;
       const dmg = s.dmg * (s.kind === 'bullet' ? k.bullet : 1), trap = k.boom || k.wear;
       if (cover.includes(k)) k.hp -= dmg;
-      else if (trap && Math.hypot(k.x - s.x, k.y - s.y) <= s.blast + 1 + k.w / 2) k.hp -= dmg / 2;
+      else if (trap && Math.hypot(k.x - s.x, k.y - s.y) <= splashReach(s) + k.w / 2) k.hp -= dmg * (s.heavy ? SPLASH_ARTY : SPLASH);
       else continue;
       k.byFoe = true;
     }
@@ -5130,14 +5353,14 @@ const GameEngine = (() => {
     const crate = crates.some((k) => touches(k, s));
     if (!crate && s.y < Terrain.y(s.x)) return false;
     Weapons.explode(s);
-    for (const k of crates) if (k.foe && (touches(k, s) || Math.hypot(k.x - s.x, k.y - s.y) <= s.blast + 1 + k.w / 2)) burnFoe(k, s.x, heatOf(s) * (touches(k, s) ? 1 : .5));
+    for (const k of crates) if (k.foe && (touches(k, s) || Math.hypot(k.x - s.x, k.y - s.y) <= splashReach(s) + k.w / 2)) burnFoe(k, s.x, heatOf(s) * (touches(k, s) ? 1 : .5));
     if (guest()) return true;
     // Direct hit = full damage, splash = half.
     for (const k of crates) {
       const dmg = s.dmg * (s.kind === 'bullet' ? k.bullet : 1);
-      if (touches(k, s) || Math.hypot(k.x - s.x, k.y - s.y) <= s.blast + 1 + k.w / 2) k.byFoe = false;
+      if (touches(k, s) || Math.hypot(k.x - s.x, k.y - s.y) <= splashReach(s) + k.w / 2) k.byFoe = false;
       if (touches(k, s)) { k.hp -= dmg; Weapons.splinter(k, s.kind === 'bullet' ? 1 : 5); }
-      else if (Math.hypot(k.x - s.x, k.y - s.y) <= s.blast + 1 + k.w / 2) k.hp -= dmg * (s.heavy ? .75 : .5);
+      else if (Math.hypot(k.x - s.x, k.y - s.y) <= splashReach(s) + k.w / 2) k.hp -= dmg * (s.heavy ? SPLASH_ARTY : SPLASH);
     }
     sweep();
     return true;
@@ -5211,8 +5434,9 @@ const GameEngine = (() => {
       }
       heals = msg.h.filter(([id]) => !co.taken.has(id)).map(([id, x, y, spare, heal, tool]) => ({ id, x, y, spare: !!spare, heal, tool: !!tool, vy: 0 }));
     } else if (msg.t === 'shot') Weapons.add(msg.list);
-    else if (msg.t === 'hurt') hp -= msg.dmg;
-    else if (msg.t === 'boss') Weapons.boss(msg.move, msg.x, msg.y);
+    else if (msg.t === 'hurt') { hp -= msg.dmg; if (msg.kick) rig.body.vy -= msg.kick; }
+    else if (msg.t === 'grab') grab(msg.id);
+    else if (msg.t === 'boss') Weapons.boss(msg.move, msg.x, msg.y, msg.dir);
     else if (msg.t === 'dig') Terrain.crater(msg.x, msg.r, true);
     else if (msg.t === 'take') { co.taken.add(msg.id); heals = heals.filter((h) => h.id !== msg.id); }
     else if (msg.t === 'gone') {
@@ -5270,7 +5494,7 @@ const GameEngine = (() => {
       document.getElementById('fps').textContent = `${fps} FPS`;
       // Two slow readings in a row: draw at normal resolution for the rest of the session.
       slow = fps < 40 && !document.hidden ? slow + 1 : 0;
-      if (slow >= 2) SceneRenderer.soften();
+      if (slow >= 2) { SceneRenderer.soften(fps); slow = 0; }
       frames = 0; since = now;
     }
     let left = Math.min(.2, Math.max(0, (now - last) / 1000));
@@ -5279,7 +5503,7 @@ const GameEngine = (() => {
     do { const dt = Math.min(1 / 30, left); update(dt); left -= dt; } while (left > .001);
     road();
     if (co) sync(now);
-    SceneRenderer.draw({ cam, rig, crates, spikes, wrecks, heals, pools, sick: poison > 0, fires, lowHp: hp < MAX_HP * .3, paper, paths: paths(), checkpoint, mate: friend() });
+    SceneRenderer.draw({ cam, rig, crates, spikes, wrecks, heals, pools, sick: poison > 0, fires, lowHp: hp < MAX_HP * .3, paper, paths: paths(), checkpoint, mate: friend() || (ally?.hp > 0 ? { rig: ally.rig, life: ally.hp / MAX_HP } : null) });
     if (Settings.info && now - hudAt > 100) { hudAt = now; input.hud(hud()); }
     raf = requestAnimationFrame(frame);
   }
@@ -5287,6 +5511,7 @@ const GameEngine = (() => {
   // team = { host, seed, parts: friend's tank } in co-op, nothing when playing alone.
   function start(tank, controls, mapId, team) {
     stop();
+    held = null;
     input = controls;
     
     Terrain.reset(mapId);
@@ -5304,6 +5529,7 @@ const GameEngine = (() => {
       // Your shells; as host also the enemy's.
       Weapons.listen((list) => Net.send({ t: 'shot', list: list.map(({ trail, ...s }) => s) }));
     }
+    ally = !team && Terrain.map().spawn && duoAI ? makeAlly(tank, cell) : null;
     cam = { x: rig.body.x, y: rig.body.y + rig.low, base: cell, cell: cell * Settings.zoom };
     broken = [];
     wrecks = []; heals = [];
@@ -5314,7 +5540,9 @@ const GameEngine = (() => {
     spikes = placed.filter(([, , kind]) => kind === 'spikes').map(([x]) => ({ x }));
     crates = placed.filter(([, , kind]) => kind !== 'spikes').map(([x, row, kind], id) => {
       const o = Terrain.KINDS[kind];
-      return { ...o, id, kind, x, row, max: o.hp, y: Terrain.y(x) - o.h / 2 - row * 2 };
+      // Obstacles only get tougher in co-op Insane (x1.5).
+      const tough = o.hp * (o.foe || o.beast ? threat() : co && Terrain.isInsane() ? 1.5 : 1);
+      return { ...o, id, kind, x, row, hp: tough, max: tough, boom: o.boom && o.boom * threat(), y: Terrain.y(x) - o.h / 2 - row * 2 };
     });
     paper = 1;
     last = performance.now();
@@ -6013,7 +6241,7 @@ const TestScreen = (() => {
 // Entry point: connects rendering and UI.
 MenuBackground.start(document.getElementById('bg'));
 
-const SCREENS = ['menu', 'loading', 'maps', 'garage', 'builder', 'test'];
+const SCREENS = ['menu', 'loading', 'lobby', 'maps', 'garage', 'builder', 'test'];
 const showScreen = (id) => {
   SCREENS.forEach((s) => { document.getElementById(s).hidden = s !== id; });
 };
@@ -6039,7 +6267,7 @@ let testing = null;
 TestScreen.init(document.getElementById('test'), {
   back: () => { GameEngine.stop(); showScreen('builder'); BuilderScreen.open(testing); },
   // Leave a map: back to the menu.
-  quit: () => { GameEngine.stop(); leaveRoom(); showScreen('menu'); },
+  quit: () => { GameEngine.stop(); duoAI = null; leaveRoom(); showScreen('menu'); },
   // Save: leave the test, save the tank, go to the Garage.
   save: (tank) => { GameEngine.stop(); saveTank(tank); },
 });
@@ -6066,13 +6294,12 @@ BuilderScreen.init(document.getElementById('builder'), {
 
 GarageScreen.init(document.getElementById('garage'), {
   // The guest has no map page: going back leaves the room.
-  back: (map) => { if (team && !team.host) { leaveRoom(); goTo('menu'); } else map ? toMaps() : goTo('menu'); },
+  back: (map) => { if (lobby.slot) openLobby(); else map ? toMaps() : goTo('menu'); },
   play: (tank, map) => {
-    if (!team) { showScreen('test'); TestScreen.open(tank, map); return; }
-    team.tank = tank;
-    Net.send({ t: 'ready', map, parts: tank.parts });
-    roomView('Waiting for your friend to pick a tank…');
-    startTeam();
+    if (!lobby.slot) { showScreen('test'); TestScreen.open(tank, map); return; }
+    lobby[lobby.slot] = tank;
+    if (team) { lobby.ready = false; Net.send({ t: 'pick', parts: tank.parts }); }
+    openLobby();
   },
   new: () => edit({ id: Date.now(), parts: [] }),
   open: (tank) => edit(tank),
@@ -6110,16 +6337,12 @@ const saveSettings = () => { try { localStorage.setItem('buildTank.settings', JS
 const mapCards = () => document.querySelectorAll('#maps [data-map]');
 const toMaps = () => goTo('maps', () => mapCards().forEach((b) => SceneRenderer.preview(b.firstElementChild, b.dataset.map)));
 mapCards().forEach((b) => { b.onclick = () => {
-  if (team) {
-    Object.assign(team, { map: b.dataset.map, tank: null, friend: null });
-    Net.send({ t: 'map', map: team.map, insane: isInsane() });
-  }
   goTo('garage', () => GarageScreen.show(b.dataset.map));
 }; });
 const isInsane = () => document.querySelector('#difficulty [data-mode="insane"]').getAttribute('aria-pressed') === 'true';
-document.querySelectorAll('#difficulty button').forEach((b) => { b.onclick = () => {
+document.querySelectorAll('#difficulty [data-mode]').forEach((b) => { b.onclick = () => {
   Terrain.setInsane(b.dataset.mode === 'insane');
-  document.querySelectorAll('#difficulty button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+  document.querySelectorAll('#difficulty [data-mode]').forEach((o) => o.setAttribute('aria-pressed', o === b));
 }; });
 document.querySelector('#maps .round').onclick = () => { leaveRoom(); goTo('menu'); };
 
@@ -6140,7 +6363,7 @@ const roomHome = (text = 'Play together against enemies') => roomView(text, 'hom
 
 function enterRoom(slot) {
   roomView('Connecting…');
-  Net.join(slot, () => { team = { host: false }; roomView('Connected! Waiting for the host to pick a map…'); }, roomHome);
+  Net.join(slot, () => { team = { host: false }; newLobby(); room.hidden = true; openLobby(); }, roomHome);
 }
 function showRooms() {
   roomView('Searching for rooms…', 'join');
@@ -6166,19 +6389,76 @@ function leaveRoom() {
   Terrain.setInsane(isInsane());
 }
 
-function startTeam() {
-  if (!team.host || !team.tank || !team.friend) return;
+// Lobby for Duo (AI or friend): both tanks at the sides, the map in the middle.
+let duoAI = null, lobby = {};
+const lobbyEl = document.getElementById('lobby');
+const inLobby = (q) => lobbyEl.querySelector(q);
+const mapIds = () => [...mapCards()].map((b) => b.dataset.map);
+const newLobby = () => { lobby = { map: 0, me: null, friend: null, slot: null, selected: false, ready: false }; };
+function openLobby() { lobby.slot = null; showScreen('lobby'); drawLobby(); }
+function drawLobby() {
+  if (lobbyEl.hidden) return;
+  const host = !team || team.host, id = mapIds()[lobby.map];
+  for (const [key, title] of [['friend', team ? 'Friend' : 'AI'], ['me', 'You']]) {
+    const box = inLobby(`[data-slot="${key}"]`), tank = lobby[key], canvas = box.querySelector('canvas');
+    box.querySelector('b').textContent = title + (team && !team.host === (key === 'me') && lobby.ready ? ' ✔ Ready' : '');
+    canvas.style.visibility = tank ? 'visible' : 'hidden';   // keeps its space when empty
+    if (tank) PartRenderer.thumbnail(canvas, tank.parts, 220, 130);
+    const mine = key === 'me' || !team;
+    box.querySelector('span').textContent = tank ? tank.name || '' : mine ? 'Choose your tank in the garage +' : 'Waiting for your friend…';
+    box.disabled = !mine;
+  }
+  lobbyEl.querySelectorAll('#ldiff button').forEach((b) => { b.setAttribute('aria-pressed', (b.dataset.mode === 'insane') === Terrain.isInsane()); b.disabled = !host; });
+  SceneRenderer.preview(inLobby('.view canvas'), id);
+  inLobby('.view span').textContent = mapCards()[lobby.map].textContent.trim();
+  lobbyEl.querySelectorAll('[data-step]').forEach((b) => { b.hidden = !host; });
+  const go = inLobby('[data-go]');
+  go.textContent = host ? (lobby.selected ? 'Play' : 'Select') : lobby.ready ? 'Waiting…' : 'Ready';
+  go.disabled = host ? lobby.selected && (!lobby.me || (!!team && !lobby.ready)) : !lobby.me || !lobby.selected || lobby.ready;
+  inLobby('small').textContent = !lobby.me ? 'Choose your tank first' : !lobby.selected ? (host ? 'Pick a map' : 'Host is picking a map…') : team && !lobby.ready ? (host ? 'Waiting for your friend to be ready…' : 'Press Ready') : '';
+}
+const sendMap = () => { if (team?.host) Net.send({ t: 'map', map: lobby.map, insane: isInsane(), selected: lobby.selected }); };
+lobbyEl.querySelectorAll('.slot').forEach((b) => { b.onclick = () => { lobby.slot = b.dataset.slot; showScreen('garage'); GarageScreen.show(mapIds()[lobby.map]); }; });
+lobbyEl.querySelectorAll('[data-step]').forEach((b) => { b.onclick = () => {
+  const n = mapIds().length;
+  Object.assign(lobby, { map: (lobby.map + Number(b.dataset.step) + n) % n, selected: false, ready: false });
+  sendMap(); drawLobby();
+}; });
+lobbyEl.querySelectorAll('#ldiff button').forEach((b) => { b.onclick = () => {
+  document.querySelector(`#difficulty [data-mode="${b.dataset.mode}"]`).click();
+  Object.assign(lobby, { selected: false, ready: false });
+  sendMap(); drawLobby();
+}; });
+inLobby('[data-go]').onclick = () => {
+  if (team && !team.host) { lobby.ready = true; Net.send({ t: 'ready', map: lobby.map, parts: lobby.me.parts }); drawLobby(); return; }
+  if (!lobby.selected) { lobby.selected = true; sendMap(); if (team && lobby.me) Net.send({ t: 'pick', parts: lobby.me.parts }); drawLobby(); return; }
+  if (!team) { duoAI = { parts: lobby.friend?.parts }; showScreen('test'); TestScreen.open(lobby.me, mapIds()[lobby.map]); return; }
   const seed = Math.random() * 1e9 | 0;
+  Net.send({ t: 'pick', parts: lobby.me.parts });
   Net.send({ t: 'start', seed });
   launch(seed);
-}
+};
+inLobby('.round').onclick = () => { leaveRoom(); goTo('menu'); };
 function launch(seed) {
   room.hidden = true;
   showScreen('test');
-  TestScreen.open(team.tank, team.map, { host: team.host, seed, parts: team.friend });
-  team.tank = team.friend = null;
+  TestScreen.open(lobby.me, mapIds()[lobby.map], { host: team.host, seed, parts: lobby.friend.parts });
   MenuScreen.toast('Friend joined the battle');
 }
+
+// Play: Solo or Duo, then Duo: with AI or with a friend.
+const mode = document.getElementById('mode');
+function ask(title, a, onA, b, onB) {
+  mode.querySelector('strong').textContent = title;
+  for (const [q, label, act] of [['[data-a]', a, onA], ['[data-b]', b, onB]]) {
+    const button = mode.querySelector(q);
+    button.textContent = label;
+    button.onclick = () => { mode.hidden = true; act(); };
+  }
+  mode.hidden = false;
+}
+mode.onclick = (e) => { if (e.target === mode || e.target.closest('[data-close]')) mode.hidden = true; };
+const playMenu = () => { duoAI = null; newLobby(); ask('Play', 'Solo', toMaps, 'Duo', () => ask('Duo', 'With AI', openLobby, 'With friend', () => roomHome())); };
 
 roomEl('[data-create]').onclick = () => roomView('Create room', 'create');
 roomEl('[data-join]').onclick = showRooms;
@@ -6190,7 +6470,7 @@ roomEl('[data-make]').onclick = () => {
   Net.host(
     name,
     () => roomView(`Room “${name}” is open. Waiting for your friend…`),
-    () => { team = { host: true }; room.hidden = true; MenuScreen.toast('Friend connected. Pick a map'); toMaps(); },
+    () => { team = { host: true }; newLobby(); room.hidden = true; MenuScreen.toast('Friend connected'); openLobby(); },
     roomHome,
   );
 };
@@ -6199,17 +6479,21 @@ roomEl('[data-close]').onclick = () => { leaveRoom(); showScreen('menu'); };
 Net.on.message = (m) => {
   if (!team) return;
   if (m.t === 'map' && !team.host) {
-    Object.assign(team, { map: m.map, tank: null, friend: null });
+    Object.assign(lobby, { map: m.map, selected: m.selected, ready: false });
     Terrain.setInsane(m.insane);
-    room.hidden = true;
-    goTo('garage', () => GarageScreen.show(m.map));
-  } else if (m.t === 'ready') {
-    if (m.map !== team.map) return;
-    team.friend = m.parts;
-    if (!team.tank) MenuScreen.toast('Your friend is ready');
-    startTeam();
+    drawLobby();
+  } else if (m.t === 'pick') {
+    lobby.friend = { name: '', parts: m.parts };
+    if (team.host) lobby.ready = false;
+    drawLobby();
+  } else if (m.t === 'ready' && team.host) {
+    if (m.map !== lobby.map || !lobby.selected) return;
+    lobby.friend = { name: '', parts: m.parts };
+    lobby.ready = true;
+    drawLobby();
+    if (lobbyEl.hidden) MenuScreen.toast('Your friend is ready');
   } else if (m.t === 'start' && !team.host) launch(m.seed);
-  else GameEngine.receive(m);
+   else GameEngine.receive(m);
 };
 // The host can keep playing alone; the guest cannot.
 Net.on.lost = () => {
@@ -6219,7 +6503,7 @@ Net.on.lost = () => {
 
 // Next stage: replace each action with a real screen change.
 const ACTIONS = {
-  play: toMaps,
+  play: playMenu,
   multi: () => roomHome(),
   garage: () => goTo('garage', () => GarageScreen.show()),
   settings: () => { document.getElementById('settings').hidden = false; },
