@@ -217,10 +217,16 @@ body.freeplay #vitals > :last-child { display: none; }
 #topright { position: absolute; top: 10px; right: max(12px, env(safe-area-inset-right)); display: flex; align-items: center; gap: 10px; }
 #topright .hud-round, #topright #save { position: static; }
 #respawn { background: #f2a93b; }
+#respawn[data-wait] { background: #6d7278; }
+#respawn[data-wait] svg { display: none; }
+#respawn[data-wait]::after { content: attr(data-wait); font-size: 22px; font-weight: 700; color: #fff; }
 #lamps { background: #f2a93b; }
 #lamps[aria-pressed="false"] { background: #6d7278; }
 #saws { background: #d9483b; }
 #armor { background: #4f7f3a; }
+#tow { background: #6d7278; touch-action: none; }
+#tow[aria-pressed="true"] { background: #2f7dd1; }
+#tow[hidden] { display: none; }
 #flame { background: conic-gradient(#e8641b calc(var(--fuel, 1) * 1turn), #55585c 0); touch-action: none; }
 #flame[aria-pressed="false"] { opacity: .65; }
 #armor[aria-pressed="false"] { background: #6d7278; }
@@ -263,7 +269,8 @@ body.freeplay #vitals > :last-child { display: none; }
 #settings strong, #pause strong, #settings [data-close] { grid-column: 1 / -1; }
 .modal b { font-size: 20px; }
 /* Zoom pill ( + | - ) with AUTO under it. */
-#zoom-in, #zoom-out { top: 58px; width: 36px; height: 34px; font-size: 20px; }
+#zoom-in, #zoom-out { top: 58px; width: 36px; height: 34px; display: flex; justify-content: center; align-items: center; padding: 0; }
+#bzoom-in:disabled, #bzoom-out:disabled { opacity: .4; }
 #zoom-in { right: calc(max(12px, env(safe-area-inset-right)) + 33px); border-radius: 17px 0 0 17px; }
 #zoom-out { right: max(12px, env(safe-area-inset-right)); border-radius: 0 17px 17px 0; }
 #autoai { right: max(12px, env(safe-area-inset-right)); top: 98px; width: 69px; height: 32px; border-radius: 16px; font-size: 14px; font-weight: bold; }
@@ -272,13 +279,15 @@ body.freeplay #vitals > :last-child { display: none; }
 .pad.bot i { opacity: .35; }
 .pad.bot b::before { content: "A"; position: absolute; inset: 0; z-index: 1; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 28px; font-weight: bold; text-shadow: 0 2px 3px #000a; }
 #fps { position: absolute; left: 74%; translate: -50% 0; bottom: max(4px, env(safe-area-inset-bottom)); color: #fff; font-size: 11px; text-shadow: 0 1px 2px #000a; pointer-events: none; }
+#test button { touch-action: none; }
+#spawnmenu button { touch-action: manipulation; }
 #test.editing #zoom-in, #test.editing #zoom-out, #test.editing #autoai, #test.editing #fps { display: none; }
 #editbar { position: absolute; top: 10px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px 14px; border-radius: 16px; background: #fff8ea; color: #4a3420; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 0 #b9824a; }
 #editbar button:not(#ui-reset) { height: 34px; padding: 0 14px; border: 0; border-radius: 10px; background: #e8772e; color: #fff; font: inherit; }
 #ui-reset { height: 34px; padding: 0 14px; border: 0; border-radius: 10px; background: #9a9eac; color: #fff; font: inherit; }
 #editbar label { display: flex; align-items: center; gap: 6px; }
 #ui-size { width: 90px; accent-color: #e8772e; }
-#test.editing #gunhud, #test.editing #gear, #test.editing #respawn, #test.editing #lamps, #test.editing #saws, #test.editing #flame, #test.editing #armor, #test.editing #save { display: none; }
+#test.editing #gunhud, #test.editing #gear, #test.editing #respawn, #test.editing #lamps, #test.editing #saws, #test.editing #flame, #test.editing #armor, #test.editing #tow, #test.editing #save { display: none; }
 #test.editing .drive, #test.editing .pad { outline: 2px dashed #fff; outline-offset: 3px; touch-action: none; }
 .modal strong { font-size: 20px; text-align: center; }
 .modal button { flex: none; display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: #f2e6d0; color: inherit; font: inherit; font-size: 17px; }
@@ -524,7 +533,8 @@ body.freeplay #vitals > :last-child { display: none; }
       <button class="tool" data-edit="behind">Behind</button>
       <span id="info"></span>
       <button id="color-btn" aria-label="Color"></button>
-      <button class="tool" id="widen" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M3 3h7v3H6v4H3zM14 3h7v7h-3V6h-4zM3 14h3v4h4v3H3zM18 14h3v7h-7v-3h4z"/></svg> Big canvas</button>
+      <button class="tool" id="bzoom-in" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.700 15.700L21 21M7.500 10.500h6M10.5 7.500v6"/></svg></button>
+      <button class="tool" id="bzoom-out" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.700 15.700L21 21M7.500 10.500h6"/></svg></button>
       <button class="tool next" data-action="next">Next</button>
     </div>
     <div id="stage">
@@ -576,6 +586,7 @@ body.freeplay #vitals > :last-child { display: none; }
       <button class="hud-round" id="saws" aria-label="Saw" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path fill-rule="evenodd" d="M23.0 12.0L18.8 15.5L20.9 18.5L15.5 18.8L15.4 22.5L10.8 19.5L8.6 22.5L6.6 17.4L3.1 18.5L4.5 13.2L1.0 12.0L5.2 8.5L3.1 5.5L8.5 5.2L8.6 1.5L13.2 4.5L15.4 1.5L17.4 6.6L20.9 5.5L19.5 10.8ZM12 8.500a3.500 3.500 0 1 0 .01 0z"/></svg></button>
       <button class="hud-round" id="flame" aria-label="Flamethrower" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M13 2c1 4 6 6 6 12a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 2-2 1-5 2-8z"/></svg></button>
       <button class="hud-round" id="armor" aria-label="Armor hatch" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l8 3v6c0 5-3.400 9-8 11-4.600-2-8-6-8-11V5z"/></svg></button>
+      <button class="hud-round" id="tow" aria-label="Tow hook" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v8a5 5 0 1 1-8-4"/><circle cx="12" cy="4.5" r="2.2"/><path d="M4 11l-1 3.500M4 11l3.200 1.500"/></svg></button>
       <button class="hud-round" id="respawn" aria-label="Reset tank"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 4a8 8 0 11-7.700 10h3.200A5 5 0 1012 7v3.500L6 6l6-4.500z"/></svg></button>
     </div>
     <button class="drive" id="left" aria-label="Drive left"></button>
@@ -583,8 +594,8 @@ body.freeplay #vitals > :last-child { display: none; }
     <div id="gunhud"></div>
   <div id="pads"></div>
     <span id="fps"></span>
-    <button class="hud-round" id="zoom-in" aria-label="Zoom in">+</button>
-    <button class="hud-round" id="zoom-out" aria-label="Zoom out">−</button>
+    <button class="hud-round" id="zoom-in" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.700 15.700L21 21M7.500 10.500h6M10.5 7.500v6"/></svg></button>
+    <button class="hud-round" id="zoom-out" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.700 15.700L21 21M7.500 10.500h6"/></svg></button>
     <button class="hud-round" id="autoai" aria-pressed="false">AUTO</button>
     <div id="editbar" hidden><span>Drag to move</span><label>Size<input id="ui-size" type="range" min="70" max="140" step="5"></label><button id="ui-reset">Reset</button><button id="ui-done">Done</button></div>
   </section>
@@ -2460,7 +2471,8 @@ const GunLimit = (() => {
 
 const GridBuilder = (() => {
   const COLS = 40, ROWS = 22;
-  let canvas, ctx, onChange, wide = 1, cell = 10, ox = 0, oy = 0;
+  const ZOOMS = [1, 1.3, 1.6];   // 1 = closest (normal), 1.6 = biggest build area
+  let canvas, ctx, onChange, wide = 1, fit = false, cell = 10, ox = 0, oy = 0;
   let items = [], history = [], selected = [], drag = null, ghost = null, multi = false, box = null;
   // Buildable area = the whole visible grid (updated on every render).
   let minX = 0, maxX = COLS, minY = 0, maxY = ROWS;
@@ -2519,15 +2531,9 @@ const GridBuilder = (() => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cw, ch);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cell = Math.min(w / COLS, h / ROWS) / wide;
-    ox = (w - COLS * cell) / 2; oy = (h - ROWS * cell) / 2;
-    const extraX = Math.floor(ox / cell), extraY = Math.floor(oy / cell);
-    const free = wide > 1;
-    minX = free ? -extraX : 0; maxX = free ? COLS + extraX : COLS; minY = free ? -extraY : 0; maxY = free ? ROWS + extraY : ROWS;
-    if (!free) {
-      ctx.fillStyle = '#7a5a3a2e';
-      ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.rect(ox, oy, COLS * cell, ROWS * cell); ctx.fill('evenodd');
-    }
+    // A tank bigger than the normal view opens zoomed out far enough to show all of it.
+    if (fit) { wide = ZOOMS.find((z) => !outside(z)) ?? ZOOMS.at(-1); fit = false; zoomButtons(); }
+    ({ cell, ox, oy, minX, maxX, minY, maxY } = view(wide));
 
     ctx.strokeStyle = '#dcdcdc';
     ctx.lineWidth = 1;
@@ -2535,7 +2541,6 @@ const GridBuilder = (() => {
     for (let x = ox % cell; x <= w; x += cell) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
     for (let y = oy % cell; y <= h; y += cell) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
     ctx.stroke();
-    if (wide === 1) { ctx.strokeStyle = '#e8772e'; ctx.lineWidth = 3; ctx.setLineDash([9, 6]); ctx.strokeRect(ox + 1, oy + 1, COLS * cell - 2, ROWS * cell - 2); ctx.setLineDash([]); ctx.lineWidth = 1; }
 
     ctx.translate(ox, oy);
     // No outline: selected parts are marked by shadow only.
@@ -2697,22 +2702,33 @@ const GridBuilder = (() => {
     return Math.min(limit, Math.floor(Math.min((maxX - minX) / hw, (maxY - minY) / hh) * 5) * 10);
   }
 
-  const outside = () => items.some((it) => { const [hw, hh] = half(it); return it.x - hw < -.01 || it.x + hw > COLS + .01 || it.y - hh < -.01 || it.y + hh > ROWS + .01; });
-
-  // Shrinking is refused while parts still sit outside the normal canvas.
-  function setWide(on) {
-    const out = outside();
-    wide = on || out ? 1.6 : 1; render();
-    return wide > 1;
+  // Grid size and buildable area at a zoom step: the whole visible grid can be built on.
+  function view(z) {
+    const w = canvas.clientWidth, h = canvas.clientHeight, size = Math.min(w / COLS, h / ROWS) / z;
+    const x = (w - COLS * size) / 2, y = (h - ROWS * size) / 2, ex = Math.floor(x / size), ey = Math.floor(y / size);
+    return { cell: size, ox: x, oy: y, minX: -ex, maxX: COLS + ex, minY: -ey, maxY: ROWS + ey };
+  }
+  function outside(z) {
+    const v = view(z);
+    return items.some((it) => { const [hw, hh] = half(it); return it.x - hw < v.minX - .01 || it.x + hw > v.maxX + .01 || it.y - hh < v.minY - .01 || it.y + hh > v.maxY + .01; });
+  }
+  function zoomButtons() {
+    document.getElementById('bzoom-in').disabled = wide === ZOOMS[0];
+    document.getElementById('bzoom-out').disabled = wide === ZOOMS.at(-1);
+  }
+  // dir: -1 closer, 1 further. Zooming in is refused while a part would be left outside the screen.
+  function zoom(dir) {
+    const next = ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, ZOOMS.indexOf(wide) + dir))];
+    if (next < wide && outside(next)) return false;
+    wide = next; zoomButtons(); render();
+    return true;
   }
   function setMulti(on) { multi = on; box = null; if (!on) selected = []; render(); }
 
   function load(parts) {
     items = parts.map((p) => ({ ...p }));
     history = []; selected = []; drag = null; box = null;
-    // A tank that is already bigger than the border opens with the big canvas.
-    wide = outside() ? 1.6 : 1;
-    document.getElementById('widen').setAttribute('aria-pressed', wide > 1);
+    fit = true;
     render();
   }
 
@@ -2773,7 +2789,7 @@ const GridBuilder = (() => {
     window.addEventListener('resize', render);
   }
 
-  return { init, load, place, preview, tune, maxSize, setMulti, setWide, actions, parts: () => items.map((it) => ({ ...it })) };
+  return { init, load, place, preview, tune, maxSize, setMulti, zoom, actions, parts: () => items.map((it) => ({ ...it })) };
 })();
 </script>
   <script>
@@ -4037,6 +4053,45 @@ const SceneRenderer = (() => {
     return g;
   }
 
+  // How much of the screen a tank covers (measured once).
+  function bulk(rig) {
+    if (rig.bulk) return rig.bulk;
+    const xs = [], ys = [];
+    for (const it of rig.items) {
+      if (it.floating) continue;
+      const [w, h] = Geometry.size(it);
+      xs.push(it.x - w / 2, it.x + w / 2); ys.push(it.y - h / 2, it.y + h / 2);
+    }
+    return rig.bulk = (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)) || 1;
+  }
+  // Rust: rubber stays black, only its rim corrodes; iron wheels get blotches all over. The spots turn with the wheel.
+  function rustWheel(rig, w, c) {
+    const d = PARTS_CATALOG.PARTS[w.it.type], tyre = d.shape === 'wheel' && d.style !== 'gear' && d.style !== 'wagon' && w.it.type !== 'woodWheel';
+    const [x, y] = TankPhysics.world(rig.body, w.x, w.y), px = x * c, py = (y + (w.drop || 0) + w.r * (w.it.flat > 1 ? .05 : w.it.flat ? .16 : 0)) * c;
+    const R = w.r * (tyre ? .52 : .8) * c, turn = (w.it.roll || 0) / w.r * (w.it.flip ? -1 : 1) + w.x;
+    const dot = (color, a, far, size) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px + Math.cos(turn + a) * R * far, py + Math.sin(turn + a) * R * far, R * size, 0, Math.PI * 2); ctx.fill(); };
+    ctx.save();
+    ctx.fillStyle = '#8a451a40'; ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#7b3a12cc'; ctx.lineWidth = R * .14; ctx.setLineDash([R * .5, R * .16, R * .2, R * .28]); ctx.lineDashOffset = -turn * R;
+    ctx.beginPath(); ctx.arc(px, py, R * .9, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 6; i++) {
+      const a = i * 2.4, far = .25 + (i * 37 % 55) / 100, size = .07 + (i * 13 % 7) / 80;
+      dot('#6e3210d0', a, far, size);
+      dot('#c4702ccc', a + .12, far - .04, size * .55);
+      dot('#e59a4aaa', a - .2, far + .1, size * .25);
+    }
+    ctx.restore();
+  }
+  // Tow rope with a hook on the far end, sagging when slack.
+  function towRope(from, to, c) {
+    const side = Math.sign(to.x - from.x) || 1, x1 = (from.x + side * 2) * c, y1 = from.y * c, x2 = (to.x - side * 2) * c, y2 = to.y * c;
+    const sag = Math.max(.3, 5 - Math.abs(to.x - from.x) * .25) * c, mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + sag;
+    ctx.save(); ctx.lineCap = 'round';
+    for (const [color, wide] of [['#2b2118', .42], ['#c9a46a', .24]]) { ctx.strokeStyle = color; ctx.lineWidth = wide * c; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke(); }
+    ctx.fillStyle = '#3a3d42'; ctx.beginPath(); ctx.arc(x1, y1, c * .4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#3a3d42'; ctx.lineWidth = c * .28; ctx.beginPath(); ctx.arc(x2, y2, c * .65, -.6, Math.PI * 1.35); ctx.stroke();
+    ctx.restore();
+  }
   function tank(rig, c) {
     const b = rig.body;
     const place = (it, x, y, turn) => {
@@ -4111,11 +4166,23 @@ const SceneRenderer = (() => {
           place(it, it.x, (hub / c), angle);
           ctx.restore();
         } else place(it, it.x, it.y + (wheel ? it.drop : 0), angle);
-        if (it.snagged) {   // barbed wire wound round the front of the chain
-          const [w, h] = Geometry.size(it), px = (it.x + w * .36) * c, py = (it.y + it.drop) * c;
-          ctx.strokeStyle = '#41454b'; ctx.lineWidth = c * .18;
-          for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(px + (i - 1.5) * c * .5, py, c * .55, h * c * .55, .35, 0, Math.PI * 2); ctx.stroke(); }
-          for (let i = 0; i < 6; i++) { const bx = px + (i - 2.5) * c * .42, by = py + (i % 2 ? -1 : 1) * h * c * .4; line('#c9ccd1', c * .14, [[bx - c * .2, by - c * .2], [bx + c * .2, by + c * .2]]); }
+        if (it.snagged) {   // barbed wire knotted round the front of the chain, a loose end dragging behind
+          const [w, h] = Geometry.size(it), px = (it.x + w * .34) * c, py = (it.y + it.drop) * c, rx = h * c * .62, ry = h * c * .58;
+          const loops = [[-.7, -.05, .5, 1], [-.2, .08, -.35, .85], [.25, -.06, .15, 1.05], [.7, .05, -.6, .8]];
+          ctx.lineCap = 'round';
+          const tail = () => { ctx.beginPath(); ctx.moveTo(px - c, py + ry * .7); ctx.bezierCurveTo(px - c * 3, py + ry * .2, px - c * 3.5, py + ry * 1.3, px - c * 5.5, py + ry); ctx.stroke(); };
+          for (const [color, wide] of [['#1f2226', .3], ['#8d949c', .15], ['#e4e8ec', .05]]) {
+            ctx.strokeStyle = color; ctx.lineWidth = c * wide;
+            for (const [dx, dy, tilt, k] of loops) { ctx.beginPath(); ctx.ellipse(px + dx * c, py + dy * c, rx * .55 * k, ry * k, tilt, 0, Math.PI * 2); ctx.stroke(); }
+            tail();
+          }
+          const barbs = [];
+          for (const [dx, dy, tilt, k] of loops) for (let t = dx * 3; t < dx * 3 + 6; t += 1.55) {
+            const ex = Math.cos(t) * rx * .55 * k, ey = Math.sin(t) * ry * k;
+            barbs.push([px + dx * c + ex * Math.cos(tilt) - ey * Math.sin(tilt), py + dy * c + ex * Math.sin(tilt) + ey * Math.cos(tilt)]);
+          }
+          for (const [bx, by] of barbs.concat([[px - c * 2.6, py + ry * .65], [px - c * 4.3, py + ry]]))
+            for (const [color, wide] of [['#1f2226', .2], ['#d3d8dd', .08]]) { line(color, c * wide, [[bx - c * .24, by - c * .24], [bx + c * .24, by + c * .24]]); line(color, c * wide, [[bx - c * .2, by + c * .22], [bx + c * .2, by - c * .22]]); }
         }
       }
       ctx.restore();
@@ -4766,6 +4833,7 @@ const SceneRenderer = (() => {
 
   // Fixed scenery is painted once on a wider spare canvas, then only moved. Repainted when the view leaves it.
   const layers = {}, MARGIN = 128;
+  let calm = 0, lastRoad = '';
   function layer(name, key, x, y, W, H, dpr, paint) {
     const l = layers[name] ||= { canvas: document.createElement('canvas') };
     if (l.key !== key || Math.abs(x - l.x) > MARGIN || Math.abs(y - l.y) > MARGIN) {
@@ -4835,7 +4903,7 @@ const SceneRenderer = (() => {
     ctx.restore();
   }
 
-  function draw({ cam, rig, crates, spikes = [], wrecks = [], heals = [], pools = [], sick, fires = [], lowHp, paper, paths, checkpoint, mate, dead }) {
+  function draw({ cam, rig, crates, spikes = [], wrecks = [], heals = [], pools = [], sick, fires = [], lowHp, paper, paths, checkpoint, mate, rope, dead }) {
     const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(sharpness, window.devicePixelRatio || 1);
     if (!W) return;
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
@@ -4843,27 +4911,39 @@ const SceneRenderer = (() => {
     const map = Terrain.map(), c = cam.cell, sky = ctx.createLinearGradient(0, 0, 0, H);
     sky.addColorStop(0, map.sky[0]); sky.addColorStop(.7, map.sky[1]);
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-    const lift = (cam.y * c) * .15, id = `${Terrain.version()}|${W}|${H}|${dpr}`;
-    backdrop(map.scenery, W, H, cam.x * c);
+    cam.panX = (cam.panX ?? cam.x * c) + (cam.x - (cam.lastX ?? cam.x)) * c;
+    cam.panY = (cam.panY ?? cam.y * c) + (cam.y - (cam.lastY ?? cam.y)) * c;
+    cam.lastX = cam.x; cam.lastY = cam.y;
+    const lift = cam.panY * .15, id = `${map.scenery}|${map.hill}|${map.far}|${W}|${H}|${dpr}`;
+    backdrop(map.scenery, W, H, cam.panX);
     for (const [name, speed, gap, base, amp, colors] of [['far', .1, .3, .66, .3, map.far], ['near', .22, .19, .72, .16, map.near]])
-      scroller(name, id, cam.x * c, speed, lift, W, H, dpr, (scroll, wide) => mountains(wide, H, scroll, speed, W * gap, base, amp, ...colors));
+      scroller(name, id, cam.panX, speed, lift, W, H, dpr, (scroll, wide) => mountains(wide, H, scroll, speed, W * gap, base, amp, ...colors));
     if (map.hill) {
-      scroller('hill', id, cam.x * c, .35, 0, W, H, dpr, (scroll, wide) => horizon(map, wide, H, scroll, 'still'));
-      horizon(map, W, H, cam.x * c, 'live');
+      scroller('hill', id, cam.panX, .35, 0, W, H, dpr, (scroll, wide) => horizon(map, wide, H, scroll, 'still'));
+      horizon(map, W, H, cam.panX, 'live');
     }
 
     const shake = Weapons.shake();
     const tx = W * .38 - cam.x * c + (Math.random() - .5) * shake * c, ty = H * .64 - cam.y * c + (Math.random() - .5) * shake * c;
     const x0 = Math.floor((cam.x - W * .38 / c) / Terrain.STEP - 4) * Terrain.STEP, x1 = x0 + W / c + 6;
-    const road = layer('road', `${id}|${c.toFixed(2)}`, cam.x * c, cam.y * c, W, H, dpr, () => {
-      const left = Math.floor((cam.x - (W * .38 + MARGIN) / c) / Terrain.STEP - 4) * Terrain.STEP, right = left + (W + MARGIN * 2) / c + 6;
-      ctx.translate(W * .38 - cam.x * c, H * .64 - cam.y * c);
-      scenery(map.scenery, left, right, c);
-      ground(left, right, cam.y * c + H * .36 + MARGIN + 4, c);
-    });
-    paste(road, tx + road.x - W * .38 - MARGIN, ty + road.y - H * .64 - MARGIN, dpr);
-    ctx.save();
-    ctx.translate(tx, ty);
+    const roadKey = `${Terrain.version()}|${id}|${c.toFixed(2)}`;
+    calm = roadKey === lastRoad ? calm + 1 : 0; lastRoad = roadKey;
+    if (calm > 6) {
+      const road = layer('road', roadKey, cam.x * c, cam.y * c, W, H, dpr, () => {
+        const left = Math.floor((cam.x - (W * .38 + MARGIN) / c) / Terrain.STEP - 4) * Terrain.STEP, right = left + (W + MARGIN * 2) / c + 6;
+        ctx.translate(W * .38 - cam.x * c, H * .64 - cam.y * c);
+        scenery(map.scenery, left, right, c);
+        ground(left, right, cam.y * c + H * .36 + MARGIN + 4, c);
+      });
+      paste(road, tx + road.x - W * .38 - MARGIN, ty + road.y - H * .64 - MARGIN, dpr);
+      ctx.save();
+      ctx.translate(tx, ty);
+    } else {
+      ctx.save();
+      ctx.translate(tx, ty);
+      scenery(map.scenery, x0, x1, c);
+      ground(x0, x1, (cam.y + H / c) * c + 4, c);
+    }
     if (Terrain.map().spawn && !(Terrain.sandbox() && !Terrain.sandbox().play)) for (let x = Terrain.CP; x <= Terrain.goal(); x += Terrain.CP) {
       if (Math.abs(x - cam.x) > W / c) continue;
       const y = Terrain.y(x), finish = x === Terrain.goal();
@@ -4873,7 +4953,7 @@ const SceneRenderer = (() => {
       else { fill(x <= checkpoint ? '#3fbf3f' : '#e0392b', [[(x + .25) * c, (y - 12) * c], [(x + 6) * c, (y - 10) * c], [(x + .25) * c, (y - 8) * c]]); }
     }
     for (const k of spikes) if (Math.abs(k.x - cam.x) < W / c) obstacle('spikes', k.x, Terrain.y(k.x), c, 0, map);
-    for (const k of crates) if (Math.abs(k.x - cam.x) < W / c) obstacle(k.kind, k.x, k.y, c, k.face, k);
+    for (const k of crates.filter((o) => Math.abs(o.x - cam.x) < W / c).sort((p, q) => q.w * q.h - p.w * p.h)) obstacle(k.kind, k.x, k.y, c, k.face, k);
     for (const k of crates) if (k.hp < k.max) {
       const top = (k.y - k.h / 2 - .6) * c, left = (k.x - 1.5) * c;
       for (const [color, part] of [['#0006', 1], [k.hp > k.max * .6 ? '#62c800' : k.hp > k.max * .3 ? '#f0b60c' : '#d81818', Math.max(0, k.hp / k.max)]]) fill(color, [[left, top], [left + 3 * c * part, top], [left + 3 * c * part, top + .35 * c], [left, top + .35 * c]]);
@@ -4890,13 +4970,14 @@ const SceneRenderer = (() => {
       // Drops are flat icons: medkit (HP), wrench (repair) or the Saw button's blade (spare saw).
       dropIcon(m, px, py, 1.9 * c);
     }
-    if (mate) tank(mate.rig, c);
-    if (!dead) tank(rig, c);
-    if (rig.rust) for (const w of rig.wheels) {   // rubber stays black: only its metal rim rusts
-      const [x, y] = TankPhysics.world(rig.body, w.x, w.y), d = PARTS_CATALOG.PARTS[w.it.type];
-      const tyre = d.shape === 'wheel' && d.style !== 'gear' && d.style !== 'wagon' && w.it.type !== 'woodWheel';
-      disc('#9a4f1c99', x * c, (y + (w.drop || 0) + w.r * (w.it.flat > 1 ? .05 : w.it.flat ? .16 : 0)) * c, w.r * (tyre ? .45 : 1) * c);
+    for (const r of [mate?.rig, dead ? null : rig].filter(Boolean).sort((p, q) => bulk(q) - bulk(p))) {
+      const was = PartRenderer.lights.on;
+      if (r !== rig && r.lamp !== undefined) PartRenderer.lights.on = r.lamp;
+      tank(r, c);
+      PartRenderer.lights.on = was;
     }
+    if (rope) towRope(rope[0].body, rope[1].body, c);
+    if (rig.rust) for (const w of rig.wheels) rustWheel(rig, w, c);
     // Fire starts just under the real surface of each tank: the body is drawn off screen and scanned from the top.
     // unit = map units per part unit. Returns [x, y] relative to the tank's origin, in map units.
     const spots = (parts, unit) => {
@@ -5097,7 +5178,7 @@ const GameEngine = (() => {
     const pool = TankStore.templates().filter((t) => JSON.stringify(t.parts) !== JSON.stringify(mine.parts));
     const r = TankRigBuilder.build(JSON.parse(JSON.stringify(duoAI?.parts || [...TankStore.templates(), ...TankStore.list()].find((t) => t.id === Terrain.sandbox()?.aiTank)?.parts || pool[Math.floor(Math.random() * pool.length)].parts)));
     prepare(r, cell);
-    const a = { rig: r, hp: maxHp(), drive: 0, cool: 2, think: 0, error: 0 };
+    const a = { rig: r, hp: maxHp(), drive: 0, cool: 2, think: 0, error: 0, stuck: 0, at: 0, over: 0, kit: { sawOn: false, hatchOpen: false, flameOn: false, fuel: 1, dry: false } };
     placeAlly(a, (Terrain.sandbox()?.start || 0) - 16);
     return a;
   }
@@ -5107,32 +5188,64 @@ const GameEngine = (() => {
   }
   // Run player-only code (collision with obstacles) for the partner's tank.
   function asAlly(fn) { const mine = rig; rig = ally.rig; fn(); rig = mine; }
+  // The same, with the partner's own saw, armor hatch and flame fuel swapped in.
+  function withKit(fn) {
+    const mine = { sawOn, hatchOpen, flameOn, fuel, dry };
+    ({ sawOn, hatchOpen, flameOn, fuel, dry } = ally.kit);
+    asAlly(fn);
+    ally.kit = { sawOn, hatchOpen, flameOn, fuel, dry };
+    ({ sawOn, hatchOpen, flameOn, fuel, dry } = mine);
+  }
+  // It never pops up next to you: it comes back off screen, behind, and drives in.
+  const farBehind = () => Math.max(Terrain.MIN + 20, rig.body.x - 70);
+  // Reset like your own button: hop forward a little (or back upright), but never through a solid thing.
+  function allyReset(dir) {
+    const b = ally.rig.body, x = b.x + dir * 4;
+    if (dir && crates.some((k) => k.hp > 0 && (k.foe || k.beast || k.solid) && (k.x - b.x) * dir > 0 && Math.abs(k.x - x) < k.w / 2 + 4)) return;
+    placeAlly(ally, x);
+    b.y += 4.5;   // only a small hop above the ground
+    MenuScreen.toast('Your partner reset itself');
+  }
   function allyThink(dt) {
     if (!ally) return;
     const b = ally.rig.body;
     if (ally.hp <= 0) {   // destroyed: back when you reach the next checkpoint
-      if (ally.fell === undefined) { ally.fell = checkpoint; Weapons.wreck(ally.rig.body.x, ally.rig.body.y); MenuScreen.toast('Your partner will be revived at the checkpoint…'); }
-      else if (checkpoint > ally.fell) { ally.fell = undefined; ally.hp = maxHp(); placeAlly(ally, rig.body.x - 16); }
+      if (ally.fell === undefined) { ally.fell = checkpoint; tow = false; Weapons.wreck(ally.rig.body.x, ally.rig.body.y); MenuScreen.toast('Your partner will be revived at the checkpoint…'); }
+      else if (checkpoint > ally.fell) { ally.fell = undefined; ally.hp = maxHp(); placeAlly(ally, farBehind()); MenuScreen.toast('Your partner is driving back to you'); }
       return;
     }
-    if ((!waiting && Math.abs(b.x - rig.body.x) > 40) || Math.abs(b.a) > 2) placeAlly(ally, rig.body.x - 16);
-    const near = (k) => k.x - b.x;
-    const seen = crates.filter((k) => (k.foe || k.beast || k.solid) && near(k) > 4 && near(k) < 55);
+    // Hopelessly far (you restarted far back, or it was left a long way behind): rejoin from off screen.
+    if (!waiting && !tow && Math.abs(b.x - rig.body.x) > 150) placeAlly(ally, farBehind());
+    ally.over = Math.abs(b.a) > 2 ? ally.over + dt : 0;
+    if (ally.over > 1.5) { ally.over = 0; allyReset(0); }
+    // Driving but not moving for a while: reset itself.
+    if (!ally.drive || tow || Math.abs(b.x - ally.at) > 1) { ally.stuck = 0; ally.at = b.x; }
+    else if ((ally.stuck += dt) > 3) { ally.stuck = 0; allyReset(ally.drive); }
+    const near = (k) => k.x - b.x, hostile = (k) => k.foe || k.beast;
+    // Enemies and every obstacle ahead. A red barrel or mine close to you is left alone.
+    const seen = crates.filter((k) => k.hp > 0 && near(k) > 1 && near(k) < 55 && !(k.boom && Math.abs(k.x - rig.body.x) < 12));
     // Threats first: charging beasts, then enemy tanks, then whatever blocks the road.
-    const rank = (k) => near(k) + (k.beast ? (near(k) < 22 ? -60 : -10) : k.foe ? -30 : 0);
+    const rank = (k) => near(k) + (k.beast ? (near(k) < 22 ? -60 : -10) : k.foe ? -30 : k.solid ? 0 : 8);
     const target = seen.sort((i, j) => rank(i) - rank(j))[0];
     // Decides only now and then, so it still reacts a bit like a person.
     if ((ally.think -= dt) <= 0) {
       ally.think = .25 + Math.random() * .3;
       ally.error = Math.random() * 3 - 1.5;
       const gap = rig.body.x + (ally.slot ?? -12) - b.x, lead = b.x - rig.body.x;
-      ally.drive = lead > 20 ? -1 : lead < -20 ? 1 : target && near(target) < 20 ? -1 : gap > 4 ? 1 : gap < -4 ? -1 : 0;
+      const melee = ally.rig.items.some((it) => ['saw', 'flamer'].includes(PARTS_CATALOG.PARTS[it.type].shape));
+      ally.drive = lead > 20 ? -1 : lead < -20 ? 1 : target && !hostile(target) && near(target) < 20 ? (melee ? 1 : near(target) < 12 ? -1 : 0) : target && near(target) < 20 ? -1 : gap > 4 ? 1 : gap < -4 ? -1 : 0;
     }
-    if (waiting) ally.drive = target && near(target) < 20 ? -1 : 1;
+    if (waiting) ally.drive = target && hostile(target) && near(target) < 20 ? -1 : 1;
     const kit = ally.hp < maxHp() * .75 && heals.find((m) => !m.spare && Math.abs(m.x - b.x) < 25);
     if (kit) ally.drive = kit.x > b.x + 1 ? 1 : kit.x < b.x - 1 ? -1 : 0;
     // Every few seconds it moves to another spot: in front, beside you or behind.
     if ((ally.swap = (ally.swap ?? 4) - dt) <= 0) { ally.swap = 5 + Math.random() * 4; ally.slot = [12, 0, -12][Math.random() * 3 | 0]; }
+    // Lamps in the dark; saw, hatch and flame only when something is within reach.
+    ally.rig.lamp = ['night', 'city'].includes(Terrain.map().scenery) || PartRenderer.lights.on;
+    const close = target && near(target) - target.w / 2 < 11 && !target.boom;
+    ally.kit.sawOn = !!close;
+    ally.kit.flameOn = !!close && !ally.kit.dry;
+    if (ally.kit.hatchOpen !== !!close) { ally.kit.hatchOpen = !!close; ally.rig.items.forEach((it) => { if (PARTS_CATALOG.PARTS[it.type].shape === 'hatch') it.up = !!close; }); }
     ally.cool -= dt;
     for (const it of ally.rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt); }
     const barrels = ally.rig.items.filter((it) => !it.torn && PARTS_CATALOG.PARTS[it.type].shape === 'barrel');
@@ -5331,6 +5444,8 @@ const GameEngine = (() => {
     }
     return best;
   }
+  // Chance that enemy fire really damages this wheel: normal size 1, a big wheel or tall track much less.
+  const grip = (it) => { const base = PARTS_CATALOG.PARTS[it.type].shape === 'track' ? 5 : 3; return Math.max(.2, Math.min(1, (base / Geometry.size(it)[1]) ** 2)); };
   function pop(it, level) {
     if (!it || (it.flat || 0) >= level) return;
     it.flat = level;
@@ -5348,7 +5463,7 @@ const GameEngine = (() => {
       const [wx, wy] = TankPhysics.world(rig.body, w.x, w.y);
       return Math.hypot(x - wx, y - wy) - w.r <= reach;
     });
-    if (!hit) return;
+    if (!hit || Math.random() >= grip(hit.it)) return;
     hit.it.snapped = true;
     MenuScreen.toast('Track snapped!');
     Sfx.play('hurt', rig.body.x);
@@ -5441,18 +5556,28 @@ const GameEngine = (() => {
     for (const it of rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt); }
     const drive = dying ? 0 : (input.right ? 1 : 0) - (input.left ? 1 : 0);
     watchStuck(dt, drive);
+    cooldown();
     const before = guest() ? new Map(crates.map((k) => [k, k.hp])) : null;
     for (let i = 0; i < SUBSTEPS; i++) {
       for (const it of rig.items) it.drop = -Infinity;
-      TankPhysics.step(rig, drive * mobility(), dt / SUBSTEPS);
-      if (ally?.hp > 0) { TankPhysics.step(ally.rig, ally.drive, dt / SUBSTEPS); asAlly(() => block(ally.drive, dt / SUBSTEPS)); }
+      // Towed by your friend: the rope drives you, whatever state your tyres are in.
+      const dragged = co && friend()?.tow ? haul(rig, friend().rig, dt / SUBSTEPS) : 0;
+      TankPhysics.step(rig, dragged || drive * mobility(), dt / SUBSTEPS);
+      if (ally?.hp > 0) {
+        const towed = tow ? haul(ally.rig, rig, dt / SUBSTEPS) : 0, rush = rig.body.x - ally.rig.body.x > 30 ? 1.6 : 1;
+        TankPhysics.step(ally.rig, towed || (tow ? 0 : ally.drive * rush), dt / SUBSTEPS);
+        asAlly(() => block(towed || ally.drive, dt / SUBSTEPS));
+      }
       block(drive, dt / SUBSTEPS);
     }
     for (const it of rig.items) if (!Number.isFinite(it.drop)) it.drop = 0;
+    towWatch();
     holdTank(dt);
     afflict(dt, drive);
 
+    scorch(dt);
     if (!dying) { cut(drive, dt); torch(dt); fireControl(dt); }
+    if (ally?.hp > 0) withKit(() => { cut(ally.drive, dt); torch(dt); });
     wrecking(dt);
     revive(dt);
     Weapons.update(dt, impact, friend() ? [rig.body.x, friend().rig.body.x] : rig.body.x);
@@ -5571,13 +5696,12 @@ const GameEngine = (() => {
   let flameOn = false, fuel = 1, dry = false;
   const flamers = () => rig.items.filter((it) => !it.floating && !it.broken && PARTS_CATALOG.PARTS[it.type].shape === 'flamer');
   function torch(dt) {
-    scorch(dt);
     const list = flamers();
     if (!list.length) return sweep();
     if (fuel <= 0) dry = true; else if (fuel >= .35) dry = false;
     const firing = flameOn && !dry;
     fuel = Math.max(0, Math.min(1, fuel + (firing ? -dt / Math.min(...list.map((it) => PARTS_CATALOG.PARTS[it.type].tank)) : dt / 7)));
-    document.getElementById('flame').style.setProperty('--fuel', fuel);
+    if (rig !== ally?.rig) document.getElementById('flame').style.setProperty('--fuel', fuel);
     for (const it of list) {
       const p = PARTS_CATALOG.PARTS[it.type], a = it.angle * Math.PI / 180, face = it.flip ? -1 : 1, dx = Math.cos(a) * face, dy = Math.sin(a) * face, half = p.w * (it.scale || 1) / 2;
       // Each jet grows and dies at its own speed. The hitbox is exactly its length.
@@ -5768,6 +5892,32 @@ const GameEngine = (() => {
   }
 
   // Leftmost and rightmost point of the player's tank.
+  // Tow hook. A rope from your tank drags the partner along; it snaps if something holds them too hard.
+  let tow = false;
+  const mateRig = () => (co ? friend()?.rig : ally?.hp > 0 ? ally.rig : null);
+  const slack = (a, b) => (a.radius ??= span(a)) + (b.radius ??= span(b)) + 3;
+  const span = (r) => Math.max(...[...r.wheels, ...r.points].map((c) => Math.abs(c.x) + (c.r || 0)), 2);
+  // Pulls `towed` toward `puller`; returns the throttle its wheels get from the rope.
+  function haul(towed, puller, dt) {
+    const dx = puller.body.x - towed.body.x, extra = Math.abs(dx) - slack(towed, puller);
+    if (extra <= 0) return 0;
+    towed.body.x += Math.sign(dx) * Math.min(extra, 6) * dt * 1.2;
+    return Math.sign(dx) * Math.min(1, extra / 2.5);
+  }
+  const canTow = () => { const m = mateRig(); return !!m && !dying && Math.abs(m.body.x - rig.body.x) < slack(m, rig) + 14; };
+  function hook() {
+    if (tow) { tow = false; MenuScreen.toast('Hook released'); }
+    else if (canTow()) { tow = true; Sfx.play('hiss', rig.body.x); MenuScreen.toast('Hooked! Drive to tow your partner'); }
+  }
+  function towWatch() {
+    const m = mateRig();
+    if (tow && (!m || dying || Math.abs(m.body.x - rig.body.x) > slack(m, rig) + 22)) { tow = false; MenuScreen.toast('The tow rope came off'); }
+    const b = document.getElementById('tow'), show = tow || canTow();
+    b.hidden = !show;
+    b.setAttribute('aria-pressed', tow);
+  }
+  // [puller, towed] for the drawing, from either phone.
+  const rope = () => (tow && mateRig() ? [rig, mateRig()] : co && friend()?.tow && !dying ? [friend().rig, rig] : null);
   function extent() {
     let left = rig.body.x, right = rig.body.x;
     for (const c of [...rig.wheels, ...rig.points]) {
@@ -6016,6 +6166,7 @@ const GameEngine = (() => {
   let team_ = false;
   function toggleAlly() {
     if (team_ || !allyFrom) return;
+    tow = false;
     if (ally) ally = null; else { ally = makeAlly(...allyFrom); placeAlly(ally, rig.body.x - 16); }
     rescale(); showAlly();
     MenuScreen.toast(ally ? 'AI partner on · Duo multipliers active' : 'AI partner off · Solo multipliers');
@@ -6188,7 +6339,7 @@ const GameEngine = (() => {
     if (!shield && !hit && !theirs && !cover.length && s.y < Terrain.y(s.x)) return false;
     if (shield) { blocked({ ...s, dmg: s.dmg * threat(), punch: s.punch && s.punch * threat() }, shield); return true; }
     Weapons.explode(s);
-    if (hit) { hp -= s.dmg * threat(); burnMe(s.x, s.y, heatOf(s)); const level = s.kind === 'bullet' ? 1 : 2; if (Math.random() < (level > 1 ? .5 : .03)) pop(wheelAt(s.x, s.y, .8, level), level); if (level > 1 && Math.random() < .5) snapTrack(s.x, s.y, .8); }
+    if (hit) { hp -= s.dmg * threat(); burnMe(s.x, s.y, heatOf(s)); const level = s.kind === 'bullet' ? 1 : 2; if (Math.random() < (level > 1 ? .5 : .03)) { const w = wheelAt(s.x, s.y, .8, level); if (w && Math.random() < grip(w)) pop(w, level); } if (level > 1 && Math.random() < .5) snapTrack(s.x, s.y, .8); }
     else if (!cover.length && tankGap(rig, s) <= splashReach(s)) hp -= s.dmg * threat() * (s.heavy ? SPLASH_ARTY : SPLASH);
     if (!guest()) for (const k of crates) {
       if (k.foe || k.beast) continue;
@@ -6296,7 +6447,7 @@ const GameEngine = (() => {
   function sync(now) {
     if (now - co.sent < 50 || Net.clogged()) return;   // an old snapshot is worthless once a newer one exists
     co.sent = now;
-    const m = { t: 's', me: tankState(), w: waiting };
+    const m = { t: 's', me: tankState(), w: waiting, tw: tow };
     if (co.host) {
       const xs = [rig.body.x, friend()?.rig.body.x ?? rig.body.x];
       m.k = crates.filter((k) => xs.some((x) => Math.abs(k.x - x) < 110)).map((k) => [k.id, round(k.x), k.hp, k.face || 0, round(k.walk || 0), round(k.roll || 0), round(k.lunge || 0), k.guns ? k.guns.map((g) => [round(g.aim), round(g.kick), g.used || 0, round(g.wait || 0), round(g.total || 0), g.dry ? 1 : 0]) : 0]);
@@ -6332,7 +6483,7 @@ const GameEngine = (() => {
     if (!co) return;
     if (msg.t === 's') {
       const m = co.mate, s = msg.me;
-      m.at = performance.now(); m.to = s.b; m.e = s.e; m.life = Math.min(1, s.hp / maxHp()); m.out = !!msg.w;
+      m.at = performance.now(); m.to = s.b; m.e = s.e; m.life = Math.min(1, s.hp / maxHp()); m.out = !!msg.w; m.tow = !!msg.tw;
       m.left ??= s.b[0] + s.e[0]; m.right ??= s.b[0] + s.e[1];
       s.i.forEach(([aim, kick, drop, roll, spin, wear, broken, guard, up, lid, flame, reach, used, wait, total, dry], n) => { const it = m.rig.items[n]; if (!it) return; it.net = { aim, drop, roll, spin, lid, reach }; Object.assign(it, { used, wait, total, dry: !!dry, kick, wear, broken: !!broken, guard, up: !!up, flame, }); });
       if (co.host) {
@@ -6408,9 +6559,11 @@ const GameEngine = (() => {
   let hudAt = 0, frames = 0, since = 0;
   function frame(now) {
     frames++;
-    const boss = crates.find((k) => (k.kind === 'godzilla' || k.kind === 'sirenhead') && k.hp > 0 && Math.abs(k.x - cam.x) < 55);
+    const boss = crates.find((k) => (k.kind === 'godzilla' || k.kind === 'sirenhead') && k.hp > 0 && Math.abs(k.x - cam.x) < (cam.boss ? 85 : 55));
+    cam.boss = !!boss;
     // Zoom out near a boss so all of it fits on screen.
-    cam.cell += (cam.base * (boss ? Math.min(Settings.zoom, .52) : Settings.zoom) - cam.cell) * .08;
+    const goal = cam.base * (boss ? Math.min(Settings.zoom, .52) : Settings.zoom);
+    cam.cell = Math.abs(goal - cam.cell) < .02 ? goal : cam.cell + (goal - cam.cell) * .08;
     const bar = document.getElementById('bossbar');
     bar.hidden = !boss;
     const wail = crates.find((k) => k.kind === 'sirenhead' && k.hp > 0 && Math.abs(k.x - cam.x) < 120);
@@ -6430,7 +6583,7 @@ const GameEngine = (() => {
     do { const dt = Math.min(1 / 30, left); update(dt); left -= dt; } while (left > .001);
     road();
     if (co) sync(now);
-    SceneRenderer.draw({ cam, rig, crates: booms.length ? crates.concat(booms.map((o) => ({ ...o.k, hp: o.k.max, x: o.x + Math.random() * .24 - .12 }))) : crates, spikes, wrecks, heals, pools, sick: poison > 0, fires, lowHp: hp < maxHp() * .3, paper, paths: paths(), checkpoint, dead: dying > 0, mate: friend() ? (friend().out ? null : Object.assign(friend(), { name: team?.name || 'Friend' })) : (ally?.hp > 0 ? { rig: ally.rig, life: ally.hp / maxHp() } : null) });
+    SceneRenderer.draw({ cam, rig, crates: booms.length ? crates.concat(booms.map((o) => ({ ...o.k, hp: o.k.max, x: o.x + Math.random() * .24 - .12 }))) : crates, spikes, wrecks, heals, pools, sick: poison > 0, fires, lowHp: hp < maxHp() * .3, paper, paths: paths(), checkpoint, rope: rope(), dead: dying > 0, mate: friend() ? (friend().out ? null : Object.assign(friend(), { name: team?.name || 'Friend' })) : (ally?.hp > 0 ? { rig: ally.rig, life: ally.hp / maxHp() } : null) });
     if (Settings.info && now - hudAt > 100) { hudAt = now; input.hud(hud()); }
     raf = requestAnimationFrame(frame);
   }
@@ -6462,6 +6615,7 @@ const GameEngine = (() => {
     document.getElementById('spawnmenu').hidden = true;
     if (box?.start) { rig.body.x = checkpoint = box.start; respawn(); }
     if (box) setTimeout(() => MenuScreen.toast(`Start at ${box.start}m · ${Terrain.isInsane() ? 'Insane' : 'Normal'}`), 0);
+    tow = false; lastNudge = -1e9; cooldown();
     ally = !team && Terrain.map().spawn && (duoAI || Terrain.sandbox()?.ai) ? makeAlly(tank, cell) : null;
     team_ = !!team; allyFrom = [tank, cell]; showAlly();
     cam = { x: rig.body.x, y: rig.body.y + rig.low, base: cell, cell: cell * Settings.zoom };
@@ -6507,17 +6661,25 @@ const GameEngine = (() => {
     b.y = Terrain.y(b.x) - rig.low - 6; b.a = 0; b.vx = b.vy = b.va = 0;
   }
 
-  // Each tap within 3 s reaches further, to get past a steep bump.
+  // Each tap soon after the cooldown reaches further, to get past a steep bump.
+  const NUDGE_WAIT = 5000;
   let nudges = 0, lastNudge = -1e9, stuckFor = 0, stuckX = 0;
+  // The countdown shown on the reset button.
+  function cooldown() {
+    const left = Math.ceil((NUDGE_WAIT - (performance.now() - lastNudge)) / 1000), b = document.getElementById('respawn'), text = left > 0 ? String(left) : '';
+    if ((b.dataset.wait || '') === text) return;
+    if (text) b.dataset.wait = text; else delete b.dataset.wait;
+  }
   function nudge() {
     const now = performance.now();
-    if (dying || held || now - lastNudge < 700) return;
-    nudges = now - lastNudge < 3000 ? Math.min(nudges + 1, 3) : 0; lastNudge = now;
+    if (dying || held || now - lastNudge < NUDGE_WAIT) return;
+    nudges = now - lastNudge < NUDGE_WAIT + 3000 ? Math.min(nudges + 1, 3) : 0; lastNudge = now;
     const b = rig.body, [l, r] = extent(), from = l - b.x, to = r - b.x, x = b.x + 3 + nudges * 3;
     let top = Infinity;
     for (let d = from; d <= to; d += 1) top = Math.min(top, Terrain.y(x + d));
     Object.assign(b, { x, y: top - rig.low - .4, a: Math.max(-.3, Math.min(.3, Math.atan2(Terrain.y(x + to) - Terrain.y(x + from), to - from))), vx: 0, vy: 0, va: 0 });
     stuckFor = 0; document.getElementById('stuck').hidden = true;
+    cooldown();
   }
   // What is stopping the tank? Only a real terrain jam gets the rescue button.
   function blocker(drive) {
@@ -6534,7 +6696,7 @@ const GameEngine = (() => {
   function watchStuck(dt, drive) {
     const hint = document.getElementById('stuck');
     if (!drive || dying || held || Math.abs(rig.body.x - stuckX) > 1) { stuckFor = 0; stuckX = rig.body.x; hint.hidden = true; return; }
-    if ((stuckFor += dt) <= 2.5) return;
+    if ((stuckFor += dt) <= 2.5 || performance.now() - lastNudge < NUDGE_WAIT) { hint.hidden = true; return; }
     const why = blocker(drive);
     hint.hidden = false; hint.disabled = !!why;
     hint.textContent = why || 'Stuck? Tap here ➜';
@@ -6594,7 +6756,7 @@ const GameEngine = (() => {
   document.getElementById('spawnclose').onclick = () => { menu.hidden = true; };
   document.getElementById('allybtn').onclick = toggleAlly;
 
-  return { setSaws: (on) => { sawOn = on; }, setFlame: (on) => { flameOn = on; }, setHatch, pads, start, stop, pause, respawn: nudge, receive, mateLeft };
+  return { setSaws: (on) => { sawOn = on; }, setFlame: (on) => { flameOn = on; }, setHatch, hook, pads, start, stop, pause, respawn: nudge, receive, mateLeft };
 })();
 </script>
   <script>
@@ -6820,11 +6982,8 @@ const BuilderScreen = (() => {
       ColorPicker.open(picked ? picked.color : color);
     };
     $('#board').addEventListener('pointerdown', () => closePicker());
-    $('#widen').onclick = (e) => {
-      const want = e.currentTarget.getAttribute('aria-pressed') !== 'true', on = GridBuilder.setWide(want);
-      e.currentTarget.setAttribute('aria-pressed', on);
-      if (on && !want) MenuScreen.toast('Move parts back inside first');
-    };
+    $('#bzoom-in').onclick = () => { if (!GridBuilder.zoom(-1)) MenuScreen.toast('Move parts closer to the middle first'); };
+    $('#bzoom-out').onclick = () => { GridBuilder.zoom(1); };
     $('#multi').onclick = () => setMulti($('#multi').getAttribute('aria-pressed') !== 'true');
     const size = $('#size input');
     size.oninput = () => { GridBuilder.tune({ [size.dataset.key]: size.value / 100 }, !resizing); resizing = true; };
@@ -7279,6 +7438,7 @@ const TestScreen = (() => {
     const press = (q, act) => { $(q).onpointerdown = (e) => { e.preventDefault(); act(); }; $(q).onclick = (e) => { if (!e.detail) act(); }; };
     const toggle = (q, apply) => press(q, () => { const on = $(q).getAttribute('aria-pressed') !== 'true'; $(q).setAttribute('aria-pressed', on); apply(on); });
     press('#respawn', () => GameEngine.respawn());
+    press('#tow', () => GameEngine.hook());
     toggle('#lamps', (on) => { PartRenderer.lights.on = on; });
     toggle('#saws', (on) => GameEngine.setSaws(on));
     toggle('#flame', (on) => GameEngine.setFlame(on));
@@ -7390,6 +7550,18 @@ const TestScreen = (() => {
   }
 
   // Camera zoom: 1 = closest, .5 = farthest.
+  // Extra fingers get no click from the browser, so make it here. Pads, drive and press() buttons handle fingers themselves.
+  const taps = new Map();
+  document.addEventListener('pointerdown', (e) => {
+    const button = e.isPrimary ? null : e.target.closest?.('button:not(.pad):not(.drive)');
+    if (button && !button.onpointerdown) taps.set(e.pointerId, { button, x: e.clientX, y: e.clientY });
+  }, true);
+  document.addEventListener('pointerup', (e) => {
+    const t = taps.get(e.pointerId);
+    taps.delete(e.pointerId);
+    if (t && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 14) t.button.click();
+  }, true);
+  document.addEventListener('pointercancel', (e) => taps.delete(e.pointerId), true);
   function zoomTo(value) { Settings.zoom = Math.max(.5, Math.min(1, value)); }
   function initZoom() {
     $('#zoom-in').onclick = () => { zoomTo(Settings.zoom + .125); saveSettings(); };
@@ -7824,7 +7996,7 @@ const ACTIONS = {
 };
 
 // Old-version check. Raise VERSION every time you upload a new index.html.
-const VERSION = '1.3';
+const VERSION = '1.5';
 document.getElementById('ver').textContent = `v${VERSION}`;
 (() => {
   const button = document.getElementById('update');
