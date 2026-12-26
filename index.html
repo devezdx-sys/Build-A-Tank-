@@ -88,23 +88,31 @@ h2 { font-size: clamp(24px, 8vh, 44px); letter-spacing: .08em; }
 #mapbar #sandopen { display: inline-flex; align-items: center; gap: 6px; }
 #mapbar #sandopts [aria-pressed="true"]::before { content: "✓ "; }
 #bossbar { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); width: min(280px, 40vw); text-align: center; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-shadow: -1.5px -1.5px 0 #23303c, 1.5px -1.5px 0 #23303c, -1.5px 1.5px 0 #23303c, 1.5px 1.5px 0 #23303c, 0 2px 0 #23303c, -2px 0 0 #23303c, 2px 0 0 #23303c, 0 -2px 0 #23303c; pointer-events: none; z-index: 2; }
-#sandset .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-#sandset > div > * { flex: none; }
-#sandset > div { padding: 10px 16px; }
-#sandset h2 { font-size: 18px; }
-#sandset [data-set] { height: 26px; padding: 2px 10px; font-size: 13px; }
-#sandset .tab { padding: 4px 16px; text-align: center; }
-#sandset h3 { margin: 0; font-size: 13px; color: #b9906a; text-transform: uppercase; }
-#sandset p > span { display: flex; gap: 4px; position: static; padding: 0; border: 0; background: none; box-shadow: none; }
-#sandset section p { margin-top: 4px; }
-#sandset > div { width: min(720px, 96vw); box-sizing: border-box; max-height: 94vh; overflow-y: auto; gap: 5px; }
-#sandset h2 { margin: 0; font-size: 22px; }
-#sandset p { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 0; }
-#sandset p b { margin-right: auto; padding-right: 14px; font-weight: 700; }
-#sandset [data-set] { border: 0; border-radius: 99px; padding: 5px 12px; font: inherit; font-weight: 700; font-size: 14px; background: #f3e6cf; color: #4a3420; }
-#sandset [data-set][aria-pressed="true"] { background: #62c800; color: #fff; }
 #sandbar > div { display: flex; align-items: center; gap: 10px; }
 #sandbar input { flex: 1; min-width: 0; margin: 0; }
+#sandset > div { width: min(640px, 96vw); height: min(300px, 92vh); box-sizing: border-box; padding: 10px; gap: 8px; overflow: hidden; }
+#sandset header { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; }
+#sandset h2 { margin: 0; font-size: 19px; }
+#sandset header .tab { background: #62c800; color: #fff; padding: 5px 24px; }
+#sandset .cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 8px; }
+#sandset nav { grid-column: 1; grid-row: 1; width: auto; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+#sandset nav button { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 0 10px; border: 0; border-radius: 10px; background: #f3e6cf; color: #4a3420; font: inherit; font-weight: 700; font-size: 14px; }
+#sandset nav button[aria-selected="true"] { background: #e8772e; color: #fff; }
+#sandset nav button::before { content: ""; width: 17px; height: 17px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+#sandset .sbox { grid-column: 2; grid-row: 1; display: none; flex-direction: column; gap: 8px; min-width: 0; overflow-y: auto; padding: 10px 12px; background: #fff; border: 2px solid #ecd9bd; border-radius: 14px; }
+#sandset .sbox.on { display: flex; }
+#sandset .sbox > em { font-size: 12px; color: #8a6a48; font-weight: 700; }
+#sandset p { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin: 0; }
+#sandset p b { font-size: 14px; }
+#sandset input[type="range"] { accent-color: #e8772e; }
+#sandset p > span { display: flex; gap: 2px; position: static; padding: 3px; border: 0; border-radius: 99px; background: #f3e6cf; box-shadow: none; }
+#sandset [data-set] { border: 0; border-radius: 99px; min-width: 64px; height: 30px; padding: 0 12px; font: inherit; font-weight: 700; font-size: 13px; background: none; color: #4a3420; }
+#sandset [data-set][aria-pressed="true"] { background: #62c800; color: #fff; }
+#sandset [data-tab="game"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%275.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%274%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273.5%27%20stroke-linejoin%3D%27round%27%20d%3D%27M12%201v4M12%2019v4M1%2012h4M19%2012h4M4.2%204.2l2.9%202.9M16.9%2016.9l2.9%202.9M4.2%2019.8l2.9-2.9M16.9%207.1l2.9-2.9%27/%3E%3C/svg%3E"); }
+#sandset [data-tab="enemies"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M5%209l3-4h8l1%203h6v3h-6v1zM4%2013h15l3%203H1z%27/%3E%3Crect%20x%3D%272%27%20y%3D%2717%27%20width%3D%2720%27%20height%3D%276%27%20rx%3D%273%27/%3E%3C/svg%3E"); }
+#sandset [data-tab="boss"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202a9%209%200%20019%209c0%203-2%205-3%206v4H6v-4c-1-1-3-3-3-6a9%209%200%20019-9zM8.500%209a2.500%202.500%200%20100%205%202.500%202.500%200%20000-5zM15.500%209a2.500%202.500%200%20100%205%202.500%202.500%200%20000-5z%27/%3E%3C/svg%3E"); }
+#sandset [data-tab="start"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%202h3v20H3zM7%203h14l-4%205%204%205H7z%27/%3E%3C/svg%3E"); }
+#sandset [data-tab="partner"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%277%27%20r%3D%274%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M1.500%2021c0-5%203.500-8%207.500-8s7.500%203%207.500%208z%27/%3E%3Ccircle%20cx%3D%2717.500%27%20cy%3D%278%27%20r%3D%273%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M17%2013c4%200%206%202.500%206%207h-5c0-3-1-5-3-6z%27/%3E%3C/svg%3E"); }
 #sandset #sandmarks { position: relative; height: 18px; margin: 0 122px 0 0; }
 #sandmarks span { position: absolute !important; top: 0 !important; transform: translateX(-50%); padding: 0 !important; background: none !important; color: #d9483b !important; font-size: 17px !important; border: 0 !important; box-shadow: none !important; }
 #sandbar small { display: block; font-weight: 700; color: #d9483b; }
@@ -267,8 +275,8 @@ body.freeplay #vitals > :last-child { display: none; }
 .modal { position: fixed; inset: 0; z-index: 12; display: flex; justify-content: center; align-items: center; background: #0006; }
 .modal[hidden] { display: none; }
 .modal > div { max-height: 94%; overflow-y: auto; width: min(280px, 90vw); display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-radius: 18px; background: #fff8ea; color: #4a3420; font-weight: 700; box-shadow: 0 4px 0 #b9824a, 0 8px 24px #0005; }
-#settings > div, #pause > div { width: min(440px, 94vw); display: grid; grid-template-columns: 1fr 1fr; }
-#settings strong, #pause strong, #settings [data-close] { grid-column: 1 / -1; }
+#settings > div { width: min(440px, 94vw); display: grid; grid-template-columns: 1fr 1fr; }
+#settings strong, #settings [data-close] { grid-column: 1 / -1; }
 .modal b { font-size: 20px; }
 /* Zoom pill ( + | - ) with AUTO under it. */
 #zoom-in, #zoom-out { top: 58px; width: 36px; height: 34px; display: flex; justify-content: center; align-items: center; padding: 0; }
@@ -297,6 +305,7 @@ body.freeplay #vitals > :last-child { display: none; }
 #test.editing #dest:empty::after { content: "Destination"; }
 #editbar { z-index: 9; white-space: nowrap; }
 .modal strong { font-size: 20px; text-align: center; }
+#ruleinfo > div { width: min(440px, 96vw); }
 .modal button { flex: none; display: flex; justify-content: space-between; align-items: center; height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: #f2e6d0; color: inherit; font: inherit; font-size: 17px; }
 .modal i { width: 48px; height: 26px; border-radius: 13px; background: #9a9eac; position: relative; }
 .modal i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
@@ -368,31 +377,24 @@ body:not(:has(#menu:not([hidden]), #lobby:not([hidden]), #room:not([hidden]))) #
 #ruleinfo ul { list-style: none; padding: 0; margin: 8px 0; columns: 2; text-align: left; }
 .ic { vertical-align: -.2em; }
 #spawnbtn { left: max(12px, env(safe-area-inset-left)); top: 90px; bottom: auto; translate: none; }
-#spawnmenu { display: block; top: 50%; bottom: auto; translate: -50% -50%; z-index: 6; width: min(430px, 92vw); max-height: 86vh; overflow-y: auto; box-sizing: border-box; box-shadow: 0 5px 0 #b9824a, 0 10px 30px #0008; color: #4a3420; }
+#spawnmenu { display: flex; flex-direction: column; height: min(300px, 92vh); top: 50%; bottom: auto; translate: -50% -50%; z-index: 6; width: min(640px, 96vw); overflow: hidden; box-sizing: border-box; box-shadow: 0 5px 0 #b9824a, 0 10px 30px #0008; color: #4a3420; }
 #spawnmenu[hidden] { display: none; }
 #spawnmenu header, #spawnmenu footer { display: flex; align-items: center; gap: 8px; }
-#spawnmenu header b { margin-right: auto; font-size: 16px; }
-#spawnmenu h4 { margin: 8px 0 4px; font-size: 12px; text-transform: uppercase; color: #a07c56; }
-#spawnmenu > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-#spawnmenu > div button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 12px; }
+#spawnmenu header b { margin-right: auto; font-size: 17px; }
+#spawnwhere { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: #f3e6cf; }
+#spawnmenu #spawnwhere button { background: none; border-radius: 99px; padding: 5px 12px; }
+#spawnmenu #spawnwhere button[aria-pressed="true"] { background: #62c800; color: #fff; }
+#spawnmenu .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 8px; margin: 8px 0; }
+#spawnmenu .tabs { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+#spawnmenu .tabs button { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 0 8px; text-align: left; }
+#spawnmenu .tabs button[aria-expanded="true"] { background: #e8772e; color: #fff; }
+#spawnmenu .tabs canvas { width: 34px; height: 20px; flex: none; }
+#spawnmenu .tabs i { width: 16px; height: 16px; margin: 0 9px; border-radius: 5px; background: #c9a578; flex: none; }
+#spawnmenu #spawntiles { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 66px; gap: 6px; align-content: start; overflow-y: auto; min-height: 0; padding: 8px; background: #fff; border: 2px solid #ecd9bd; border-radius: 14px; }
+#spawnmenu #spawntiles button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; font-size: 12px; }
+#spawnmenu footer { justify-content: flex-end; }
 #spawnmenu button[aria-pressed="true"] { background: #62c800; color: #fff; }
-#spawnmenu footer { margin-top: 10px; justify-content: space-between; }
-#sandset .cols { gap: 8px; }
-#sandset .sbox { background: #fff; border: 2px solid #ecd9bd; border-radius: 14px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-#sandset .sbox h3 { color: #a0622a; font-size: 14px; }
-#sandset .sbox > em { font-size: 11px; color: #8a6a48; font-weight: 700; }
-#sandset .sbox p { flex-wrap: wrap; }
-#sandset p > span { flex-wrap: wrap; justify-content: flex-end; }
-#sandset header { display: flex; align-items: center; justify-content: space-between; }
-#sandset header .tab { background: #62c800; color: #fff; padding: 6px 22px; }
-#sandset p b { font-size: 13px; }
-#spawnmenu .pickrow { display: flex; align-items: center; gap: 8px; margin: 0; }
-#spawnmenu select { flex: 1; min-width: 0; height: 36px; border: 2px solid #d6b08c; border-radius: 10px; padding: 0 8px; background: #fff; color: #4a3420; font: 700 14px system-ui; }
-#spawnmenu .pickrow button { height: 36px; background: #62c800; color: #fff; padding: 0 16px; }
 @media (max-width: 560px) { #sandset .cols { grid-template-columns: 1fr; } }
-#spawnmenu .tabs { display: flex !important; flex-wrap: nowrap; gap: 4px; margin: 8px 0; position: static; }
-#spawnmenu .tabs button { flex: 1 1 0; min-width: 0; padding: 7px 2px; font-size: 13px; white-space: nowrap; }
-#spawnmenu #spawntiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 120px; max-height: 40vh; overflow-y: auto; }
 .tile { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; border: 2px solid #e6d2b0; border-radius: 12px; background: #f9efdc; color: #4a3420; padding: 5px 2px; font: 700 12px system-ui; }
 .tile canvas { position: static !important; flex: none; width: 76px !important; height: 42px !important; max-width: 100%; }
 .tile i { width: 30px; height: 30px; margin: 8px 0; border-radius: 9px; font: 700 20px/30px system-ui; font-style: normal; text-align: center; background: #e6d2b0; }
@@ -439,20 +441,21 @@ body:has(#spawnbtn:not([hidden])) #chatbtn.ingame { top: 132px; }
 #speedo { min-width: 46px; text-align: right; }
 #stuck { position: absolute; left: 50%; translate: -50% 0; top: 50px; z-index: 4; border: 2px solid #fff; border-radius: 99px; padding: 4px 12px; background: #e8772ee6; color: #fff; font: 700 12px system-ui; white-space: nowrap; }
 #stuck:disabled { background: #23303cb3; opacity: 1; }
-#spawnmenu .tabs { flex-direction: column; flex-wrap: nowrap !important; max-height: 62vh; overflow-y: auto; }
-#spawnmenu .tabs > button { flex: none; display: flex; flex-direction: row; min-width: 100%; align-items: center; gap: 10px; min-height: 40px; padding: 4px 12px; font-size: 14px; text-align: left; }
-#spawnmenu .tabs > button::after { content: "▾"; margin-left: auto; }
-#spawnmenu .tabs > button[aria-expanded="true"] { background: #17a9de; color: #fff; }
-#spawnmenu .tabs > button[aria-expanded="true"]::after { content: "▴"; }
-#spawnmenu .tabs > button canvas { width: 44px; height: 24px; }
-#spawnmenu .tabs > button i { width: 24px; height: 24px; margin: 0 10px; border-radius: 7px; background: #c9a578; }
-#spawnmenu .tabs > #spawntiles { flex: none; max-height: none; overflow: visible; min-height: 0; }
-#spawnmenu #spawntiles[hidden] { display: none; }
 .gunner .drive, .gunner #flipbtn, .gunner #saws, .gunner #flame, .gunner #armor { display: none !important; }
-#popts { display: flex; flex-direction: column; gap: 4px; margin: 4px 0; font-weight: 700; }
+#room > div { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 8px 12px; width: min(560px, 96vw); }
+#room > div > * { grid-column: 1 / -1; min-width: 0; margin: 0; }
+#room > div > :is([data-create], [data-join], [data-make], [data-refresh]) { grid-column: auto; }
+#room > div:has(> :is([data-make], [data-refresh]):not([hidden])) > [data-close] { grid-column: auto; }
+#room [data-create], #room [data-join] { height: 72px; font-size: 18px; }
+#room [hidden] { display: none; }
+#popts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-weight: 700; }
+#popts > :is(label, input, span) { grid-column: 1; }
+#popts > button { grid-column: 2; }
+#popts > #csrc { grid-row: 1 / 3; }
+#popts > #crule { grid-row: 3; }
 #popts output { display: inline-block; min-width: 24px; border-radius: 99px; background: #62c800; color: #fff; }
 #popts input { width: 100%; margin: 0; accent-color: #62c800; height: 28px; }
-#popts button { display: block; justify-content: center; height: 36px; margin-top: 4px; }
+#popts button { display: block; justify-content: center; height: 36px; align-self: center; }
 #popts button[aria-pressed="true"] { background: #e8772e; color: #fff; }
 #popts span { display: flex; justify-content: space-between; padding: 0 6px; font-size: 12px; opacity: .6; } 
 #pside, #pset, #lobby:not(.party) #pside { display: none; }
@@ -493,6 +496,125 @@ body:has(#spawnbtn:not([hidden])) #chatbtn.ingame { top: 132px; }
 #lobby.party .mid { gap: 6px; }
 #lobby.party .mid small { height: 18px; font-size: 12px; }
 #lobby.party .pick button { height: 40px; }
+#pause > div { width: min(440px, 94vw); max-height: 94vh; gap: 12px; padding: 14px; }
+#pause header { text-align: center; line-height: 1.2; }
+#pause small { display: block; font-size: 12px; font-weight: 400; opacity: .65; }
+#pause small[hidden], #players[hidden], #pause [data-edit-ui][hidden] { display: none; }
+#players { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#players li { --team: #e8772e; border: 2px solid var(--team); border-radius: 12px; overflow: hidden; background: #fff; font-size: 12px; }
+#players li[data-team="2"] { --team: #3490f5; }
+#players header { display: flex; justify-content: space-between; padding: 3px 8px; background: var(--team); color: #fff; }
+#players header b { font-size: 13px; }
+#players p { display: flex; justify-content: space-between; gap: 6px; margin: 0; padding: 3px 8px; font-weight: 400; }
+#players p.me { font-weight: 700; background: #f2e6d0; }
+#players p small { color: #8a6a48; }
+#pause nav:has([data-edit-ui][hidden]) [data-set="info"] { grid-column: 1 / -1; }
+#pause nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: auto; }
+#pause nav button { gap: 8px; height: 44px; padding: 0 10px; font-size: 15px; }
+#pause nav svg { width: 20px; height: 20px; flex: none; }
+#pause footer { display: flex; gap: 8px; }
+#pause footer button { justify-content: center; flex: 1; height: 40px; }
+#pause footer #resume { flex: 2; background: #e8772e; color: #fff; box-shadow: 0 3px 0 #0004; }
+
+/* One icon set for every button: change a picture here and it changes everywhere. */
+[data-action="play"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%203l15%209-15%209z%27/%3E%3C/svg%3E"); }
+[data-action="sandbox"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M14.500%202.500a6%206%200%2000-5.800%207.600L2.500%2016.300a2.300%202.300%200%20000%203.200l2%202a2.300%202.300%200%20003.200%200l6.200-6.200a6%206%200%20007.400-7.600L17.500%2011.500l-4-1-1-4%203.800-3.800a6%206%200%2000-1.800-.200z%27/%3E%3C/svg%3E"); }
+[data-action="multi"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%277%27%20r%3D%274%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M1.500%2021c0-5%203.500-8%207.500-8s7.500%203%207.500%208z%27/%3E%3Ccircle%20cx%3D%2717.500%27%20cy%3D%278%27%20r%3D%273%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M17%2013c4%200%206%202.500%206%207h-5c0-3-1-5-3-6z%27/%3E%3C/svg%3E"); }
+nav [data-action="garage"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202l11%208v12h-3V12H4v10H1V10zM6%2014h12v3H6zM6%2019h12v3H6z%27/%3E%3C/svg%3E"); }
+nav [data-action="settings"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%275.5%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%274%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273.5%27%20stroke-linejoin%3D%27round%27%20d%3D%27M12%201v4M12%2019v4M1%2012h4M19%2012h4M4.2%204.2l2.9%202.9M16.9%2016.9l2.9%202.9M4.2%2019.8l2.9-2.9M16.9%207.1l2.9-2.9%27/%3E%3C/svg%3E"); }
+#settings [data-set="sound"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%208h5l7-6v20l-7-6H2z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.6%27%20stroke-linejoin%3D%27round%27%20d%3D%27M17%208.500q3%203.500%200%207M19.500%205q6%207%200%2014%27/%3E%3C/svg%3E"); }
+#settings [data-set="vibration"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%202h8a2%202%200%20012%202v16a2%202%200%2001-2%202H8a2%202%200%2001-2-2V4a2%202%200%20012-2zM9%205v12h6V5z%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M1%208h3v8H1zM20%208h3v8h-3z%27/%3E%3C/svg%3E"); }
+#settings [data-set="info"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273.8%27%20stroke-linejoin%3D%27round%27%20d%3D%27M19%209a8%208%200%2010.500%205%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M23%203v9h-9z%27/%3E%3C/svg%3E"); }
+#settings [data-edit-ui] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%201l5%205h-3v4h4V7l5%205-5%205v-3h-4v4h3l-5%205-5-5h3v-4H6v3l-5-5%205-5v3h4V6H7z%27/%3E%3C/svg%3E"); }
+#settings [data-close] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%2013l4-4%204%204%208-9%204%204-12%2013z%27/%3E%3C/svg%3E"); }
+#room [data-create] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10%203h4v7h7v4h-7v7h-4v-7H3v-4h7z%27/%3E%3C/svg%3E"); }
+#room [data-join] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202h10v20H12v-4h6V6h-6zM16%2012l-7-7v4.500H1v5h8V19z%27/%3E%3C/svg%3E"); }
+#room [data-make] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%2013l4-4%204%204%208-9%204%204-12%2013z%27/%3E%3C/svg%3E"); }
+#room [data-refresh] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273.8%27%20stroke-linejoin%3D%27round%27%20d%3D%27M19%209a8%208%200%2010.500%205%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M23%203v9h-9z%27/%3E%3C/svg%3E"); }
+#room [data-close] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%207l4-4%205%205%205-5%204%204-5%205%205%205-4%204-5-5-5%205-4-4%205-5z%27/%3E%3C/svg%3E"); }
+#mode [data-close] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%207l4-4%205%205%205-5%204%204-5%205%205%205-4%204-5-5-5%205-4-4%205-5z%27/%3E%3C/svg%3E"); }
+#people [data-x] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%207l4-4%205%205%205-5%204%204-5%205%205%205-4%204-5-5-5%205-4-4%205-5z%27/%3E%3C/svg%3E"); }
+#invite [data-yes] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%2013l4-4%204%204%208-9%204%204-12%2013z%27/%3E%3C/svg%3E"); }
+#invite [data-no] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%207l4-4%205%205%205-5%204%204-5%205%205%205-4%204-5-5-5%205-4-4%205-5z%27/%3E%3C/svg%3E"); }
+#ruleinfo .btn { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%2013l4-4%204%204%208-9%204%204-12%2013z%27/%3E%3C/svg%3E"); }
+#finish .tab { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%2013l4-4%204%204%208-9%204%204-12%2013z%27/%3E%3C/svg%3E"); }
+[data-mode="normal"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%201l9%204v6c0%206-4%2010-9%2012-5-2-9-6-9-12V5z%27/%3E%3C/svg%3E"); }
+[data-mode="insane"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%201c1%206%208%207%208%2014a8%208%200%2001-16%200c0-4%202-6%203-9%202%201%202%203%203%204%202-2%202-5%202-9zM12%2014c-2%202-3%203-3%205a3%203%200%20006%200c0-2-1-3-3-5z%27/%3E%3C/svg%3E"); }
+#lrule { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%201a11%2011%200%20100%2022%2011%2011%200%20000-22zM6.500%209h11v6h-11z%27/%3E%3C/svg%3E"); }
+#prule { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%201a11%2011%200%20100%2022%2011%2011%200%20000-22zM6.500%209h11v6h-11z%27/%3E%3C/svg%3E"); }
+#leave { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202h10v20H12v-4h6V6h-6zM1%2012l7-7v4.500h8v5H8V19z%27/%3E%3C/svg%3E"); }
+#resume { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%203l15%209-15%209z%27/%3E%3C/svg%3E"); }
+#leaveask [data-yes] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M12%202h10v20H12v-4h6V6h-6zM1%2012l7-7v4.500h8v5H8V19z%27/%3E%3C/svg%3E"); }
+#leaveask [data-no] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%207l4-4%205%205%205-5%204%204-5%205%205%205-4%204-5-5-5%205-4-4%205-5z%27/%3E%3C/svg%3E"); }
+#save { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%203h14l4%204v14H3zM7%205v5h9V5zM7%2014v7h10v-7z%27/%3E%3C/svg%3E"); }
+#ui-reset { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10%202L2%209l8%207v-4h4a4%204%200%20010%208H8v3h6a7.500%207.500%200%20000-15h-4z%27/%3E%3C/svg%3E"); }
+#ui-done { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%2013l4-4%204%204%208-9%204%204-12%2013z%27/%3E%3C/svg%3E"); }
+#nextdialog [data-next="save"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3%203h14l4%204v14H3zM7%205v5h9V5zM7%2014v7h10v-7z%27/%3E%3C/svg%3E"); }
+#nextdialog [data-next="test"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M6%203l15%209-15%209z%27/%3E%3C/svg%3E"); }
+#builder #multi { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M4%202l17%2010-7%202%204%207-4%202-4-7-5%205z%27/%3E%3C/svg%3E"); }
+[data-edit="undo"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10%202L2%209l8%207v-4h4a4%204%200%20010%208H8v3h6a7.500%207.500%200%20000-15h-4z%27/%3E%3C/svg%3E"); }
+[data-edit="group"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%202h12v7H9v5H2zM10%2010h12v12H10z%27/%3E%3C/svg%3E"); }
+[data-edit="ungroup"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%202h9v9H2zM13%2013h9v9h-9z%27/%3E%3C/svg%3E"); }
+[data-edit="rotate"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%273.8%27%20stroke-linejoin%3D%27round%27%20d%3D%27M19%209a8%208%200%2010.500%205%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M23%203v9h-9z%27/%3E%3C/svg%3E"); }
+[data-edit="flip"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7%203L2%208l5%205V9.500h9v-3H7zM17%2011v3.500H8v3h9V21l5-5z%27/%3E%3C/svg%3E"); }
+[data-edit="copy"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%208h13v14H8zM3%202h13v4H6v11H3z%27/%3E%3C/svg%3E"); }
+[data-edit="remove"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M9%203h6l1%202h4v2.500H4V5h4zM6%209h12l-1%2012H7z%27/%3E%3C/svg%3E"); }
+[data-edit="front"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M8%208h14v14H8z%27/%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.6%27%20stroke-linejoin%3D%27round%27%20d%3D%27M16%203H3v13%27/%3E%3C/svg%3E"); }
+[data-edit="behind"] { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.6%27%20stroke-linejoin%3D%27round%27%20d%3D%27M9%209h11v11H9z%27/%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M2%202h13v5H7v8H2z%27/%3E%3C/svg%3E"); }
+#builder .next { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M13%203l10%209-10%209v-5H1V8h12z%27/%3E%3C/svg%3E"); }
+[data-action="play"]::before,
+[data-action="sandbox"]::before,
+[data-action="multi"]::before,
+nav [data-action="garage"]::before,
+nav [data-action="settings"]::before,
+#settings [data-set="sound"]::before,
+#settings [data-set="vibration"]::before,
+#settings [data-set="info"]::before,
+#settings [data-edit-ui]::before,
+#settings [data-close]::before,
+#room [data-create]::before,
+#room [data-join]::before,
+#room [data-make]::before,
+#room [data-refresh]::before,
+#room [data-close]::before,
+#mode [data-close]::before,
+#people [data-x]::before,
+#invite [data-yes]::before,
+#invite [data-no]::before,
+#ruleinfo .btn::before,
+#finish .tab::before,
+[data-mode="normal"]::before,
+[data-mode="insane"]::before,
+#lrule::before,
+#prule::before,
+#leave::before,
+#resume::before,
+#leaveask [data-yes]::before,
+#leaveask [data-no]::before,
+#save::before,
+#ui-reset::before,
+#ui-done::before,
+#nextdialog [data-next="save"]::before,
+#nextdialog [data-next="test"]::before,
+#builder #multi::before,
+[data-edit="undo"]::before,
+[data-edit="group"]::before,
+[data-edit="ungroup"]::before,
+[data-edit="rotate"]::before,
+[data-edit="flip"]::before,
+[data-edit="copy"]::before,
+[data-edit="remove"]::before,
+[data-edit="front"]::before,
+[data-edit="behind"]::before,
+#builder .next::before { content: ""; display: inline-block; flex: none; width: 18px; height: 18px; margin-right: 6px; vertical-align: -3px; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+#builder .tool[data-edit], #builder #multi, #builder .tool.next { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 42px; font-size: 10px; padding: 0 5px; }
+#builder .tool[hidden] { display: none; }
+#builder .tool::before { margin: 0; }
+#settings [data-set], #settings [data-edit-ui], #pause nav button { display: flex; justify-content: flex-start; align-items: center; }
+#settings [data-set] i, #pause nav i { margin-left: auto; flex: none; }
+#settings [data-edit-ui] b, #pause nav b { margin-left: auto; }
+#lobby #ldiff button { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+#settings [data-close], #room button, #mode [data-close], #leaveask button, #nextdialog button, #resume, #leave { justify-content: center; }
 </style>
 </head>
 <body>
@@ -504,11 +626,11 @@ body:has(#spawnbtn:not([hidden])) #chatbtn.ingame { top: 132px; }
     <span id="net" role="status">Online</span>
     <h1>Build Tank<small id="ver"></small></h1>
     <nav>
-      <button class="btn btn-main" data-action="play"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg> Play</button>
-      <button class="btn" data-action="sandbox"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14.500 2.500a6 6 0 00-5.800 7.600L2.500 16.300a2.300 2.300 0 000 3.200l2 2a2.300 2.300 0 003.200 0l6.200-6.200a6 6 0 007.400-7.600L17.500 11.500l-4-1-1-4 3.800-3.800a6 6 0 00-1.800-.200z"/></svg> Sandbox</button>
+      <button class="btn btn-main" data-action="play">Play</button>
+      <button class="btn" data-action="sandbox">Sandbox</button>
       <button class="btn" data-action="multi">Party</button>
       <button class="btn" data-action="garage">Garage</button>
-      <button class="btn" data-action="settings">Setting</button>
+      <button class="btn" data-action="settings">Settings</button>
     </nav>
   </main>
 
@@ -524,7 +646,7 @@ body:has(#spawnbtn:not([hidden])) #chatbtn.ingame { top: 132px; }
   <button role="switch" data-set="sound">Sound <i></i></button>
   <button role="switch" data-set="vibration">Vibration <i></i></button>
       <button role="switch" data-set="info">Reload info <i></i></button>
-      <button data-edit-ui>Edit UI <b>✥</b></button>
+      <button data-edit-ui>Edit UI <b>›</b></button>
   <button data-close>Done</button>
 </div></div>
   <div id="corner"><button id="update" hidden>↻ Update</button><button id="online" hidden></button></div>
@@ -566,8 +688,8 @@ body:has(#spawnbtn:not([hidden])) #chatbtn.ingame { top: 132px; }
     <button class="round" aria-label="Close">✕</button>
     <div id="sandset" class="modal" hidden><div>
       <header><h2>Sandbox Setup</h2><button class="tab" data-ok>Done</button></header>
-      <div class="cols"><section class="sbox"><h3>1 · Game</h3><p><b>Difficulty</b><span><button data-set="mode" data-v="normal">Normal</button><button data-set="mode" data-v="insane">Insane</button></span></p><p><b>Rules</b><span><button data-set="play" data-v="1">Like Play</button><button data-set="play" data-v="">Free</button></span></p><p><b>AI partner</b><span><button data-set="ai" data-v="1">On</button><button data-set="ai" data-v="">Off</button></span></p><em>Like Play: lives and checkpoints as in a real game. Free: respawn where you fell.</em></section><section class="sbox"><h3>2 · What appears</h3><p><b>Enemy tanks</b><span><button data-set="enemies" data-v="1">On</button><button data-set="enemies" data-v="">Off</button></span></p><p><b>Animals</b><span><button data-set="animals" data-v="1">On</button><button data-set="animals" data-v="">Off</button></span></p><p><b>Obstacles</b><span><button data-set="obstacles" data-v="1">On</button><button data-set="obstacles" data-v="">Off</button></span></p><em>You can also add them during the game with Spawn.</em></section><section class="sbox"><h3>3 · Early boss</h3><p><span><button data-set="early" data-v="off">Off</button><button data-set="early" data-v="default">Map boss</button><button data-set="early" data-v="godzilla">Godzilla</button><button data-set="early" data-v="sirenhead">Siren Head</button></span></p><em>Puts a boss 70 m after your start.</em></section><section class="sbox"><h3>4 · Start point</h3><p><b>Measure by</b><span><button data-set="by" data-v="distance">Distance</button><button data-set="by" data-v="checkpoint">Checkpoint</button></span></p><div id="sandbar"><div><input type="range" min="0" aria-label="Start position"><output></output></div><p id="sandmarks"></p><small></small></div></section></div>
-      <section class="sbox"><h3>AI partner tank</h3><div id="sandtanks" class="strip"></div></section>
+      <div class="cols"><nav><button data-tab="game" aria-selected="true">Game</button><button data-tab="enemies" aria-selected="false">Enemies</button><button data-tab="boss" aria-selected="false">Boss</button><button data-tab="start" aria-selected="false">Start</button><button data-tab="partner" aria-selected="false">Partner</button></nav><section class="sbox" data-pane="game"><p><b>Difficulty</b><span><button data-set="mode" data-v="normal">Normal</button><button data-set="mode" data-v="insane">Insane</button></span></p><p><b>Rules</b><span><button data-set="play" data-v="1">Like Play</button><button data-set="play" data-v="">Free</button></span></p><em>Like Play: lives and checkpoints as in a real game. Free: respawn where you fell.</em></section><section class="sbox" data-pane="enemies"><p><b>Enemy tanks</b><span><button data-set="enemies" data-v="1">On</button><button data-set="enemies" data-v="">Off</button></span></p><p><b>Animals</b><span><button data-set="animals" data-v="1">On</button><button data-set="animals" data-v="">Off</button></span></p><p><b>Obstacles</b><span><button data-set="obstacles" data-v="1">On</button><button data-set="obstacles" data-v="">Off</button></span></p><em>You can also add them during the game with Spawn.</em></section><section class="sbox" data-pane="boss"><p><span><button data-set="early" data-v="off">Off</button><button data-set="early" data-v="default">Map boss</button><button data-set="early" data-v="godzilla">Godzilla</button><button data-set="early" data-v="sirenhead">Siren Head</button></span></p><em>Puts a boss 70 m after your start.</em></section><section class="sbox" data-pane="start"><p><b>Measure by</b><span><button data-set="by" data-v="distance">Distance</button><button data-set="by" data-v="checkpoint">Checkpoint</button></span></p><div id="sandbar"><div><input type="range" min="0" aria-label="Start position"><output></output></div><p id="sandmarks"></p><small></small></div></section>
+      <section class="sbox" data-pane="partner"><p><b>AI partner</b><span><button data-set="ai" data-v="1">On</button><button data-set="ai" data-v="">Off</button></span></p><div id="sandtanks" class="strip"></div></section></div>
       </div></div>
     <div id="mapbar">
       <div id="difficulty"><button data-mode="normal" aria-pressed="true">Normal</button><button data-mode="insane" aria-pressed="false">Insane</button></div>
@@ -639,20 +761,22 @@ body:has(#spawnbtn:not([hidden])) #chatbtn.ingame { top: 132px; }
     <button class="hud-round" id="gear" aria-label="Pause"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5.5" stroke-width="4"/><path stroke-width="3.5" d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.9 2.9M16.9 16.9l2.9 2.9M4.2 19.8l2.9-2.9M16.9 7.1l2.9-2.9"/></svg></button>
     <div id="bossbar" hidden><div><i></i></div><b></b></div>
     <button id="spawnbtn" hidden><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg> Spawn</button>
-    <div id="spawnmenu" hidden><header><b>Sandbox tools</b><span id="spawnwhere"><button data-where="45" aria-pressed="true">In front</button><button data-where="-30" aria-pressed="false">Behind</button></span><button id="spawnclose" aria-label="Close">✕</button></header><div class="tabs"><button data-tab="medium">Medium tanks</button><button data-tab="mini">Mini tanks</button><button data-tab="animals">Animals</button><button data-tab="obstacles">Obstacles</button><button data-tab="bosses">Bosses</button><button data-tab="ai">AI partner tank</button><div id="spawntiles" hidden></div></div><footer><button id="allybtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8z"/></svg> <span>AI partner: Off</span></button><button data-kind=""><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2.500H4V5h4zM6 9h12l-1 12H7z"/></svg> Clear all</button></footer></div>
+    <div id="spawnmenu" hidden><header><b>Sandbox tools</b><span id="spawnwhere"><button data-where="45" aria-pressed="true">In front</button><button data-where="-30" aria-pressed="false">Behind</button></span><button id="spawnclose" aria-label="Close">✕</button></header><div class="body"><div class="tabs"><button data-tab="medium">Medium</button><button data-tab="mini">Mini</button><button data-tab="animals">Animals</button><button data-tab="obstacles">Obstacles</button><button data-tab="bosses">Bosses</button><button data-tab="ai"><i></i>Partner</button></div><div id="spawntiles"></div></div><footer><button id="allybtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.500-8 8-8s8 3 8 8z"/></svg> <span>AI partner: Off</span></button><button data-kind=""><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 3h6l1 2h4v2.500H4V5h4zM6 9h12l-1 12H7z"/></svg> Clear all</button></footer></div>
     <button id="flipbtn" hidden aria-label="Flip tank"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 3L2 8l5 5V9.500h9v-3H7zM17 11v3.500H8v3h9V21l5-5z"/></svg> Flip</button>
     <div id="dest" hidden><div class="lane"></div><em id="togo"></em><strong id="speedo"></strong></div>
     <button id="stuck" hidden>Stuck? Tap here ➜</button>
     <div id="vitals"><div><i></i></div><b></b><span></span></div>
     <div id="finish" class="modal" hidden><div><h2>Mission Complete</h2><p></p><button class="tab" onclick="this.closest('#finish').hidden = true">OK</button></div></div>
     <div id="pause" class="modal" hidden><div>
-      <strong>Paused</strong>
-      <button role="switch" data-set="sound">Sound <i></i></button>
-      <button role="switch" data-set="vibration">Vibration <i></i></button>
-      <button role="switch" data-set="info">Reload info <i></i></button>
-      <button data-edit-ui>Edit UI <b>✥</b></button>
-      <button id="resume" data-go>Resume</button>
-      <button id="leave" data-go>Leave</button>
+      <header><strong>Paused</strong><small id="livehint" hidden>Game keeps running</small></header>
+      <ul id="players" hidden></ul>
+      <nav>
+        <button role="switch" data-set="sound"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule='evenodd' d='M2 8h5l7-6v20l-7-6H2z'/><path fill='none' stroke='currentColor' stroke-width='2.6' stroke-linejoin='round' d='M17 8.500q3 3.500 0 7M19.500 5q6 7 0 14'/></svg><span>Sound</span> <i></i></button>
+        <button role="switch" data-set="vibration"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule='evenodd' d='M8 2h8a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zM9 5v12h6V5z'/><path fill-rule='evenodd' d='M1 8h3v8H1zM20 8h3v8h-3z'/></svg><span>Vibration</span> <i></i></button>
+        <button role="switch" data-set="info"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill='none' stroke='currentColor' stroke-width='3.8' stroke-linejoin='round' d='M19 9a8 8 0 10.500 5'/><path fill-rule='evenodd' d='M23 3v9h-9z'/></svg><span>Reload info</span> <i></i></button>
+        <button data-edit-ui><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule='evenodd' d='M12 1l5 5h-3v4h4V7l5 5-5 5v-3h-4v4h3l-5 5-5-5h3v-4H6v3l-5-5 5-5v3h4V6H7z'/></svg><span>Edit UI</span> <b>›</b></button>
+      </nav>
+      <footer><button id="leave">Leave</button><button id="resume">Resume</button></footer>
     </div></div>
     <div id="leaveask" class="modal" hidden><div>
       <strong>Leave game?</strong>
@@ -1740,6 +1864,35 @@ const TankStore = (() => {
       ['turretBox', -.8, -4.45, u, .6], ['eyeCyber', -.2, -4.45, D, .75]]),
   });
 
+  // Night City only: four of these escort Godzilla.
+  ENEMIES.kaiju = template('e-kaiju', 'Kaiju', '#2b3138', [
+      ['triangleS', 1.053, -10.74, '#2f7f9a', 1.4, { angle: 330, flip: true }],
+      ['railLance', 11.943, -8.061, '#2f7f9a'],
+      ['triangleS', -4.725, -10.044, '#2f7f9a', 0.9, { angle: 345 }],
+      ['triangleS', -3.248, -10.196, '#2f7f9a', 1.35, { angle: 345 }],
+      ['triangleS', -0.398, -10.529, '#2f7f9a', 1.6, { angle: 345 }],
+      ['triangleS', -2.034, -10.748, '#2f7f9a', 1.15, { angle: 345 }],
+      ['triangleS', -4.3, -4.3, '#2f7f9a', 0.75, { angle: 345 }],
+      ['trackSymSmall', -3.6, 0, '#1d2228', 0.75],
+      ['trackSymSmall', 3.6, 0, '#1d2228', 0.75],
+      ['chamfer_1', -2.5, -3, '#2b3138'],
+      ['chamfer_0', 2.5, -3, '#2b3138'],
+      ['bar10x1', 0, -1.5, '#2b3138'],
+      ['cupola', 0.5, -5, '#2b3138'],
+      ['cupola', -0.5, -5, '#2b3138'],
+      ['box2x1', 0, -6.5, '#2b3138'],
+      ['turretHex', -0.5, -8, '#2b3138'],
+      ['turretLow', -1.5, -8.5, '#2b3138'],
+      ['sparkS', -3.6, -8.2, '#6fe3ff', 0.5],
+      ['scratch', -1.6, -8, '#4a5560', 0.7],
+      ['vent', -2.4, -3, '#2f7f9a', 0.85],
+      ['rivet3h', 2.4, -3, '#2f7f9a', 0.75],
+      ['fenderHook', 1.95, -1.15, '#2f7f9a', 0.85],
+      ['fenderHook', -1, -1.2, '#2f7f9a', 0.85, { flip: true }],
+      ['hexPlate', 2, -8, '#262626'],
+      ['eyeSlit', 1.999, -9.063, '#2b3138', 1.1],
+      ['jawFang', 1.161, -7.491, '#49525c', 0.7]]);
+
   // Night Forest only: appears at the end of the road, escorting Siren Head.
   ENEMIES.howler = template('e-howler', 'Howler', '#5a3b30', [
       ['horn', 0.52, -11.3, '#8a4038', 1.15],
@@ -1763,6 +1916,46 @@ const TankStore = (() => {
       ['fenderHook', 1, -1, '#34503a'],
       ['fenderHook', -1, -1, '#34503a', u, {flip: true}],
       ['sideLamp', 6.39, -2.84, '#93ab57', 0.5]]);
+
+  // Snow Peak only: two of these escort the Yeti.
+  ENEMIES.frost = template('e-frost', 'Frost', '#8fc8e8', [
+      ['cupola', -0.5, -4, '#47698a', 1],
+      ['cupola', 0.5, -4, '#47698a', 1],
+      ['cutCorner', -5, -1.5, '#8fc8e8', 1, { flip: true }],
+      ['trapLow_1', 5, -2, '#8fc8e8', 1],
+      ['trackSymMid', 0, 0, '#24364a', 0.95],
+      ['chamfer_1', -2.5, -3, '#eaf4fb', 1],
+      ['chamfer_0', 2.5, -3, '#eaf4fb', 1],
+      ['bar10x1', 0, -1.5, '#8fc8e8', 1],
+      ['box2x1', 0, -5.5, '#47698a', 1],
+      ['vent', -2.07, -3.05, '#47698a', 0.85],
+      ['rivet3h', 2.4, -3, '#47698a', 0.75],
+      ['fenderHook', 1, -1.1, '#47698a', 1],
+      ['fenderHook', -1, -1.1, '#47698a', 1, { flip: true }],
+      ['triangleS', -4.6, -0.4, '#8fc8e8', 0.32, { angle: 180 }],
+      ['triangleS', -2.4, -0.3, '#8fc8e8', 0.45, { angle: 180 }],
+      ['triangleS', 0, -0.4, '#8fc8e8', 0.3, { angle: 180 }],
+      ['triangleS', 2.4, -0.3, '#8fc8e8', 0.4, { angle: 180 }],
+      ['triangleS', 4.6, -0.4, '#8fc8e8', 0.3, { angle: 180 }],
+      ['wedgeThin', -4.5, -1.5, '#8fc8e8', 1],
+      ['wedgeThin', 4.5, -1.5, '#8fc8e8', 1, { flip: true }],
+      ['tri2x1_1', 0, -1.5, '#8fc8e8', 1],
+      ['tri2x1_0', 0, -1.5, '#8fc8e8', 1],
+      ['tip_1', -0.39, -8.36, '#8fc8e8', 1],
+      ['trapM_1', -0.39, -8.36, '#8fc8e8', 1],
+      ['triLong_1', -1.39, -8.86, '#8fc8e8', 1],
+      ['bevel', -2.39, -7.86, '#8fc8e8', 1],
+      ['mortarShort', 5.91, -6.96, '#47698a', 1.3],
+      ['turretLow', -0.89, -7.36, '#eaf4fb', 1],
+      ['bevel', -0.39, -6.86, '#8fc8e8', 1],
+      ['maw', 0.46, -6.61, '#47698a', 0.5],
+      ['tri2x1_1', -2.39, -9.36, '#8fc8e8', 1],
+      ['tri2x1_1', -1.39, -9.36, '#8fc8e8', 1],
+      ['tri2x1_2', -4.39, -5.36, '#8fc8e8', 1],
+      ['tri4x1_1', 0.61, -8.36, '#8fc8e8', 1],
+      ['tri2x3_0', -4.39, -7.36, '#8fc8e8', 1, { flip: true }],
+      ['eyeSharpBlue', 0.49, -8.14, '#eaf4fb', 1.05],
+      ['scratch', -2.88, -7.64, '#47698a', 0.7]]);
 
   return {
     enemy: (name) => ENEMIES[name],
@@ -3145,7 +3338,7 @@ const Terrain = (() => {
       h: (x) => Math.sin(x * .12) * .6 + Math.max(0, Math.sin(x * .05)) ** 6 * 1.2,
       spawn: ['log', 'foe', 'stone', 'foe', 'stack', 'barrel', 'beast', 'acid', 'mine', 'wire', 'spikes', 'boxes'], beast: ['boar', 'stag', 'gorilla'],
       pits: [112] },
-    snow: { name: 'Snow Peak', sky: ['#8fbbe0', '#f1f8fd'], far: ['#cfe1ef', '#aac5dc'], near: ['#a3bfd8', '#86a4c2'], hill: '#dcebf6', soil: '#566a82', top: '#f4f9ff', scenery: 'snow',
+    snow: { name: 'Snow Peak', boss: 'yeti', sky: ['#8fbbe0', '#f1f8fd'], far: ['#cfe1ef', '#aac5dc'], near: ['#a3bfd8', '#86a4c2'], hill: '#dcebf6', soil: '#566a82', top: '#f4f9ff', scenery: 'snow',
       h: (x) => Math.sin(x * .06) * 1.8 + Math.sin(x * .17) * .35,
       spawn: ['snowball', 'foe', 'iceBlock', 'foe', 'icicle', 'snowball', 'beast', 'acid', 'mine', 'wire', 'spikes', 'boxes'], beast: ['bear', 'mammoth', 'walrus'],
       pits: [90] },
@@ -3155,7 +3348,7 @@ const Terrain = (() => {
       pits: [68, 140] },
     night: { name: 'Night Forest', sky: ['#070c1f', '#1f3350'], far: ['#1c2f45', '#16263a'], near: ['#142434', '#101d2b'], hill: '#0d1a20', soil: '#1c1a22', top: '#2f5540', scenery: 'night',
       h: (x) => Math.sin(x * .09) * .9 + Math.sin(x * .21) * .3,
-      spawn: ['log', 'foe', 'stone', 'beast', 'barrel', 'foe', 'beast', 'acid', 'mine', 'wire', 'spikes', 'boxes'], beast: ['wolf', 'tarantula', 'owl'], boss: 'sirenhead', local: 'howler',
+      spawn: ['log', 'foe', 'stone', 'beast', 'barrel', 'foe', 'beast', 'acid', 'mine', 'wire', 'spikes', 'boxes'], beast: ['wolf', 'tarantula', 'owl'], boss: 'sirenhead',
       pits: [96] },
   };
   let map = MAPS.test;
@@ -3208,6 +3401,8 @@ const Terrain = (() => {
     nub: { w: 5, h: 4, hp: 170, bullet: .35, solid: true, debris: '#8e4fb8', foot: .63, foe: [10], weak: .6, heal: 20, drop: .5 },
     tick: { w: 5.4, h: 4, hp: 170, bullet: .35, solid: true, debris: '#16877a', foot: .63, foe: [6], weak: .6, heal: 20, drop: .5 },
     howler: { w: 10.6, h: 10.4, hp: 480, bullet: .12, solid: true, debris: '#8a4038', foot: 1.66, foe: [5] },
+    frost: { w: 10.6, h: 10.4, hp: 560, bullet: .12, solid: true, debris: '#8fc8e8', foot: 1.66, foe: [3] },
+    kaiju: { w: 10.7, h: 10.6, hp: 600, bullet: .12, solid: true, debris: '#2f7f9a', foot: 1.05, foe: [3] },
     red: { w: 9.1, h: 8.4, hp: 430, bullet: .15, solid: true, debris: '#d81818', foot: 1.05, foe: [7] },
     blue: { w: 12.6, h: 8.4, hp: 880, bullet: .08, solid: true, debris: '#0a4a92', foot: 1.4, foe: [2.5] },
     orange: { w: 8.4, h: 5.95, hp: 520, bullet: .12, solid: true, debris: '#ec8411', foot: 1.75, foe: [5] },
@@ -3244,6 +3439,7 @@ const Terrain = (() => {
     tarantula: { w: 6.4, h: 3.8, hp: 240, bullet: 1, solid: true, debris: '#4a2f21', beast: [7, 24, 1.1] },
     owl: { w: 4, h: 4.6, hp: 200, bullet: 1, solid: true, debris: '#7b5a3a', beast: [7, 20, 1] },
     carton: { w: 2.2, h: 1.9, hp: 1, bullet: 1, debris: '#b98a55' },
+    yeti: { w: 12, h: 20, hp: 5200, fight: 60, bullet: 1, solid: true, debris: '#e9f3fa', beast: [2.8, 60, 3] },
     godzilla: { w: 12, h: 21, hp: 4000, fight: 60, bullet: 1, solid: true, debris: '#2b3138', beast: [2.5, 60, 3] },
     sirenhead: { w: 5.6, h: 20, hp: 2500, fight: 40, bullet: 1, solid: true, debris: '#2a1d1b', beast: [3.8, 70, 7] },
     dog: { w: 5.4, h: 3.6, hp: 180, bullet: 1, solid: true, debris: '#57505c', beast: [11, 16, .8] },
@@ -3263,14 +3459,18 @@ const Terrain = (() => {
   // at least 30 cells apart (longer than a tank) and never inside a trench.
   // Sandbox: the real road, filtered by the Sandbox Setup panel. null = normal game.
   let sand = null;
+  // Tanks that come with each boss: their kind and their distance from it.
+  const ESCORTS = { sirenhead: ['howler', [-15, 15]], godzilla: ['kaiju', [-75, -65, -28, -16]], yeti: ['frost', [-28, -16]] };   // two block the road, two guard him from the front
   function sandboxed(m, list) {
     const out = list.filter(([at, , k]) => !((KINDS[k].foe || KINDS[k].beast) && sand.start && at < sand.start + 40)).filter(([, , k]) => k === m.boss || (KINDS[k].foe ? sand.enemies : KINDS[k].beast ? sand.animals : sand.obstacles));
     const boss = sand.early === 'default' ? m.boss : sand.early === 'off' ? null : sand.early;
     if (!boss) return out;
     // Early boss: 70 m past your start, with a clear arena.
-    const x = sand.start + 70, kept = out.filter(([at, , k]) => Math.abs(at - x) > 40 || !(KINDS[k].foe || KINDS[k].beast));
+    const reach = Math.max(40, 10 - Math.min(0, ...(ESCORTS[boss] || [0, []])[1]));
+    const x = sand.start + Math.max(70, reach + 25), kept = out.filter(([at, , k]) => Math.abs(at - x) > reach || !(KINDS[k].foe || KINDS[k].beast));
     kept.push([x, 0, boss]);
-    if (boss === 'sirenhead' && sand.enemies) kept.push([x - 15, 0, 'howler'], [x + 15, 0, 'howler']);
+    const [guard, spots = []] = ESCORTS[boss] || [];
+    if (sand.enemies) spots.forEach((d) => kept.push([x + d, 0, guard]));
     return kept;
   }
   function layout(m, rnd) {
@@ -3312,11 +3512,20 @@ const Terrain = (() => {
     if (m.boss) {
       const x = [...Array(40).keys()].map((i) => end - 200 + i * 3).find((v) => Math.abs(m.h(v + 3) - m.h(v - 3)) < .8 && !(m.pits || []).some((p) => Math.abs(v - p) < 13));
       if (x !== undefined) list.push([x, 0, m.boss]);
-      // The boss brings two of the map's own tanks.
+      // The boss brings its own escort tanks.
       if (x !== undefined) {
         // Only the boss and its escorts fight here, and the road after them stays calm.
-        for (let i = list.length - 2; i >= 0; i--) if (list[i][0] > x - 60 && (KINDS[list[i][2]].foe || KINDS[list[i][2]].beast)) list.splice(i, 1);
-        if (m.local) list.push([x - 15, 0, m.local], [x + 15, 0, m.local]);
+        for (let i = list.length - 2; i >= 0; i--) if (list[i][0] > x - Math.max(60, 20 - Math.min(0, ...(ESCORTS[m.boss] || [0, []])[1])) && (KINDS[list[i][2]].foe || KINDS[list[i][2]].beast)) list.splice(i, 1);
+        const [guard, spots = []] = ESCORTS[m.boss] || [];
+        spots.forEach((d) => list.push([x + d, 0, guard]));
+        // Mini tanks always guard the road from the last checkpoint to the boss area: 2 on Normal, 4 on Insane.
+        const from = Math.floor((x - 60) / CP) * CP + 35, count = insane ? 4 : 2, step = (x - 68 - from) / count;
+        for (let n = 0; n < count; n++) {
+          const free = (v) => !(m.pits || []).some((p) => Math.abs(v - p) < 13) && !list.some(([at]) => Math.abs(at - v) < 6);
+          // Nearest flat, empty spot to its share of the road.
+          const want = from + step * (n + .5) + rnd() * 6 - 3, at = [...Array(161).keys()].map((i) => want + (i % 2 ? (i + 1) / 2 : -i / 2)).find((v) => v >= from && v <= x - 68 && free(v));
+          if (at !== undefined) list.push([at, 0, ['pip', 'nub', 'tick'][Math.floor(rnd() * 3)]]);
+        }
       }
     }
     return sand ? sandboxed(m, list) : list;
@@ -3332,6 +3541,118 @@ const Terrain = (() => {
   <script>
 // Guns: barrel pose, shells, explosions, particles. Stats come from the catalog.
 // Sound effects (synthesized, no files) and vibration. Both follow Settings.
+// Yeti boss art and voice (from the approved preview). 280 art units = its full height.
+const YetiArt = (() => {
+  const G = 0, TAU = Math.PI * 2, OUT = '#172433';
+  let g, stepPhase = 0;
+const clamp = v => Math.max(0, Math.min(1, v)), ease = (p, a, b) => { const v = clamp((p - a) / (b - a)); return v * v * (3 - 2 * v); };
+const bump = (p, a, b) => Math.sin(clamp((p - a) / (b - a)) * Math.PI), rnd = i => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };
+function poly(c, pts, line = 2.5) { g.beginPath(); pts.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = c; g.fill(); if (line) { g.strokeStyle = OUT; g.lineWidth = line; g.lineJoin = 'round'; g.stroke(); } }
+function oval(c, x, y, rx, ry = rx, line = 0) { g.beginPath(); g.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), 0, 0, TAU); g.fillStyle = c; g.fill(); if (line) { g.strokeStyle = OUT; g.lineWidth = line; g.stroke(); } }
+function stroke(c, w, pts) { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); pts.forEach(q => g.lineTo(...q)); g.stroke(); }
+const fur = (c, x, y, rx, ry, n) => poly(c, [...Array(n * 2)].map((_, i) => { const a = i / n * Math.PI, m = i % 2 ? 1 : 1.13 + rnd(i) * .05; return [x + Math.cos(a) * rx * m, y + Math.sin(a) * ry * m + (i % 2 ? 0 : 4)]; }));
+const hair = (c, x, y, w, len, n) => { for (let i = 0; i < n + 1; i++) { const hx = x - w * .8 + i * w * 1.6 / n, hy = y - 6 + rnd(i + w) * 10; g.beginPath(); g.moveTo(hx + 5, hy); g.quadraticCurveTo(hx + 5, hy + len * .35, hx - 3, hy + len * (.45 + rnd(i + len) * .25)); g.strokeStyle = '#9cc6ea'; g.lineWidth = 2; g.lineCap = 'round'; g.stroke(); } };
+const limb = (c, w, pts) => { stroke(OUT, w + 5, pts); stroke(c, w, pts); };
+function ring(x, y, p, c) { if (p <= 0 || p >= 1) return; g.globalAlpha = 1 - p; g.beginPath(); g.arc(x, y, 20 + p * 150, 0, TAU); g.strokeStyle = c; g.lineWidth = 2 + 6 * (1 - p); g.stroke(); g.globalAlpha = 1; }
+function burst(x, y, p, n, far) { if (p <= 0 || p >= 1) return; for (let i = 0; i < n; i++) { const a = -rnd(i) * Math.PI, d = far * (.3 + rnd(i + 9)) * p; oval(i % 3 ? '#fff' : '#a9dcf5', x + Math.cos(a) * d, y + Math.sin(a) * d + 100 * p * p, (2 + rnd(i + 5) * 8) * (1 - p)); } }
+
+function yeti(a, p, t) {
+  const walk = a === 'Jalan', ph = stepPhase, lob = a === 'Lempar bola', slamA = a === 'Hantam es', breathA = a === 'Napas beku', rage = a === 'Ngamuk', dead = a === 'Mati';
+  const lift = lob ? ease(p, 0, .32) - ease(p, .42, .5) : slamA ? ease(p, 0, .34) - ease(p, .42, .48) : rage ? ease(p, .05, .25) - ease(p, .82, 1) : 0;
+  const hit = slamA ? ease(p, .42, .48) - ease(p, .78, 1) : 0, thr = lob ? ease(p, .42, .52) - ease(p, .68, 1) : 0;
+  const blow = breathA ? ease(p, .28, .4) - ease(p, .82, .95) : 0, suck = breathA ? ease(p, .05, .28) - ease(p, .28, .36) : 0;
+  const mad = rage || slamA && p < .6, beat = rage ? Math.sin(t * 22) * bump(p, .3, .8) : 0;
+  const kneel = dead ? ease(p, .18, .4) : 0, fall = dead ? ease(p, .46, .64) : 0, br = dead ? 0 : walk ? -Math.abs(Math.cos(ph)) * 9 : Math.sin(t * 2.3) * 3;
+  const x = (rage ? Math.sin(t * 55) * 3 * lift : 0) + (dead && p < .2 ? Math.sin(t * 50) * 6 : 0);
+  g.save(); g.translate(x, G); oval('#00204033', 0, 2, 95, 11);
+  const crouch = lob || slamA ? bump(p, 0, .14) : rage ? bump(p, 0, .12) : 0, smash = slamA ? bump(p, .46, .6) : lob ? bump(p, .46, .58) : 0;
+  const sq = 1 - crouch * .08 - smash * .1 + lift * .04; g.scale(2 - sq, sq);
+  g.rotate(fall * 1.5); g.translate(0, -fall * 8);
+  const lean = -lift * .12 + hit * .32 - thr * .22 + suck * -.18 + blow * .16 + kneel * .1;
+  const leg = (s, c, far) => { const sw = walk ? Math.sin(ph + (far ? Math.PI : 0)) : 0, up = walk ? Math.max(0, -Math.cos(ph + (far ? Math.PI : 0))) * 20 : 0;
+    const fx = s + sw * 30 - kneel * (far ? -30 : 12); limb(c, 40, [[s * .7, -82 + kneel * 40], [fx - 12 - kneel * 26, -46 - up + kneel * 22], [fx + 2, -16 - up]]);
+    hair(c, fx - 6 - kneel * 20, -68 - up + kneel * 30, 22, 30, 4); hair(c, fx + 1, -36 - up + kneel * 12, 19, 24, 4); poly('#5d87a8', [[fx - 34, -up], [fx - 30, -16 - up], [fx + 16, -20 - up], [fx + 24, -up]]);
+    for (let i = 0; i < 3; i++) poly('#f1e6cc', [[fx - 34 + i * 10, -up - 6], [fx - 44 + i * 10, 1 - up], [fx - 30 + i * 10, -up]], 1.5); };
+  const arm = (sx, c, far) => {
+    const sw = walk ? Math.sin(ph + (far ? 0 : Math.PI)) * 26 : Math.sin(t * 2.3 + (far ? 1 : 0)) * 3;
+    let hx = sx - 40 + sw, hy = -40 + br;
+    hx += lift * 40 - hit * 66 - thr * 96 + blow * 30 + (rage ? -beat * (far ? -18 : 18) : 0);
+    hy += -lift * (rage ? 100 : 200) + hit * 18 - thr * 50 - blow * 10 + kneel * 44 - fall * 40;
+    if (rage && p > .3 && p < .8) { hx = sx * .4 - 22 + (far ? 26 : 0); hy = -135 - Math.max(0, far ? beat : -beat) * 34; }
+    const sh = [sx, -152 + br + kneel * 40], el = [(sx + hx) / 2 + 26 - lift * 14 - thr * 20, (sh[1] + hy) / 2 + 16 - lift * 6];
+    limb(c, 38, [sh, el, [hx, hy]]); hair(c, (sh[0] + el[0]) / 2, (sh[1] + el[1]) / 2, 18, 30, 3); hair(c, el[0], el[1], 19, 34, 3); hair(c, (el[0] + hx) / 2, (el[1] + hy) / 2, 17, 28, 3);
+    oval('#5d87a8', hx, hy, 23, 21, 2.5); for (let i = 0; i < 3; i++) poly('#f1e6cc', [[hx - 20, hy - 6 + i * 9], [hx - 38, hy + i * 11], [hx - 18, hy + 2 + i * 8]], 1.5);
+    return [hx, hy];
+  };
+  leg(34, '#c4ddf3', true);
+  g.save(); g.translate(0, -80 + kneel * 40); g.rotate(-lean); g.translate(0, 80 - kneel * 40);
+  arm(52, '#c4ddf3', true); g.restore();
+  leg(-20, '#e9f3fa', false);
+  g.save(); g.translate(0, -80 + kneel * 40); g.rotate(-lean); g.translate(0, 80);
+  poly('#f4f9ff', [[-58, -176 + br], [-30, -212 + br], [22, -222 + br], [62, -196 + br], [76, -148], [62, -102], [44, -74], [10, -66], [-24, -74], [-48, -98], [-66, -138]]);
+  poly('#d6e9fa', [[34, -206 + br], [62, -196 + br], [76, -148], [62, -102], [44, -74], [34, -96], [52, -140]], 0);
+  hair('#f4f9ff', -22, -150 + br, 34, 26, 5); hair('#e6f2fd', 24, -122, 34, 28, 5); hair('#f4f9ff', -8, -92, 42, 30, 6);
+  const hx = -38 - blow * 14 + suck * 10, hy = -204 + br - suck * 12 + hit * 10 + kneel * 8;
+  // tall domed head with a shaggy mane and a flat ape face
+  poly('#f4f9ff', [[hx - 34, hy - 16], [hx - 18, hy - 46], [hx + 2, hy - 60], [hx + 8, hy - 47], [hx + 18, hy - 54], [hx + 22, hy - 42], [hx + 40, hy - 30], [hx + 48, hy + 2], [hx + 58, hy + 34], [hx + 36, hy + 28], [hx + 34, hy + 52], [hx + 14, hy + 38], [hx - 6, hy + 54], [hx - 22, hy + 38], [hx - 44, hy + 46], [hx - 46, hy + 20], [hx - 52, hy - 2]]);
+  poly('#8fb0c8', [[hx - 44, hy - 18], [hx - 20, hy - 25], [hx - 6, hy - 18], [hx + 12, hy - 22], [hx + 18, hy - 2], [hx + 8, hy + 14], [hx + 4, hy + 30], [hx - 14, hy + 38], [hx - 34, hy + 32], [hx - 40, hy + 14], [hx - 50, hy + 4]]);
+  const open = 5 + (rage ? 20 * bump(p, .05, .95) : 0) + blow * 18 + lift * 8 + (walk ? 2 : 0) + (dead ? 14 * (1 - p) : 0);
+  poly('#3a101a', [[hx - 40, hy + 10], [hx - 4, hy + 8], [hx - 8, hy + 12 + open], [hx - 32, hy + 14 + open]]);
+  for (const [dx, h] of [[-38, 11], [-28, 6], [-18, 6], [-9, 10]]) poly('#fff', [[hx + dx, hy + 9], [hx + dx + 3, hy + 9 + h], [hx + dx + 7, hy + 9]], 1);
+  for (const dx of [-34, -14]) poly('#fff', [[hx + dx, hy + 13 + open], [hx + dx + 4, hy + 3 + open], [hx + dx + 8, hy + 13 + open]], 1);
+  poly('#5b7c96', [[hx - 36, hy - 5], [hx - 24, hy - 7], [hx - 17, hy + 3], [hx - 28, hy + 7], [hx - 41, hy + 3]], 2); oval(OUT, hx - 34, hy + 3, 2.5); oval(OUT, hx - 23, hy + 3, 2.5);
+  for (const ex of [hx - 22, hx + 1]) { if (dead && p > .4) { stroke(OUT, 3, [[ex - 5, hy - 12], [ex + 5, hy - 4]]); stroke(OUT, 3, [[ex + 5, hy - 12], [ex - 5, hy - 4]]); } else { if (mad) { g.globalAlpha = .4; oval('#ff3b22', ex, hy - 8, 11); g.globalAlpha = 1; } oval(OUT, ex, hy - 8, 7, 5); oval(mad ? '#ff4a2a' : '#59e0ff', ex - 1, hy - 8, 3.5, 3); } }
+  poly('#e6f2fd', [[hx - 46, hy - 18], [hx - 34, hy - 27], [hx - 14, hy - 17], [hx + 2, hy - 28], [hx + 18, hy - 22], [hx + 12, hy - 14], [hx - 2, hy - 18], [hx - 13, hy - 10], [hx - 26, hy - 16], [hx - 30, hy - 12], [hx - 36, hy - 18]], 2);
+  const [bx, by] = arm(-6, '#f4f9ff', false);
+  if (lob && p > .06 && p < .46) ball(bx - 4, by - 26, 34 * ease(p, .06, .3), t * 2);
+  g.restore(); g.restore();
+  if (lob) { burst(100, 262, (p - .72) / .24, 50, 120); ring(100, 262, (p - .72) / .2, '#fff'); }
+  if (slamA) { burst(x - 100, G, (p - .46) / .36, 40, 110); ring(x - 100, G - 4, (p - .46) / .3, '#e8fbff');
+    for (let i = 0; i < 7; i++) { const sx = x - 120 - i * 41, s = .5 + i * .04; if (p > .3 && p < s) { g.globalAlpha = .35 + .4 * Math.abs(Math.sin(t * 20)); oval('#ff3b22', sx, G + 4, 17, 4); g.globalAlpha = 1; }
+      const h = (38 + rnd(i) * 34) * bump(p, s, s + .24); if (h > 2) { poly('#9bdcf7', [[sx - 17, G + 2], [sx - 5, G - h], [sx + 4, G - h * .6], [sx + 10, G - h * .85], [sx + 17, G + 2]]); stroke('#fff', 2, [[sx - 5, G - h + 4], [sx - 3, G - 4]]); } } }
+  if (blow > 0) for (let i = 0; i < 110; i++) { const q = (t * 1.5 + rnd(i)) % 1; g.globalAlpha = blow * (1 - q) * .85; const bx = x - 92 - q * 320, by = G - 190 + q * 150 + (rnd(i + 2) - .5) * q * 120; if (i % 9) oval(i % 2 ? '#dff6ff' : '#fff', bx, by, 3 + q * 17); else poly('#bfe9ff', [[bx - 9, by], [bx, by - 4], [bx + 9, by], [bx, by + 4]], 0); g.globalAlpha = 1; }
+  if (rage) { for (const s of [.18, .34, .5, .66]) ring(x - 60, -190, (p - s) / .28, '#ff6a4d'); burst(x, G, (p - .35) / .3, 20, 90); }
+  if (dead) { const bx = x + 140; burst(bx, G, (p - .63) / .26, 70, 170); oval('#f4f9ff', bx, G + 14, 140 * ease(p, .72, 1), 38 * ease(p, .72, 1)); }
+  return { frozen: blow > .6 && p > .5, hit: lob ? bump(p, .72, .86) : slamA ? bump(p, .72, .86) : 0 };
+}
+function ball(x, y, r, spin) { if (r < 2) return; oval('#eef8ff', x, y, r, r, 2.5); oval('#c2e1f4', x + r * .2, y + r * .25, r * .6, r * .5); for (let i = 0; i < 4; i++) oval('#fff', x + Math.cos(spin + i * 1.6) * r * .55, y + Math.sin(spin + i * 1.6) * r * .55, r * .2); }
+let ac;
+function env(node, v, dur, at) { const gn = ac.createGain(); gn.gain.setValueAtTime(.001, at); gn.gain.exponentialRampToValueAtTime(v, at + .03); gn.gain.exponentialRampToValueAtTime(.001, at + dur); node.connect(gn).connect(ac.destination); }
+function tone(f1, f2, dur, v, type = 'sine', wob = 0, at = 0) { const s = ac.currentTime + at, o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f1, s); o.frequency.exponentialRampToValueAtTime(f2, s + dur);
+  if (wob) { const l = ac.createOscillator(), d = ac.createGain(); l.frequency.value = wob; d.gain.value = f1 * .22; l.connect(d).connect(o.frequency); l.start(s); l.stop(s + dur); } env(o, v, dur, s); o.start(s); o.stop(s + dur); }
+function noise(dur, v, f1, f2 = f1, type = 'lowpass', at = 0) { const s = ac.currentTime + at, b = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const n = ac.createBufferSource(), f = ac.createBiquadFilter(); n.buffer = b; f.type = type; f.frequency.setValueAtTime(f1, s); f.frequency.exponentialRampToValueAtTime(f2, s + dur); n.connect(f); env(f, v, dur, s); n.start(s); }
+const SFX = {
+  roar(k = 1) { tone(150, 55, 1.3 * k, .3, 'sawtooth', 27); tone(92, 40, 1.4 * k, .3, 'square', 19); noise(1.2 * k, .25, 900, 200, 'bandpass'); },
+  step() { tone(75, 30, .3, .6); noise(.22, .2, 500, 150); },
+  grunt() { tone(130, 80, .35, .25, 'sawtooth', 22); },
+  whoosh() { noise(.6, .35, 300, 2600, 'bandpass'); },
+  crash() { noise(.7, .7, 2400, 200); tone(90, 30, .6, .6); },
+  slam() { tone(65, 22, 1.2, .9); noise(1, .6, 600, 80); for (let i = 0; i < 9; i++) noise(.09, .3, 5000, 2500, 'highpass', .12 + i * .06); },
+  breath() { noise(2, .5, 700, 3200, 'bandpass'); noise(2, .2, 4000, 6000, 'highpass'); },
+  die() { tone(170, 35, 2.2, .35, 'sawtooth', 9); tone(100, 28, 2.4, .25, 'square', 6); },
+  thud() { tone(55, 20, 1, 1); noise(.8, .6, 400, 60); },
+};
+
+  const DUR = { 'Diam': 4, 'Jalan': 3.49, 'Lempar bola': 3.6, 'Hantam es': 3.6, 'Napas beku': 4, 'Ngamuk': 3.6, 'Mati': 5.5 };
+  function draw(ctx, k, x, foot, c, face) {
+    // Walking is read from the distance covered, so it also works on the friend's screen.
+    if (k.walk !== k.seen) { k.seen = k.walk; k.movedAt = performance.now(); }
+    const moving = k.walk > 0 && performance.now() - k.movedAt < 200;
+    const unit = k.h / 280 * c, a = k.dieP !== undefined ? 'Mati' : k.act || (moving ? 'Jalan' : 'Diam');
+    const t = performance.now() / 1000;
+    const p = a === 'Mati' ? k.dieP : k.act ? Math.min(.999, (performance.now() - k.actAt) / 1000 / DUR[a]) : (t % DUR[a]) / DUR[a];
+    g = ctx; stepPhase = (k.walk || 0) / (120 * k.h / 280) * TAU;   // feet follow the ground covered
+    g.save(); g.translate(x, foot); g.scale(face < 0 ? unit : -unit, unit);
+    yeti(a, p, t);
+    g.restore();
+  }
+  function voice(name) {
+    if (!Settings.sound) return;
+    ac ||= new AudioContext(); ac.resume(); SFX[name]?.();
+  }
+  return { draw, voice, DUR };
+})();
 const Sfx = (() => {
   let ctx = null, grain = null, ear = 0;
   // Siren Head: a = wailing loop while it is around; the other clips play once, each for its own move.
@@ -3493,7 +3814,7 @@ const Weapons = (() => {
     const angle = it.angle - it.aim * (c0 * side < 0 ? -1 : 1);
     const ux = Math.cos(angle * rad), uy = Math.sin(angle * rad), dx = ux * side, dy = uy * side;
     const slide = it.kick * it.kick * Math.min(2, w * .175);   // recoil kick
-    const len = (.5 - px) * w - slide, off = (PartRenderer.GUN.outlets(p.muzzle)[tube] - py) * h;
+    const len = (.5 - px) * w - slide, off = p.muzzle === 'stand' ? PartRenderer.GUN.outlets(p.muzzle)[tube] * h * .5 : (PartRenderer.GUN.outlets(p.muzzle)[tube] - py) * h;
     // Loose guns do not tilt with the body.
     const b = rig.body, a = it.floating ? 0 : b.a, c = Math.cos(a), s = Math.sin(a);
     const at = (lx, ly) => [b.x + lx * c - ly * s, b.y + lx * s + ly * c];
@@ -3699,7 +4020,7 @@ const Weapons = (() => {
   // Death animations: beasts flip, Siren Head topples, objects fall apart.
   function die(k, crushed) {
     if (k.foe) return;   // enemy tanks already shed their parts
-    if (k.beast) { const giant = k.kind === 'sirenhead' || k.kind === 'godzilla', life = giant ? 5 : 1.6; if (giant) Sfx.play(k.kind === 'sirenhead' ? 'sirenDeath' : 'collapse', k.x); fx.push({ kind: 'corpse', k: { ...k, lunge: 0, act: null }, x: k.x, y: k.y, life, max: life }); for (let i = 0; i < 10; i++) puff(k.x + (Math.random() - .5) * k.w, k.y + k.h / 2, Math.random() * 6 - 3, -1 - Math.random() * 3, .4 + Math.random() * .5, .8, '#b9a58c'); return; }
+    if (k.beast) { const giant = ['sirenhead', 'godzilla', 'yeti'].includes(k.kind), life = giant ? 5 : 1.6; if (giant) Sfx.play(k.kind === 'sirenhead' ? 'sirenDeath' : 'collapse', k.x); fx.push({ kind: 'corpse', k: { ...k, lunge: 0, act: null }, x: k.x, y: k.y, life, max: life }); for (let i = 0; i < 10; i++) puff(k.x + (Math.random() - .5) * k.w, k.y + k.h / 2, Math.random() * 6 - 3, -1 - Math.random() * 3, .4 + Math.random() * .5, .8, '#b9a58c'); return; }
     const floor = k.y + k.h / 2;
     if (crushed) fx.push({ kind: 'flat', x: k.x, y: floor, r: k.w * .7, color: k.debris, life: 3, max: 3 });
     for (let i = 0; i < 9; i++) fx.push({ kind: 'chunk', x: k.x + (Math.random() - .5) * k.w, y: k.y + (Math.random() - .5) * k.h, floor,
@@ -4450,6 +4771,8 @@ const SceneRenderer = (() => {
         ctx.restore();
       } else if (f.kind === 'corpse') {
         const k = f.k, boss = k.kind === 'sirenhead', zilla = k.kind === 'godzilla', p = 1 - t;
+        if (k.kind === 'yeti') { obstacle('yeti', k.x, k.y, c, k.face, { ...k, dieP: Math.min(1, p * 1.2) }); }
+        else {
         ctx.save();
         ctx.globalAlpha = Math.min(1, t * 4);
         if (boss) {
@@ -4466,6 +4789,7 @@ const SceneRenderer = (() => {
         }
         obstacle(k.kind, k.x, k.y, c, k.face, boss ? { ...k, charge: 0, dead: Math.min(1, p * 1.25) } : zilla ? { ...k, dead: Math.max(.001, p) } : k);
         ctx.restore();
+        }
       } else if (f.kind === 'chunk') {
         ctx.save(); ctx.translate(f.x * c, f.y * c); ctx.rotate(f.a);
         ctx.fillStyle = f.color; ctx.fillRect(-f.r * c, -f.r * c * .6, f.r * c * 2, f.r * c * 1.2); ctx.restore();
@@ -4498,6 +4822,7 @@ const SceneRenderer = (() => {
   }
 
   function obstacle(kind, x, y, c, face = -1, k = {}) {
+    if (kind === 'yeti') { YetiArt.draw(ctx, k, x * c, (y + Terrain.KINDS.yeti.h / 2) * c, c, face); return; }
     const { w, h } = Terrain.KINDS[kind];
     if (kind === 'crate') { PartRenderer.draw(ctx, { type: 'crossCrate', color: '#c99b62', x, y, angle: 0, scale: .5 }, c); return; }
     const { foe, foot } = Terrain.KINDS[kind];
@@ -5085,7 +5410,7 @@ const SceneRenderer = (() => {
     ctx.restore();
   }
 
-  function draw({ cam, rig, crates, spikes = [], wrecks = [], heals = [], pools = [], sick, fires = [], lowHp, paper, paths, checkpoint, mate, rope, says = [], walls = [], dead }) {
+  function draw({ cam, rig, crates, spikes = [], wrecks = [], heals = [], pools = [], sick, fires = [], lowHp, paper, paths, checkpoint, mate, rope, says = [], walls = [], dead, balls = [] }) {
     const W = canvas.clientWidth, H = canvas.clientHeight, dpr = Math.min(sharpness, window.devicePixelRatio || 1);
     if (!W) return;
     if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
@@ -5156,6 +5481,14 @@ const SceneRenderer = (() => {
       const was = PartRenderer.lights.on;
       if (r !== rig && r.lamp !== undefined) PartRenderer.lights.on = r.lamp;
       tank(r, c);
+      if (r.frozen) {   // ice shell over the frozen tank
+        const { x, y } = r.body;
+        ctx.save();
+        ctx.fillStyle = '#9bdcf766'; ctx.strokeStyle = '#e8fbff'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(x * c, y * c, 7 * c, 4.5 * c, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        for (const dx of [-5, -2, 1, 4]) { ctx.beginPath(); ctx.moveTo((x + dx) * c, (y - 2.5) * c); ctx.lineTo((x + dx + .6) * c, (y - 6) * c); ctx.lineTo((x + dx + 1.4) * c, (y - 2.5) * c); ctx.fill(); ctx.stroke(); }
+        ctx.restore();
+      }
       PartRenderer.lights.on = was;
     }
     if (rope) towChain(rope[0], rope[1], c);
@@ -5197,6 +5530,11 @@ const SceneRenderer = (() => {
     const smoke = (x, y) => { for (let i = 0; i < 4; i++) { const a = (performance.now() / 1600 + i / 4) % 1; disc(`rgba(45,42,40,${(1 - a) * .45})`, (x + a * 2) * c, (y - a * 6) * c, (.4 + a) * c); } };
     if (fires.length && (rig.fireSpots ||= spots(rig.items, 1)).length) fire(burning(rig.fireSpots, fires).map(([x, y, l]) => [...TankPhysics.world(rig.body, x, y), l]));
     if (lowHp) smoke(rig.body.x, rig.body.y - 2);
+    for (const b of balls) {
+      for (const [dx, dy, r, color] of [[0, 0, 2.2, '#6f9cc4'], [-.1, -.1, 1.9, '#f4f9ff'], [.45, .4, .45, '#b9d3e8']]) {
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc((b.x + dx) * c, (b.y + dy) * c, r * c, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     for (const k of crates) {
       if (!k.foe) {
         if (k.fires?.length) fire(k.fires.map((f) => [k.x + f.lx * (k.face || -1), k.y - k.h * .25, f.level * f.grow * Math.min(1, f.life / 1.5)]));
@@ -5222,8 +5560,7 @@ const SceneRenderer = (() => {
       ctx.lineWidth = 3; ctx.strokeStyle = '#0008'; ctx.strokeText(mate.name || 'AI', x, y - .4 * c);
       ctx.fillStyle = '#fff'; ctx.fillText(mate.name || 'AI', x, y - .4 * c);
     }
-    ctx.fillStyle = '#fffc';
-    for (const { dots, ready } of paths) { ctx.globalAlpha = ready ? 1 : .3; dots.forEach(([x, y], i) => { if (i % 2) ctx.fillRect(x * c - 2, y * c - 2, 4, 4); }); }
+    for (const { dots, ready, color } of paths) { ctx.globalAlpha = ready ? 1 : .35; ctx.fillStyle = ready ? color || '#fff' : '#fff'; dots.forEach(([x, y], i) => { if (!(i % 2)) ctx.fillRect(x * c - 2, y * c - 2, 4, 4); }); }
     ctx.globalAlpha = 1;
     for (const k of crates) if (k.shield && k.hp > 0) dome(k, c);
     for (const x of walls) wall(x, c);
@@ -5294,7 +5631,7 @@ const Net = (() => {
     ? [{ urls: [`turn:${TURN_HOST}?transport=udp`, `turn:${TURN_HOST}?transport=tcp`], username: TURN_USER, credential: TURN_PASS }]
     : [];
   const OPTIONS = TURN.length ? { config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, ...TURN] } } : {};
-  let peer = null, conn = null, timer = 0, ids = 0;
+  let peer = null, conn = null, timer = 0, ids = 0, locked = false;
   const others = new Map();   // host: id -> connection
   const on = {};
   function close() {
@@ -5305,16 +5642,17 @@ const Net = (() => {
     p?.destroy();
   }
   // The connection counts only once it is open, so a failed join can't leave a room locked as "busy".
-  function link(c, ready) {
+  function link(c, ready, stop) {
     c.on('open', () => {
       if (conn && conn !== c) return c.close();
       conn = c; clearTimeout(timer); ready();
     });
-    c.on('data', (m) => { if (conn === c) on.message?.(m); });
+    c.on('data', (d) => { if (d.t === 'full') return stop('This party is full or already playing'); const m = whole(c, d); if (m && conn === c) on.message?.(m); });
     c.on('close', () => { if (conn !== c) return; conn = null; on.lost?.(); });
   }
   function host(name, opened, ready, fail, slot = 0, max = 2) {
     close();
+    locked = false;
     if (typeof Peer === 'undefined') return fail('Multiplayer needs internet');
     const p = peer = new Peer(PREFIX + slot, OPTIONS);
     let made = false;   // 'open' fires again after a reconnect
@@ -5323,13 +5661,16 @@ const Net = (() => {
     p.on('disconnected', () => { setTimeout(() => revive(p), 1500); });
     p.on('connection', (c) => {
       // A probe only asks for the room name, then hangs up.
-      if (c.metadata?.probe) { c.on('open', () => c.send({ name, busy: others.size >= max - 1, n: others.size + 1, max })); return; }
-      if (peer !== p || others.size >= max - 1) return c.close();
+      if (c.metadata?.probe) { c.on('open', () => c.send({ name, busy: locked || others.size >= max - 1, n: others.size + 1, max })); return; }
+      if (peer !== p) return c.close();
+      // No seat: say so before hanging up, or the friend waits until the timeout.
+      if (locked || others.size >= max - 1) { c.on('open', () => { c.send({ t: 'full' }); setTimeout(() => c.close(), 500); }); return; }
       const id = ++ids;
       c.on('open', () => { others.set(id, c); conn ||= c; c.send({ t: 'you', id }); ready(id); });
-      c.on('data', (m) => {
-        if (others.get(id) !== c) return;
-        if (!['name', 'pick', 'ready'].includes(m.t)) { m.f = id; others.forEach((o) => { if (o !== c && o.open) o.send(m); }); }
+      c.on('data', (d) => {
+        const m = whole(c, d);
+        if (!m || others.get(id) !== c) return;
+        if (!['name', 'pick', 'ready'].includes(m.t)) { m.f = id; others.forEach((o) => { if (o !== c) deliver(o, m); }); }
         on.message?.(m, id);
       });
       c.on('close', () => { if (others.get(id) !== c) return; others.delete(id); if (conn === c) conn = others.values().next().value || null; on.lost?.(id); });
@@ -5367,14 +5708,36 @@ const Net = (() => {
     if (typeof Peer === 'undefined') return fail('Multiplayer needs internet');
     const p = peer = new Peer(OPTIONS);
     const stop = (text) => { if (peer !== p) return; close(); fail(text); };
-    p.on('open', () => { if (peer === p) link(p.connect(PREFIX + slot, { reliable: true, serialization: 'json' }), ready); });
+    p.on('open', () => { if (peer === p) link(p.connect(PREFIX + slot, { reliable: true, serialization: 'json' }), ready, stop); });
     p.on('error', (e) => stop(e.type === 'peer-unavailable' ? 'Party closed' : 'Could not connect'));
     timer = setTimeout(() => stop('Network blocked the connection. Try the same Wi-Fi or hotspot'), 20000);
   }
-  const send = (m) => { if (others.size) others.forEach((c) => { if (c.open) c.send(m); }); else if (conn?.open) conn.send(m); };
-  const clogged = () => (conn?.dataChannel?.bufferedAmount || 0) > 12000;
+  // A phone that is behind skips position snapshots (the next one replaces them); everything else is always sent.
+  const full = (c) => (c?.dataChannel?.bufferedAmount || 0) > 12000;
+  // PeerJS silently drops a JSON message of 16300 bytes or more (four big tanks is enough), so long ones go in pieces.
+  const PIECE = 5000;
+  function deliver(c, m) {
+    if (!c.open || (m.t === 's' && full(c))) return;
+    const text = JSON.stringify(m);
+    if (text.length <= PIECE) return c.send(m);
+    for (let i = 0; i < text.length; i += PIECE) c.send({ t: 'piece', d: text.slice(i, i + PIECE), end: i + PIECE >= text.length });
+  }
+  // Puts the pieces back together. Returns null until the last one has arrived.
+  function whole(c, m) {
+    if (m.t !== 'piece') return m;
+    c.pieces = (c.pieces || '') + m.d;
+    if (!m.end) return null;
+    const text = c.pieces;
+    c.pieces = '';
+    return JSON.parse(text);
+  }
+  const send = (m) => { if (others.size) others.forEach((c) => deliver(c, m)); else if (conn) deliver(conn, m); };
+  const clogged = () => (others.size ? [...others.values()] : [conn]).every(full);
+  const lock = (on) => { locked = on; };
   const slot = () => (peer?.id?.startsWith(PREFIX) ? Number(peer.id.slice(PREFIX.length)) : null);
-  return { on, host, list, join, send, close, clogged, slot };
+  // Closing the tab says goodbye, so the others do not keep a ghost player.
+  window.addEventListener('pagehide', (e) => { if (!e.persisted) close(); });
+  return { on, host, list, join, send, close, clogged, slot, lock };
 })();
 
 const GameEngine = (() => {
@@ -5479,7 +5842,7 @@ const GameEngine = (() => {
     ally.kit.flameOn = !!close && !ally.kit.dry;
     if (ally.kit.hatchOpen !== !!close) { ally.kit.hatchOpen = !!close; ally.rig.items.forEach((it) => { if (PARTS_CATALOG.PARTS[it.type].shape === 'hatch') it.up = !!close; }); }
     ally.cool -= dt;
-    for (const it of ally.rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt); }
+    for (const it of ally.rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt * (ally.chill ? .5 : 1)); }
     const barrels = ally.rig.items.filter((it) => !it.torn && PARTS_CATALOG.PARTS[it.type].shape === 'barrel');
     if (!target) { barrels.forEach((it) => { it.hold = 0; }); return; }
     const tough = (target.hp || 0) > 250;
@@ -5535,8 +5898,15 @@ const GameEngine = (() => {
   const mine = (group) => !crew || HEAVY.includes(group) === (crew === 'gunner');
   // Copy what the other seat controls; the gunner also rides on the driver's tank.
   function crewSync(m, s) {
-    rig.items.forEach((it, n) => { const o = m.rig.items[n]; if (o?.net && !mine(groupOf(it))) it.aim = o.net.aim; });
-    if (crew === 'gunner') hp = Math.min(hp > 0 ? s.hp : hp, maxHp());
+    rig.items.forEach((it, n) => { const o = m.rig.items[n]; if (o?.net && !mine(groupOf(it))) { it.aim = o.net.aim; it.kick = o.kick; } });
+    if (crew !== 'gunner') return;
+    rig.rust = m.rig.rust;
+    tow = m.tow;
+    rig.items.forEach((it, n) => { const o = m.rig.items[n]; if (o?.net) Object.assign(it, { torn: o.torn, flat: o.flat, snapped: o.snapped }, o.torn && { broken: true }); });
+    // Same tank, same fate: health, lives and respawn all come from the driver.
+    const back = hp <= 0 && s.hp > 0;
+    hp = Math.min(s.hp, maxHp()); lives = s.lv; waiting = !!m.out;
+    if (back) { dying = 0; waiting = false; cure(); fixSaws(); respawn(); }
   }
   const pads = () => [...new Map(guns().filter((it) => mine(groupOf(it))).map((it) => [groupOf(it), { group: groupOf(it), type: it.type }])).values()];
   const saws = () => rig.items.filter((it) => !it.floating && !it.broken && PARTS_CATALOG.PARTS[it.type].shape === 'saw');
@@ -5649,27 +6019,29 @@ const GameEngine = (() => {
   }
 
   // One trajectory line per armed gun type while held. Dim = reloading.
+  const tint = {};
   function paths() {
     const list = guns().filter((it) => { const pad = input.pad[groupOf(it)]; return pad?.held; });
-    return list.filter((it, i) => list.findIndex((o) => o.type === it.type) === i).map((it) => {
-      const b = Weapons.pose(rig, it), def = PARTS_CATALOG.PARTS[it.type], rocket = Weapons.isRocket(def);
+    return list.map((it) => {
+      const def = PARTS_CATALOG.PARTS[it.type], tips = PartRenderer.GUN.outlets(def.muzzle).map((o, t) => Weapons.pose(rig, it, t));
+      const b = { ...tips[0], muzzle: [0, 1].map((a) => tips.reduce((sum, p) => sum + p.muzzle[a], 0) / tips.length) }, rocket = Weapons.isRocket(def);
       const straight = rocket || groupOf(it) === 'mg';
       const speed = def.speed * power(input.pad[groupOf(it)].charge) * (rocket ? Weapons.ROCKET : 1);
       let [x, y] = b.muzzle, vx = b.dx * speed + rig.body.vx, vy = b.dy * speed + rig.body.vy;
-      const dots = [];
+      const dots = [[x, y]];
       for (let i = 0; i < 24 && y < Terrain.y(x) && Math.abs(x - b.muzzle[0]) <= Weapons.RANGE; i++) {
         if (rocket) { vx *= 1.015; vy *= 1.015; } else if (!straight) vy += TankPhysics.G * .6 * .05;
         x += vx * .05; y += vy * .05;
         dots.push([x, y]);
       }
-      return { dots, ready: !it.wait };
+      // Same color as the gun's fire button (--c); read from the CSS so there is one source.
+      return { dots, ready: !it.wait || (PARTS_CATALOG.AUTO.includes(groupOf(it)) && !it.dry), color: tint[groupOf(it)] ||= getComputedStyle(document.querySelector(`.pad[data-g="${groupOf(it)}"]`) || document.body).getPropertyValue('--c').trim() };
     });
   }
 
   // Acid: poison drains HP, rust slows. Rubber wheels can go flat (1: bullets, wire, spikes) or burst (2: blasts).
   // Tracks snap from blasts and tangle in wire.
   // Kits only add HP; a Repair drop or a checkpoint fixes rust and tyres.
-  const LOW = .3;
   const POOL = 7, POISON_DPS = 8;
   let spikes = [], snag = 0, snagWait = 0, pools = [], poison = 0, soak = 0, wireWait = 0;
   // Only rubber tyres burst. Gear/sprocket wheels are iron, wagon and wood wheels are not rubber, tracks are steel.
@@ -5680,7 +6052,7 @@ const GameEngine = (() => {
     const bad = tyres().map((it) => it.flat || 0), burst = bad.filter((v) => v === 2).length, flat = bad.filter((v) => v === 1).length;
     if (snag > 0) return 0;
     const snapped = rig.items.some((it) => it.snapped) ? .35 : 1;
-    return Math.min(snapped, burst > 1 ? .35 : burst ? .55 : 1, flat > 1 ? .65 : flat ? .8 : 1) * (rig.rust ? .9 : 1);
+    return Math.min(snapped, burst > 1 ? .35 : burst ? .55 : 1, flat > 1 ? .65 : flat ? .8 : 1) * (rig.rust ? .9 : 1) * (rig.frozen ? .4 : 1);
   }
   // The rubber wheel not yet damaged this badly, closest to a point, within `reach` of its rim.
   function wheelAt(x, y, reach, level) {
@@ -5801,7 +6173,8 @@ const GameEngine = (() => {
   function update(dt) {
     allyThink(dt);
     flipWait -= dt;
-    for (const it of rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt); }
+    snowfall(dt);
+    for (const it of rig.items) { it.kick = Math.max(0, it.kick - dt * 3.5); it.wait = Math.max(0, it.wait - dt * (chill ? .5 : 1)); }
     const drive = dying ? 0 : (input.right ? 1 : 0) - (input.left ? 1 : 0);
     watchStuck(dt, drive);
     cooldown();
@@ -5811,7 +6184,7 @@ const GameEngine = (() => {
       // Towed by your friend: the rope drives you, whatever state your tyres are in.
       const dragged = co && friend()?.tow ? haul(rig, friend().rig, dt / SUBSTEPS) : allyTow && ally?.hp > 0 && !dying ? haul(rig, ally.rig, dt / SUBSTEPS) : 0;
       const seat = crew === 'gunner' && co.pal?.to;
-      if (seat) { const b = rig.body, k = Math.min(1, dt / SUBSTEPS * 12); ['x', 'y', 'a'].forEach((key, n) => { b[key] += (seat[n] - b[key]) * k; }); b.vx = seat[3]; b.vy = seat[4]; }
+      if (seat) { const b = rig.body, k = Math.abs(seat[0] - b.x) > 20 ? 1 : Math.min(1, dt / SUBSTEPS * 12); ['x', 'y', 'a'].forEach((key, n) => { b[key] += (seat[n] - b[key]) * k; }); b.vx = seat[3]; b.vy = seat[4]; }
       else TankPhysics.step(rig, dragged || drive * mobility(), dt / SUBSTEPS);
       if (ally?.hp > 0) {
         const towed = tow ? haul(ally.rig, rig, dt / SUBSTEPS) : 0, rush = ally.hurry ? 2.2 : rig.body.x - ally.rig.body.x > 30 ? 1.6 : 1;
@@ -5837,14 +6210,14 @@ const GameEngine = (() => {
     // Crates hit by wheels break.
     const hubs = rig.wheels.filter((w) => !w.blade).map((w) => [...TankPhysics.world(rig.body, w.x, w.y), w.r + 1]);
     crates = crates.filter((k) => {
-      const hit = !k.solid && !k.boom && hubs.some(([x, y, r]) => Math.hypot(k.x - x, k.y - y) < r);
+      const hit = crew !== 'gunner' && !k.solid && !k.boom && hubs.some(([x, y, r]) => Math.hypot(k.x - x, k.y - y) < r);
       if (!hit) return true;
       if (guest()) { k.hp = 0; return true; }   // the host removes it
       Weapons.die(k, true); broken.push(k);
       if (co) Net.send({ t: 'gone', id: k.id, quiet: true });
       return false;
     });
-    mines();
+    if (crew !== 'gunner') mines();
     if (guest()) report(before);
     else { beasts(dt); enemies(dt); }
     loot(dt);
@@ -5914,7 +6287,7 @@ const GameEngine = (() => {
         const px = Math.max(k.x - k.w / 2, Math.min(k.x + k.w / 2, x)), py = Math.max(k.y - k.h / 2, Math.min(k.y + k.h / 2, y));
         if (it.jam && chips <= 0) Weapons.smoke(px, py);
         if (power < .05 || it.broken || covered || shut) continue;
-        k.hp -= (k.foe ? SAW_FOE_DPS : k.beast ? SAW_BEAST_DPS : SAW_DPS) * power * it.grade * (1 - (it.wear || 0) * .6) * dt;
+        if (crew !== 'gunner') k.hp -= (k.foe ? SAW_FOE_DPS : k.beast ? SAW_BEAST_DPS : SAW_DPS) * power * it.grade * (1 - (it.wear || 0) * .6) * dt;
         if (k.wear) grind(it, k.wear * power / it.grade * dt);
         Weapons.sparks(px, py, x - px, y - py, power);
         Sfx.play('saw');
@@ -5962,9 +6335,11 @@ const GameEngine = (() => {
           if (burnt.has(k) || Math.abs(x - k.x) > k.w / 2 + r || Math.abs(y - k.y) > k.h / 2 + r) continue;
           burnt.add(k);
           const [direct, burn] = FLAME[k.foe ? 'foe' : k.beast ? 'beast' : 'crate'];
-          k.hp -= direct * p.power * dt;
-          k.burn = BURN_TIME;
-          k.burnDps = Math.max(k.burnDps || 0, burn * p.power);
+          if (crew !== 'gunner') {   // the driver's phone deals this damage
+            k.hp -= direct * p.power * dt;
+            k.burn = BURN_TIME;
+            k.burnDps = Math.max(k.burnDps || 0, burn * p.power);
+          }
           if (Math.random() < dt * 3) burnFoe(k, x, .3);
           // The small jet stops at anything; the heavy one passes through enemies and animals.
           wall ||= !p.pierce || (k.solid && !k.foe && !k.beast);
@@ -5980,17 +6355,22 @@ const GameEngine = (() => {
   function block(drive, dt) {
     const body = rig.body;
     for (const k of crates) {
-      if (k.kind === 'sirenhead' || k.kind === 'godzilla') {
+      if (['sirenhead', 'godzilla', 'yeti'].includes(k.kind)) {
         k.home ??= k.x;
         const d = body.x - k.home;
         if (k.hp > 0 && d > -WALL_BACK + 5 && d < WALL_FRONT - 5 && body.x < k.x) rig.arena = k.id;
-        if (rig.arena === k.id && k.hp > 0 && !held) {
+        if (rig.arena === k.id && k.hp > 0 && !held && crew !== 'gunner') {
           if (d < -WALL_BACK - 30 || d > WALL_FRONT + 30) rig.arena = null;   // moved there by a respawn
           else if (d < -WALL_BACK || d > WALL_FRONT) {
             body.x = k.home + (d < 0 ? -WALL_BACK : WALL_FRONT); body.vx = 0;
             if (drive && (!ally || rig !== ally.rig) && performance.now() - wallToast > 3000) { wallToast = performance.now(); MenuScreen.toast('Boss area! Defeat the boss first'); }
           }
         }
+      }
+      // The gunner only mirrors the driver: colliding here would pin it behind things the driver already got past.
+      if (crew === 'gunner') {
+        if (rig.arena === k.id && (body.x < k.home - WALL_BACK - 2 || body.x > k.home + WALL_FRONT + 2)) rig.arena = null;
+        continue;
       }
       const side = k.x > body.x ? 1 : -1, top = k.y - k.h / 2;
       let over = 0, ram = false;
@@ -6164,6 +6544,7 @@ const GameEngine = (() => {
     else if (canTow()) { tow = true; Sfx.play('hiss', rig.body.x); MenuScreen.toast('Hooked! Drive to tow your partner'); }
   }
   function towWatch() {
+    if (crew === 'gunner') { document.getElementById('tow').hidden = true; return; }
     const m = mateRig();
     if (tow && (!m || dying || Math.abs(m.body.x - rig.body.x) > slack(m, rig) + 22)) { tow = false; MenuScreen.toast('The tow chain came off'); }
     const b = document.getElementById('tow'), show = tow || canTow();
@@ -6305,6 +6686,80 @@ const GameEngine = (() => {
 
   // Godzilla: slow, and its attacks commit to where you were, so moving away dodges them.
   const ZILLA = { claw: [2.4, 1.02, 60], stomp: [2.6, 1.14, 65], breath: [5.5, 2, 80], nuke: [6, 3.6, 120] };   // seconds, hit time, damage
+  // Yeti. Each act: [damage, reach, hit time 0..1, sound]
+  const YETI = { 'Lempar bola': [55, 60, .46, 'whoosh'], 'Hantam es': [100, 40, .7, 'slam'], 'Napas beku': [35, 32, .5, 'breath'], 'Ngamuk': [0, 0, 1, 'roar'] };
+  // Frost breath: slower driving and reloading for a few seconds.
+  const CHILL = 3.5, BALL_G = 14;
+  let chill = 0, balls = [], ballId = 0;
+  function chillOut(time) {
+    if (!chill) MenuScreen.toast('Frozen! Slower driving and reloading');
+    chill = time; rig.frozen = true;
+  }
+  function hurtAlly(dmg, freeze) {
+    ally.hp -= dmg; ally.rig.body.vy -= 5;
+    if (freeze) { ally.chill = freeze; ally.rig.frozen = true; }
+  }
+  // Real snowballs: they fly, can be shot apart, and hurt on contact.
+  function throwBalls(k, face, gap) {
+    const x = k.x + face * k.w * .5, y = k.y - k.h * .25;
+    const list = (k.mad ? [1.2, 1.6, 2] : [1.5]).map((T) => ({ id: `${k.id}-${ballId++}`, x, y, hp: 60, vx: face * (gap - k.w * .5) / T, vy: (rig.body.y - y - .5 * BALL_G * T * T) / T }));
+    balls.push(...list);
+    if (co && co.host) Net.send({ t: 'balls', list });
+  }
+  function burstBall(b) {
+    balls.splice(balls.indexOf(b), 1);
+    Weapons.splinter({ x: b.x, y: b.y, w: 3, h: 3, debris: '#f4f9ff' }, 16);
+  }
+  function snowfall(dt) {
+    if (chill) { chill = Math.max(0, chill - dt); rig.frozen = chill > 0; }
+    if (ally?.chill) { ally.chill = Math.max(0, ally.chill - dt); ally.rig.frozen = ally.chill > 0; }
+    for (const b of [...balls]) {
+      b.vy += BALL_G * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      const shells = Weapons.shells();
+      for (let i = shells.length - 1; i >= 0 && b.hp > 0; i--) {
+        const sh = shells[i];
+        if (sh.foe || Math.hypot(sh.x - b.x, sh.y - b.y) > 2.8) continue;
+        b.hp -= sh.dmg; shells.splice(i, 1);
+        if (b.hp <= 0 && co) Net.send({ t: 'pop', id: b.id });
+      }
+      if (b.hp <= 0) { burstBall(b); continue; }
+      if (crew !== 'gunner' && Math.hypot(rig.body.x - b.x, rig.body.y - b.y) < 4) { hp -= 55 * threat(); rig.body.vy -= 5; if (co) Net.send({ t: 'pop', id: b.id }); burstBall(b); continue; }
+      if (ally?.hp > 0 && Math.hypot(ally.rig.body.x - b.x, ally.rig.body.y - b.y) < 4) { hurtAlly(55 * threat()); burstBall(b); continue; }
+      if (b.y > Terrain.y(b.x)) burstBall(b);
+    }
+  }
+
+  function yetiAct(k, act) {
+    Object.assign(k, { act, actAt: performance.now(), struck: false, moving: false });
+    YetiArt.voice(YETI[act][3]);
+    if (co && co.host) Net.send({ t: 'yeti', id: k.id, act });
+  }
+  function yetiTurn(k, dt, gap, face, speed) {
+    k.y = Terrain.y(k.x) - k.h / 2;
+    if (k.act) {
+      const [dmg, reach, at] = YETI[k.act], p = (performance.now() - k.actAt) / 1000 / YetiArt.DUR[k.act];
+      if (!k.struck && p >= at && k.act === 'Lempar bola') {
+        k.struck = true;
+        throwBalls(k, face, gap);
+      } else if (!k.struck && p >= at && dmg) {
+        k.struck = true;
+        const inReach = (body) => { const d = (body.x - k.x) * face; return d > -6 && d < reach; }, hit = dmg * threat(), m = friend();
+        const freeze = k.act === 'Napas beku' ? CHILL : 0;
+        if (inReach(rig.body)) { hp -= hit; rig.body.vy -= 6; if (freeze) chillOut(freeze); tellDriver({ t: 'hurt', dmg: hit, kick: 6, freeze }); }
+        if (m && inReach(m.rig.body)) Net.send({ t: 'hurt', dmg: hit, kick: 6, freeze });
+        if (ally?.hp > 0 && inReach(ally.rig.body)) hurtAlly(hit, freeze);
+        YetiArt.voice(k.act === 'Napas beku' ? 'grunt' : 'crash');
+      }
+      if (p >= 1) { k.act = null; k.rest = k.mad ? 1 : 2.2; }
+      return;
+    }
+    if (!k.mad && k.hp < k.max * .4) { k.mad = true; yetiAct(k, 'Ngamuk'); return; }
+    k.rest = (k.rest ?? 1.5) - dt;
+    if (k.rest <= 0 && gap < 60) { yetiAct(k, gap < 28 ? (k.turn = !k.turn) ? 'Napas beku' : 'Hantam es' : gap < 36 ? 'Hantam es' : 'Lempar bola'); return; }
+    const move = gap > 10 ? Math.min(gap - 10, speed * (k.mad ? 1.5 : 1) * dt) : 0;
+    k.moving = move > .001; k.x += face * move; k.walk = (k.walk || 0) + move;
+  }
+
   function godzillaTurn(k, dt, gap, face, speed) {
     k.y = Terrain.y(k.x) - k.h / 2;
     k.nukeWait = Math.max(0, (k.nukeWait || 0) - dt);
@@ -6357,7 +6812,7 @@ const GameEngine = (() => {
   function beasts(dt) {
     for (const k of crates) {
       if (!k.beast) continue;
-      const { body, left, right, remote, ai } = nearest(k.x, k.kind === 'godzilla' || k.kind === 'sirenhead');
+      const { body, left, right, remote, ai } = nearest(k.x, ['sirenhead', 'godzilla', 'yeti'].includes(k.kind));
       const [speed, base, every] = k.beast, bite = base * threat(), face = Math.sign(body.x - k.x) || -1;
       k.face = face;
       k.wait = Math.max(0, (k.wait ?? 0) - dt);
@@ -6365,6 +6820,7 @@ const GameEngine = (() => {
       if (Math.abs(body.x - k.x) > FOE_RANGE) continue;
       const gap = (face > 0 ? left - k.x : k.x - right) - k.w / 2;
       if (k.kind === 'godzilla') { godzillaTurn(k, dt, gap, face, speed); continue; }
+      if (k.kind === 'yeti') { yetiTurn(k, dt, gap, face, speed); continue; }
       if (k.kind === 'sirenhead') {
         k.home ??= k.x;
         if (k.stun > 0) { k.stun -= dt; continue; }
@@ -6501,7 +6957,7 @@ const GameEngine = (() => {
     for (let i = shells.length - 1; i >= 0; i--) if (shells[i].foe) shells.splice(i, 1);
   }
   function revive(dt) {
-    if (!dying) return;
+    if (!dying || crew === 'gunner') return;   // the gunner never counts lives or respawns on its own
     hp = 0;
     if (waiting) { watching(); return; }
     if ((dying = Math.max(0, dying - dt))) return;
@@ -6517,8 +6973,8 @@ const GameEngine = (() => {
     comeBack(out ? 'Out of lives. Back to the start' : free() ? 'Respawned' : `Back to checkpoint ${checkpoint}m, 1 life left`);
   }
   let waiting = false, waitAt = 0;
-  const partner = () => (co ? friend() : ally);
-  const partnerUp = () => (co ? !!friend() && !friend().out : ally?.hp > 0);
+  const partner = () => (co ? co.mate : ally);
+  const partnerUp = () => (co ? !!co.mate && !co.mate.out && performance.now() - co.mate.at < 15000 : ally?.hp > 0);
   function comeBack(text) {
     waiting = false; dying = 0; hp = lastHp = maxHp();
     rig.body.x = checkpoint; rig.arena = null; fixSaws(); respawn(); MenuScreen.toast(text);
@@ -6529,7 +6985,7 @@ const GameEngine = (() => {
     if (ally) { ally.fell = undefined; ally.hp = maxHp(); ally.glow = null; }
     if (!guest()) broken = broken.filter((k) => {
       if (k.id >= 90000) return false;   // things added with Spawn do not come back
-      crates.push({ ...k, x: k.home ?? k.x, hp: k.max, lost: undefined, y: Terrain.y(k.home ?? k.x) - k.h / 2 - k.row * 2 });
+      crates.push({ ...k, x: k.home ?? k.x, hp: k.max, lost: undefined, burn: 0, burnDps: 0, poison: 0, soak: 0, fires: undefined, act: null, charge: 0, hold: 0, stun: 0, y: Terrain.y(k.home ?? k.x) - k.h / 2 - k.row * 2 });
       if (co) Net.send({ t: 'back', id: k.id });
       return false;
     });
@@ -6584,7 +7040,7 @@ const GameEngine = (() => {
     const x = Math.max(0, rig.body.x);
     const next = Math.floor(x / Terrain.CP) * Terrain.CP;
     if (!free() && next > checkpoint && next < goal) { checkpoint = next; lives = LIVES; hp = maxHp() > MAX_HP ? maxHp() : Math.min(MAX_HP, hp + 500); cure(); MenuScreen.toast(`Checkpoint ${next}m`); }
-    if (!free() && !done && x >= goal && !crates.some((k) => k.kind === 'sirenhead' || k.kind === 'godzilla')) {
+    if (!free() && !done && x >= goal && !crates.some((k) => ['sirenhead', 'godzilla', 'yeti'].includes(k.kind))) {
       done = true;
       const sec = Math.round((performance.now() - began) / 1000);
       document.querySelector('#finish p').textContent = `${goal}m in ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}, ${kills} enemies destroyed`;
@@ -6773,8 +7229,8 @@ const GameEngine = (() => {
 
   const tankState = () => {
     const b = rig.body, [left, right] = extent();
-    return { b: [b.x, b.y, b.a, b.vx, b.vy].map(round), e: [left - b.x, right - b.x].map(round), hp: Math.round(hp),
-      i: rig.items.map((it) => [it.aim || 0, it.kick || 0, it.drop || 0, it.roll || 0, it.spin || 0, it.wear || 0, it.broken ? 1 : 0, it.guard || 0, it.up ? 1 : 0, it.lid || 0, it.flame || 0, it.reach || 0, it.used || 0, it.wait || 0, it.total || 0, it.dry ? 1 : 0].map(round)) };
+    return { rs: rig.rust ? 1 : 0, fz: rig.frozen ? 1 : 0, b: [b.x, b.y, b.a, b.vx, b.vy].map(round), e: [left - b.x, right - b.x].map(round), hp: Math.round(hp), lv: lives,
+      i: rig.items.map((it) => [it.aim || 0, it.kick || 0, it.drop || 0, it.roll || 0, it.spin || 0, it.wear || 0, it.broken ? 1 : 0, it.guard || 0, it.up ? 1 : 0, it.lid || 0, it.flame || 0, it.reach || 0, it.used || 0, it.wait || 0, it.total || 0, it.dry ? 1 : 0, it.torn ? 1 : 0, it.flat || 0, it.snapped ? 1 : 0].map(round)) };
   };
 
   // Send your tank (and, as host, the world) about 20 times a second.
@@ -6824,7 +7280,9 @@ const GameEngine = (() => {
       if (m) {
       m.at = performance.now(); m.to = s.b; m.e = s.e; m.life = Math.min(1, s.hp / maxHp()); m.out = !!msg.w; m.tow = !!msg.tw;
       m.left ??= s.b[0] + s.e[0]; m.right ??= s.b[0] + s.e[1];
-      s.i.forEach(([aim, kick, drop, roll, spin, wear, broken, guard, up, lid, flame, reach, used, wait, total, dry], n) => { const it = m.rig.items[n]; if (!it) return; it.net = { aim, drop, roll, spin, lid, reach }; Object.assign(it, { used, wait, total, dry: !!dry, kick, wear, broken: !!broken, guard, up: !!up, flame, }); });
+      s.i.forEach(([aim, kick, drop, roll, spin, wear, broken, guard, up, lid, flame, reach, used, wait, total, dry, torn, flat, snapped], n) => { const it = m.rig.items[n]; if (!it) return; Object.assign(it, { torn: !!torn, flat, snapped: !!snapped }); it.net = { aim, drop, roll, spin, lid, reach }; Object.assign(it, { used, wait, total, dry: !!dry, kick, wear, broken: !!broken, guard, up: !!up, flame, }); });
+      m.rig.rust = !!s.rs;
+      m.rig.frozen = !!s.fz;
       if (same) crewSync(m, s);
       }
       if (co.host || msg.f || !msg.k) return;   // only the host describes the world
@@ -6841,11 +7299,14 @@ const GameEngine = (() => {
       heals = msg.h.filter(([id]) => !co.taken.has(id)).map(([id, x, y, spare, heal, tool]) => ({ id, x, y, spare: !!spare, heal, tool: !!tool, vy: 0 }));
     } else if (msg.t === 'shot') Weapons.add(msg.list);
     else if ((msg.t === 'hurt' || msg.t === 'grab') && (crew === 'gunner' || (co.team === co.hostTeam) !== !!msg.own)) return;   // for the other tank's driver, or (own) for the host's driver
-    else if (msg.t === 'hurt') { if (msg.rad) irradiate(glow, msg.dmg); else hp -= msg.dmg; if (msg.kick) rig.body.vy -= msg.kick; }
+    else if (msg.t === 'hurt') { if (msg.rad) irradiate(glow, msg.dmg); else hp -= msg.dmg; if (msg.kick) rig.body.vy -= msg.kick; if (msg.freeze) chillOut(msg.freeze); }
+    else if (msg.t === 'balls') balls.push(...msg.list.map((b) => ({ ...b })));
+    else if (msg.t === 'pop') { const b = balls.find((o) => o.id === msg.id); if (b) burstBall(b); }
     else if (msg.t === 'grab') grab(msg.id);
     else if (msg.t === 'zilla') { const k = crates.find((o) => o.id === msg.id); if (k) Object.assign(k, { act: msg.act, at: 0, from: msg.from, aimX: msg.aimX, dir: msg.dir }); }
     else if (msg.t === 'wipe') { if (co.seats[msg.f || 0]?.role === 'gunner') return; if (waiting) { wipe(); comeBack('Both of you are out. Back to the start'); } else wipe(); }
     else if (msg.t === 'flip') { const m = friend(); if (co.seats[msg.f || 0]?.team === co.team) mirrorRig(rig); else if (m) mirrorRig(m.rig); }
+    else if (msg.t === 'yeti') { const k = crates.find((o) => o.id === msg.id); if (k) { Object.assign(k, { act: msg.act, actAt: performance.now() }); setTimeout(() => { if (k.act === msg.act) k.act = null; }, YetiArt.DUR[msg.act] * 1000); } }
     else if (msg.t === 'boss') Weapons.boss(msg.move, msg.x, msg.y, msg.dir, msg.kind);
     else if (msg.t === 'dig') Terrain.crater(msg.x, msg.r, true);
     else if (msg.t === 'take') { co.taken.add(msg.id); heals = heals.filter((h) => h.id !== msg.id); }
@@ -6867,7 +7328,25 @@ const GameEngine = (() => {
       crates.push({ ...k, hp: k.max, lost: undefined, y: Terrain.y(k.x) - k.h / 2 - k.row * 2 });
     }
   }
-  const mateLeft = () => { if (co) co.mate = null; };
+  // The gunner is gone: the driver takes every gun.
+  const alone = () => { co.pal = null; crew = ''; input.repad(); };
+  // Returns true if it was my driver who left.
+  const mateLeft = () => {
+    if (!co) return false;
+    if (crew === 'gunner') return true;
+    co.mate = null;
+    if (crew === 'driver') alone();
+    return false;
+  };
+  // A player left mid-battle. Returns true if my own driver is gone (I can't continue).
+  function left(id) {
+    const who = co?.seats[id];
+    if (!who) return false;
+    delete co.seats[id];
+    if (who.team === co.team) { if (who.role === 'driver') return true; alone(); }
+    else if (who.role === 'driver') co.mate = null;
+    return false;
+  }
 
   // Same seed = same obstacles on both phones.
   function seeded(a) {
@@ -6896,8 +7375,9 @@ const GameEngine = (() => {
 
   let hudAt = 0, frames = 0, since = 0;
   function frame(now) {
+    raf = requestAnimationFrame(frame);   // first, so one bad frame never freezes the screen
     frames++;
-    const boss = crates.find((k) => (k.kind === 'godzilla' || k.kind === 'sirenhead') && k.hp > 0 && Math.abs(k.x - cam.x) < (cam.boss ? 85 : 55));
+    const boss = crates.find((k) => ['sirenhead', 'godzilla', 'yeti'].includes(k.kind) && k.hp > 0 && Math.abs(k.x - cam.x) < (cam.boss ? 85 : 55));
     cam.boss = !!boss;
     // Zoom out near a boss so all of it fits on screen.
     const goal = cam.base * (boss ? Math.min(Settings.zoom, .52) : Settings.zoom);
@@ -6909,7 +7389,7 @@ const GameEngine = (() => {
     const zilla = crates.find((k) => k.kind === 'godzilla' && k.hp > 0 && Math.abs(k.x - cam.x) < 85);
     Sfx.zilla(zilla && hp > 0 ? 1 - Math.abs(zilla.x - cam.x) / 110 : 0, zilla?.act === 'breath' && zilla.at >= 1.85 && zilla.at < 4.8 ? zilla.at - 1.85 : null);
     if (boss) {
-      bar.lastElementChild.textContent = `${boss.kind === 'godzilla' ? 'Godzilla' : 'Siren Head'}  ${Math.ceil(boss.hp)}/${Math.ceil(boss.max)}`;
+      bar.lastElementChild.textContent = `${{ godzilla: 'Godzilla', yeti: 'Yeti', sirenhead: 'Siren Head' }[boss.kind]}  ${Math.ceil(boss.hp)}/${Math.ceil(boss.max)}`;
       bar.firstElementChild.firstElementChild.style.width = `${Math.max(0, boss.hp / boss.max) * 100}%`;
     }
     if (now - since >= 500) {
@@ -6928,9 +7408,8 @@ const GameEngine = (() => {
       if (k.kind === 'godzilla') k.shield = shieldUp(k);
       if (rig.arena === k.id && k.hp > 0) walls.push(k.home - WALL_BACK - span(rig), k.home + WALL_FRONT + span(rig));
     }
-    SceneRenderer.draw({ cam, rig, crates: booms.length ? crates.concat(booms.map((o) => ({ ...o.k, hp: o.k.max, x: o.x + Math.random() * .24 - .12 }))) : crates, spikes, wrecks, heals, pools, sick: poison > 0 || glow.rad > 0, fires, lowHp: hp < maxHp() * .3, paper, paths: paths(), checkpoint, walls, rope: rope(), says: co ? [[rig, Chat.bubble('me'), 11], ...(co.mate ? [[co.mate.rig, Chat.bubble('friend'), 16]] : [])] : [], dead: dying > 0, mate: friend() ? (friend().out || friend().life <= 0 ? null : Object.assign(friend(), { name: co.mateName || team?.name || 'Friend' })) : (ally?.hp > 0 ? { rig: ally.rig, life: ally.hp / maxHp() } : null) });
+    SceneRenderer.draw({ cam, rig, crates: booms.length ? crates.concat(booms.map((o) => ({ ...o.k, hp: o.k.max, x: o.x + Math.random() * .24 - .12 }))) : crates, spikes, wrecks, heals, pools, balls, sick: poison > 0 || glow.rad > 0, fires, lowHp: hp < maxHp() * .3, paper, paths: paths(), checkpoint, walls, rope: rope(), says: co ? [[rig, Chat.bubble('me'), 11], ...(co.mate ? [[co.mate.rig, Chat.bubble('friend'), 16]] : [])] : [], dead: dying > 0, mate: friend() ? (friend().out || friend().life <= 0 ? null : Object.assign(friend(), { name: co.mateName || team?.name || 'Friend' })) : (ally?.hp > 0 ? { rig: ally.rig, life: ally.hp / maxHp() } : null) });
     if (Settings.info && now - hudAt > 100) { hudAt = now; input.hud(hud()); }
-    raf = requestAnimationFrame(frame);
   }
 
   // team = { host, seed, parts: friend's tank } in co-op, nothing when playing alone.
@@ -6969,6 +7448,7 @@ const GameEngine = (() => {
     hp = lastHp = maxHp();
     flipped = false; flipWait = 0; checkpoint = 0; lives = LIVES; kills = 0; done = false; pools = []; cure(); fires.length = 0; began = performance.now();
     document.getElementById('finish').hidden = true;
+    chill = 0; balls = [];
     const placed = Terrain.layout(Terrain.map(), team ? seeded(team.seed) : Math.random);
     spikes = placed.filter(([, , kind]) => kind === 'spikes').map(([x]) => ({ x }));
     crates = placed.filter(([, , kind]) => kind !== 'spikes').map(([x, row, kind], id) => {
@@ -7033,7 +7513,7 @@ const GameEngine = (() => {
     if (snag > 0 || rig.items.some((it) => it.snagged)) return 'Caught in barbed wire';
     if (spikes.some((k) => touching(k.x, Terrain.KINDS.spikes.w / 2))) return 'Stopped at a spike trap';
     const k = crates.find((o) => o.hp > 0 && (o.foe || o.beast || o.solid) && touching(o.x, o.w / 2));
-    if (k) return k.kind === 'sirenhead' || k.kind === 'godzilla' ? 'Blocked by the boss' : k.foe ? 'Blocked by an enemy tank' : k.beast ? 'Blocked by an animal' : 'Obstacle ahead: shoot it';
+    if (k) return ['sirenhead', 'godzilla', 'yeti'].includes(k.kind) ? 'Blocked by the boss' : k.foe ? 'Blocked by an enemy tank' : k.beast ? 'Blocked by an animal' : 'Obstacle ahead: shoot it';
     if (rig.arena) return 'Boss arena: defeat the boss';
     return '';
   }
@@ -7053,13 +7533,13 @@ const GameEngine = (() => {
   document.getElementById('spawnbtn').onclick = () => { menu.hidden = !menu.hidden; };
   const tiles = document.getElementById('spawntiles');
   const LISTS = {
-    medium: ['red', 'blue', 'green', 'yellow', 'orange', 'grey', 'black', 'howler'], mini: ['pip', 'nub', 'tick'],
+    medium: ['red', 'blue', 'green', 'yellow', 'orange', 'grey', 'black', 'howler', 'kaiju', 'frost'], mini: ['pip', 'nub', 'tick'],
     animals: ['wolf', 'dog', 'boar', 'bear', 'scorpion', 'cobra', 'vulture', 'stag', 'gorilla', 'mammoth', 'walrus', 'raccoon', 'rat', 'tarantula', 'owl'],
     obstacles: ['crate', 'carton', 'log', 'barrel', 'mine', 'acid', 'wire', 'spikes', 'stone', 'hedgehog', 'barrier', 'tires', 'car', 'snowball', 'iceBlock', 'icicle'],
-    bosses: ['sirenhead', 'godzilla'],
+    bosses: ['sirenhead', 'godzilla', 'yeti'],
   };
   const title = (k) => ({ iceBlock: 'Ice block', sirenhead: 'Siren Head' }[k] || k[0].toUpperCase() + k.slice(1));
-  let tab = '';
+  let tab = 'medium';
   function showTab() {
     menu.querySelectorAll('[data-tab]').forEach((b) => {
       b.setAttribute('aria-expanded', b.dataset.tab === tab);
@@ -7069,10 +7549,6 @@ const GameEngine = (() => {
         else b.prepend(SceneRenderer.icon(kind));
       }
     });
-    const open = menu.querySelector(`[data-tab="${tab}"]`);
-    tiles.hidden = !open;
-    if (!open) return;
-    open.after(tiles);
     if (tab === 'ai') { TankTiles.show(tiles, Terrain.sandbox()?.aiTank, pickAlly); return; }
     tiles.replaceChildren(...LISTS[tab].map((kind) => {
       const b = document.createElement('button'), tank = tab === 'medium' || tab === 'mini' ? TankStore.enemy(kind) : null;
@@ -7094,14 +7570,21 @@ const GameEngine = (() => {
   menu.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.tab) { tab = tab === b.dataset.tab ? '' : b.dataset.tab; showTab(); }
+    if (b.dataset.tab) { tab = b.dataset.tab; showTab(); }
     else if (b.dataset.kind !== undefined) spawn(b.dataset.kind);
     else if (b.dataset.where) { spawnAt = +b.dataset.where; menu.querySelectorAll('[data-where]').forEach((o) => o.setAttribute('aria-pressed', o === b)); }
   });
   document.getElementById('spawnclose').onclick = () => { menu.hidden = true; };
   document.getElementById('allybtn').onclick = toggleAlly;
 
-  return { setCrew: (role) => { crew = role; }, setSaws: (on) => { sawOn = on; }, setFlame: (on) => { flameOn = on; }, setHatch, hook, pads, start, stop, pause, respawn: nudge, receive, mateLeft };
+  // Metres travelled by each team's tank (1 cell = 1 m).
+  const positions = () => {
+    const at = {}, m = (r) => Math.max(0, Math.round(r.body.x));
+    if (co) { at[co.team] = m(rig); const other = mateRig(); if (other) at[co.team === 1 ? 2 : 1] = m(other); }
+    return at;
+  };
+
+  return { positions, setCrew: (role) => { crew = role; }, setSaws: (on) => { sawOn = on; }, setFlame: (on) => { flameOn = on; }, setHatch, hook, pads, start, stop, pause, respawn: nudge, receive, left, mateLeft };
 })();
 </script>
   <script>
@@ -7879,7 +8362,7 @@ const TestScreen = (() => {
     toggle('#flame', (on) => GameEngine.setFlame(on));
     toggle('#armor', (closed) => GameEngine.setHatch(!closed));
     $('#save').onclick = () => { release(); callbacks.save(tank); };
-    const pause = (on) => { release(); $('#pause').hidden = !on; GameEngine.pause(on); };
+    const pause = (on) => { release(); if (on) drawPlayers(); $('#pause').hidden = !on; GameEngine.pause(on); };
     $('#gear').onclick = () => pause(true);
     $('#resume').onclick = () => pause(false);
     $('#pause').onclick = (e) => { if (e.target === $('#pause')) pause(false); };
@@ -8056,6 +8539,8 @@ const TestScreen = (() => {
     release();
     $('#gunhud').replaceChildren();
     $('#pause strong').textContent = team ? 'Menu' : 'Paused';
+    $('#livehint').hidden = !team;
+    $('#pause [data-edit-ui]').hidden = !!team;   // editing would block your controls mid-battle
     GameEngine.setCrew(team?.crew || '');
     document.getElementById('test').classList.toggle('gunner', team?.crew === 'gunner');
     const info = GameEngine.start(tank, input, mapId, team);
@@ -8077,6 +8562,9 @@ const TestScreen = (() => {
     $('#gunhud').hidden = !Settings.info;
     place();
   }
+
+  // Fire buttons again, after the partner left mid-game.
+  input.repad = () => { $('#pads').replaceChildren(...GameEngine.pads().map(padButton)); place(); };
 
   return { init, open, editFromMenu };
 })();
@@ -8350,7 +8838,7 @@ const roomHome = (text = 'Play together against enemies') => roomView(text, 'hom
 
 function enterRoom(slot) {
   roomView('Connecting…');
-  Net.join(slot, () => { team = { host: false }; newLobby(); room.hidden = true; openLobby(); Net.send({ t: 'name', name: myName() }); }, roomHome);
+  Net.join(slot, () => { team = { host: false }; newLobby(); room.hidden = true; openLobby(); Net.send({ t: 'name', name: myName() }); }, (text) => { if (team) { team = null; showScreen('menu'); } roomHome(text); });
 }
 function showRooms() {
   roomView('Searching for parties…', 'join');
@@ -8383,8 +8871,27 @@ const lobbyEl = document.getElementById('lobby');
 const inLobby = (q) => lobbyEl.querySelector(q);
 const mapIds = () => [...mapCards()].map((b) => b.dataset.map);
 const newLobby = () => { lobby = { party: [], max: 2, src: 'host', map: 0, me: null, friend: null, slot: null, selected: false, ready: false, rule: false }; };
-const limited = () => !!lobby.rule;   // Duo lobby (AI or friend) only; Solo always follows the limit
-function openLobby() { lobby.slot = null; showScreen('lobby'); drawLobby(); }
+const limited = () => !!lobby.rule;
+// Who is in the party, shown in the in-game menu.
+setInterval(() => { if (team && !document.getElementById('pause').hidden) drawPlayers(); }, 500);   // positions keep moving
+function drawPlayers() {
+  const box = document.getElementById('players');
+  box.hidden = !team;
+  const party = team ? lobby.party : [], at = GameEngine.positions();
+  const make = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
+  box.replaceChildren(...[...new Set(party.map((q) => q.team))].sort().map((n) => {
+    const card = make('li', ''), head = make('header', '');
+    card.dataset.team = n;
+    head.append(make('b', `Team ${n}`), make('span', at[n] === undefined ? '-' : `${at[n]} m`));
+    card.append(head, ...party.filter((q) => q.team === n).map((q) => {
+      const row = make('p', '', q.id === team.id ? 'me' : '');
+      row.append(make('span', q.id === team.id ? 'You' : q.name), make('small', q.role === 'driver' ? 'Driver' : 'Gunner'));
+      return row;
+    }));
+    return card;
+  }));
+}   // Duo lobby (AI or friend) only; Solo always follows the limit
+function openLobby() { lobby.slot = null; Net.lock(false); showScreen('lobby'); drawLobby(); }
 function drawLobby() {
   if (lobbyEl.hidden) return;
   const host = !team || team.host, id = mapIds()[lobby.map];
@@ -8427,11 +8934,13 @@ const teamParts = (side) => teamTank(side)?.parts;
 // Teams with players but no tank yet.
 const noTank = () => [1, 2].filter((side) => lobby.party.some((q) => q.team === side) && !teamTank(side));
 const rides = () => !!team && lobby.party.find((q) => q.id === team.id)?.role === 'gunner';
+const unready = () => lobby.party.forEach((q) => { delete q.readyMap; });
 const sendMap = () => { if (team?.host) Net.send({ t: 'map', map: lobby.map, insane: isInsane(), selected: lobby.selected, rule: lobby.rule, crew: lobby.crew }); };
 lobbyEl.querySelectorAll('.slot').forEach((b) => { b.onclick = () => { lobby.slot = b.dataset.slot; showScreen('garage'); GarageScreen.show(mapIds()[lobby.map]); }; });
 lobbyEl.querySelectorAll('[data-step]').forEach((b) => { b.onclick = () => {
   const n = mapIds().length;
   Object.assign(lobby, { map: (lobby.map + Number(b.dataset.step) + n) % n, selected: false, ready: false });
+  unready();
   sendMap(); drawLobby();
 }; });
 inLobby('#rinfo').onclick = () => {
@@ -8443,12 +8952,13 @@ inLobby('#rinfo').onclick = () => {
 };
 inLobby('#lrule').onclick = () => {
   Object.assign(lobby, { rule: !lobby.rule, selected: false, ready: false });
+  unready();
   sendMap(); drawLobby();
 };
 lobbyEl.querySelectorAll('#ldiff [data-mode]').forEach((b) => { b.onclick = () => {
   document.querySelector(`#difficulty [data-mode="${b.dataset.mode}"]`).click();
   Object.assign(lobby, { selected: false, ready: false });
-  sendMap(); drawLobby();
+  unready(); sendMap(); drawLobby();
 }; });
 // Host changed teams, roles or tank source: tell everyone.
 const modeName = () => ['', 'Party', 'Duo', 'Trio', 'Squad'][lobby.party.length] || '';
@@ -8463,14 +8973,14 @@ function tidyTeams() {
 // Sends the list, with each player's tank, to everyone.
 function shareParty() {
   const pick = (side) => lobby.src === 'host' && lobby[`t${side}`] ? { name: lobby[`t${side}`].name, parts: lobby[`t${side}`].parts } : null;
-  Net.send({ t: 'party', list: lobby.party.map(({ id, name, team: side, role, parts, tank }) => ({ id, name, team: side, role, parts, tank })), max: lobby.max, src: lobby.src, tp: { 1: pick(1), 2: pick(2) } });
+  Net.send({ t: 'party', list: lobby.party.map(({ id, name, team: side, role, parts, tank, readyMap }) => ({ id, name, team: side, role, parts, tank, ok: readyMap === lobby.map })), max: lobby.max, src: lobby.src, tp: { 1: pick(1), 2: pick(2) } });
 }
 function partyChanged() {
   tidyTeams();
   lobby.party.forEach((q) => { delete q.readyMap; });
   const two = lobby.party.length === 2 && lobby.party[0].team === lobby.party[1].team;
   Object.assign(lobby, { crew: two, ready: false });
-  shareParty(); sendMap(); drawLobby();
+  shareParty(); sendMap(); drawLobby(); drawPlayers();
 }
 document.getElementById('prule').onclick = () => { inLobby('#lrule').click(); drawLobby(); };
 document.getElementById('srcbtn').onclick = () => { lobby.src = lobby.src === 'host' ? 'team' : 'host'; partyChanged(); };
@@ -8536,7 +9046,9 @@ inLobby('[data-go]').onclick = () => {
   if (lobby.me && !rides() && limited() && GunLimit.block(lobby.me.parts)) return;
   // The gunner rides on the host's tank, so only that one is checked.
   const lack = team && lobby.rule && lobby.me && lobby.party.find((q) => q.id === team.id)?.role !== 'gunner' ? GunLimit.missing(lobby.me.parts) : [];
-  if (team?.host && lobby.rule && lobby.src === 'host') for (const n of new Set(lobby.party.map((q) => q.team))) {
+  if (team?.host && lobby.rule) for (const n of new Set(lobby.party.map((q) => q.team))) {
+    const over = teamParts(n) ? GunLimit.over(teamParts(n)) : '';
+    if (over) { MenuScreen.toast(`Team ${n} tank: ${over}`); return; }
     const short = teamParts(n) ? GunLimit.missing(teamParts(n)) : [];
     if (short.length) { MenuScreen.toast(`Team ${n} tank still needs: ${short.join(', ')}`); return; }
   }
@@ -8554,6 +9066,7 @@ inLobby('[data-go]').onclick = () => {
 inLobby('.round').onclick = () => { leaveRoom(); goTo('menu'); };
 function launch(seed) {
   room.hidden = true;
+  Net.lock(true);
   showScreen('test');
   const list = lobby.party, me = list.find((q) => q.id === team.id), crew = list.filter((q) => q.team === me.team);
   const driver = crew.find((q) => q.role === 'driver') || me, other = list.find((q) => q.team !== me.team && q.role === 'driver');
@@ -8605,7 +9118,7 @@ roomEl('[data-close]').onclick = () => { leaveRoom(); showScreen('menu'); };
 Net.on.message = (m, id) => {
   if (!team) return;
   if (m.t === 'you') { team.id = m.id; return; }
-  if (m.t === 'party' && !team.host) { Object.assign(lobby, { party: m.list, max: m.max, src: m.src, tp: m.tp, ready: false }); drawLobby(); return; }
+  if (m.t === 'party' && !team.host) { Object.assign(lobby, { party: m.list, max: m.max, src: m.src, tp: m.tp, ready: !!m.list.find((q) => q.id === team.id)?.ok }); drawLobby(); drawPlayers(); return; }
   if (m.t === 'name' && team.host) { const q = lobby.party.find((o) => o.id === id); if (q) q.name = String(m.name).slice(0, 12); partyChanged(); }
   if (m.t === 'name') {
     team.name = String(m.name).slice(0, 12); if (m.room) team.room = String(m.room).slice(0, 16);
@@ -8622,7 +9135,7 @@ Net.on.message = (m, id) => {
     lobby.friend = { name: '', parts: m.parts };
     if (team.host) lobby.ready = false;
     const q = team.host && lobby.party.find((o) => o.id === id);
-    if (q) { q.parts = m.parts; q.tank = String(m.name || '').slice(0, 24); shareParty(); }
+    if (q) { q.parts = m.parts; q.tank = String(m.name || '').slice(0, 24); delete q.readyMap; shareParty(); }
     drawLobby();
   } else if (m.t === 'ready' && team.host) {
     if (m.map !== lobby.map || !lobby.selected) return;
@@ -8632,14 +9145,26 @@ Net.on.message = (m, id) => {
     lobby.ready = lobby.party.every((o) => o.id === 0 || o.readyMap === lobby.map);
     drawLobby();
     if (lobbyEl.hidden) MenuScreen.toast('Your friend is ready');
-  } else if (m.t === 'start' && !team.host) launch(m.seed);
+  } else if (m.t === 'left' && !team.host) { if (GameEngine.left(m.id)) backToParty(); }
+  else if (m.t === 'start' && !team.host) launch(m.seed);
    else GameEngine.receive(m);
 };
+function backToParty() { GameEngine.stop(); clearTimeout(loading); openLobby(); MenuScreen.toast('Your driver left'); }
 // The host can keep playing alone; the guest cannot.
 Net.on.lost = (id) => {
   if (team?.host && lobby.party.length > 1) lobby.party = lobby.party.filter((q) => q.id !== id);
-  if (team?.host && lobby.party.length > 1) { partyChanged(); return; }
-  if (team?.host && !document.getElementById('test').hidden) { GameEngine.mateLeft(); Chat.reset(); Net.close(); team = null; MenuScreen.toast('Your friend left'); return; }
+  if (team?.host && lobby.party.length > 1) {
+    Net.send({ t: 'left', id });
+    const stranded = !document.getElementById('test').hidden && GameEngine.left(id);
+    partyChanged();
+    if (stranded) backToParty();
+    return;
+  }
+  if (team?.host && !document.getElementById('test').hidden) {
+    if (GameEngine.mateLeft()) { partyChanged(); backToParty(); return; }
+    Chat.reset(); Net.close(); team = null; MenuScreen.toast('Your friend left'); return;
+  }
+  if (team?.host) { delete team.name; lobby.friend = null; lobby.ready = false; partyChanged(); MenuScreen.toast('Your friend left'); return; }
   GameEngine.stop(); leaveRoom(); clearTimeout(loading); showScreen('menu'); MenuScreen.toast('Your friend left');
 };
 
@@ -8654,7 +9179,7 @@ const ACTIONS = {
 };
 
 // Old-version check. Raise VERSION every time you upload a new index.html.
-const VERSION = '2.7';
+const VERSION = '2.9';
 document.getElementById('ver').textContent = `v${VERSION}`;
 (() => {
   const button = document.getElementById('update');
@@ -8699,5 +9224,17 @@ MenuScreen.init(document.getElementById('menu'), (name) => ACTIONS[name]?.());
   <div><button data-next="save">Save</button><button data-next="test">Test</button></div>
 </div></div>
 <div id="partname" hidden><span class="badge"><i></i></span><span><strong></strong><em></em><small></small></span></div>
+<script>
+// Sandbox Setup: one section at a time, picked from the side tabs.
+(() => {
+  const box = document.getElementById('sandset');
+  const open = (name) => {
+    box.querySelectorAll('[data-tab]').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === name));
+    box.querySelectorAll('[data-pane]').forEach((p) => p.classList.toggle('on', p.dataset.pane === name));
+  };
+  box.querySelectorAll('[data-tab]').forEach((t) => { t.onclick = () => open(t.dataset.tab); });
+  open('game');
+})();
+</script>
 </body>
 </html>
