@@ -311,7 +311,7 @@ body.freeplay #vitals > :last-child { display: none; }
 .modal i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
 .modal [aria-checked="true"] i { background: #62c800; }
 .modal [aria-checked="true"] i::after { left: 25px; }
-.modal button[data-close], .modal button[data-go] { justify-content: center; background: #e8772e; color: #fff; box-shadow: 0 4px 0 #0004; }
+.modal button[data-close], .modal button[data-go], #people button[data-x] { gap: 8px; justify-content: center; background: #e8772e; color: #fff; box-shadow: 0 4px 0 #0004; }
 #partname { position: fixed; transform: translateX(-50%); z-index: 11; pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 16px; background: #fff8ea; color: #4a3420; font-size: 17px; white-space: nowrap; box-shadow: 0 4px 0 #b9824a, 0 6px 18px #0003; }
 #partname[hidden] { display: none; }
 #partname .badge { position: relative; flex: none; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: var(--c); }
@@ -366,10 +366,17 @@ body.freeplay #vitals > :last-child { display: none; }
 #corner { position: fixed; z-index: 20; right: max(10px, env(safe-area-inset-right)); bottom: 8px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
 body:not(:has(#menu:not([hidden]), #lobby:not([hidden]), #room:not([hidden]))) #corner { display: none; }
 #people, #invite { z-index: 30; }
-#people ul { list-style: none; margin: 8px 0; padding: 0; max-height: 45vh; overflow-y: auto; min-width: 240px; }
-#people li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; }
-#people li button { border: 0; border-radius: 99px; padding: 5px 14px; font: 700 14px system-ui; background: #17a9de; color: #fff; }
-#online { border: 0; font: inherit; cursor: pointer; padding: 4px 12px; border-radius: 99px; background: #0007; color: #fff; font-size: 14px; }
+#people > div { width: min(360px, 92vw); }
+#people ul { list-style: none; margin: 0; padding: 2px; max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+#people li { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 2px 8px 2px 6px; border-radius: 12px; background: #f2e6d0; }
+#people li.me { background: #fff; box-shadow: inset 0 0 0 2px #e8c995; }
+#people li em { flex: none; position: relative; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #3d4a2f; color: #fff; font-style: normal; }
+#people li em::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border: 2px solid #fff8ea; border-radius: 50%; background: #62c800; }
+#people li span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; }
+#people li button { justify-content: center; height: 34px; padding: 0 16px; border-radius: 99px; background: #e8772e; color: #fff; font-size: 15px; box-shadow: 0 3px 0 #9c4715; }
+#people li button:active { transform: translateY(2px); box-shadow: 0 1px 0 #9c4715; }
+#people li button:disabled { background: #9a9eac; box-shadow: 0 3px 0 #6f7280; }
+#online { font: inherit; cursor: pointer; padding: 3px 14px; border: 2px solid #fff; border-radius: 99px; background: #fff8ea; color: #4a3420; font-size: 15px; box-shadow: 0 3px 0 #b9824a; }
 #online::before { content: '● '; color: #62c800; }
 #update { height: 34px; padding: 0 16px; border: 3px solid #fff; border-radius: 99px; background: #e8772e; color: #fff; font: inherit; cursor: pointer; }
 #ldiff #rinfo { flex: none; width: 34px; padding: 0; background: #17a9de; }
@@ -3544,7 +3551,7 @@ const Terrain = (() => {
 // Yeti boss art and voice (from the approved preview). 280 art units = its full height.
 const YetiArt = (() => {
   const G = 0, TAU = Math.PI * 2, OUT = '#172433';
-  let g, stepPhase = 0;
+  let g, stepPhase = 0, gy = () => 0;   // gy = tinggi tanah (satuan gambar)
 const clamp = v => Math.max(0, Math.min(1, v)), ease = (p, a, b) => { const v = clamp((p - a) / (b - a)); return v * v * (3 - 2 * v); };
 const bump = (p, a, b) => Math.sin(clamp((p - a) / (b - a)) * Math.PI), rnd = i => { const v = Math.sin(i * 91.7 + 3.1) * 43758.5; return v - Math.floor(v); };
 function poly(c, pts, line = 2.5) { g.beginPath(); pts.forEach(q => g.lineTo(...q)); g.closePath(); g.fillStyle = c; g.fill(); if (line) { g.strokeStyle = OUT; g.lineWidth = line; g.lineJoin = 'round'; g.stroke(); } }
@@ -3606,11 +3613,29 @@ function yeti(a, p, t) {
   const [bx, by] = arm(-6, '#f4f9ff', false);
   if (lob && p > .06 && p < .46) ball(bx - 4, by - 26, 34 * ease(p, .06, .3), t * 2);
   g.restore(); g.restore();
-  if (lob) { burst(100, 262, (p - .72) / .24, 50, 120); ring(100, 262, (p - .72) / .2, '#fff'); }
-  if (slamA) { burst(x - 100, G, (p - .46) / .36, 40, 110); ring(x - 100, G - 4, (p - .46) / .3, '#e8fbff');
-    for (let i = 0; i < 7; i++) { const sx = x - 120 - i * 41, s = .5 + i * .04; if (p > .3 && p < s) { g.globalAlpha = .35 + .4 * Math.abs(Math.sin(t * 20)); oval('#ff3b22', sx, G + 4, 17, 4); g.globalAlpha = 1; }
-      const h = (38 + rnd(i) * 34) * bump(p, s, s + .24); if (h > 2) { poly('#9bdcf7', [[sx - 17, G + 2], [sx - 5, G - h], [sx + 4, G - h * .6], [sx + 10, G - h * .85], [sx + 17, G + 2]]); stroke('#fff', 2, [[sx - 5, G - h + 4], [sx - 3, G - 4]]); } } }
-  if (blow > 0) for (let i = 0; i < 110; i++) { const q = (t * 1.5 + rnd(i)) % 1; g.globalAlpha = blow * (1 - q) * .85; const bx = x - 92 - q * 320, by = G - 190 + q * 150 + (rnd(i + 2) - .5) * q * 120; if (i % 9) oval(i % 2 ? '#dff6ff' : '#fff', bx, by, 3 + q * 17); else poly('#bfe9ff', [[bx - 9, by], [bx, by - 4], [bx + 9, by], [bx, by + 4]], 0); g.globalAlpha = 1; }
+  if (slamA) { const near = x - 100; burst(near, G + gy(near), (p - .46) / .36, 46, 150); ring(near, G + gy(near) - 4, (p - .46) / .3, '#e8fbff');
+    const wave = ease(p, .46, .72), fade = 1 - ease(p, .8, .98), tip = x - 110 - wave * 450;
+    if (wave > 0 && fade > 0) { g.globalAlpha = fade; const road = []; for (let q = near; q > tip; q -= 12) road.push([q, G + gy(q)]); road.push([tip, G + gy(tip)]);
+      stroke('#5fb8e6', 11, road); stroke('#ffffff', 4, road); burst(tip, G + gy(tip), .35 + wave * .3, 12, 46); g.globalAlpha = 1; }
+    for (let i = 0; i < 11; i++) { const sx = x - 120 - i * 44, s = .48 + i * .022, f = d => G + gy(sx + d);
+      if (p > .3 && p < s) { g.globalAlpha = .3 + .4 * Math.abs(Math.sin(t * 20)); oval('#ff3b22', sx, f(0) + 3, 18, 4); g.globalAlpha = 1; }
+      const h = (50 + rnd(i) * 46) * bump(p, s, s + .3); if (h <= 2) continue;
+      poly('#6bbfe8', [[sx + 4, f(4) + 3], [sx + 24, f(0) - h * .62], [sx + 30, f(30) + 3]], 2);
+      poly('#9bdcf7', [[sx - 20, f(-20) + 3], [sx - 8, f(0) - h], [sx + 2, f(0) - h * .55], [sx + 11, f(0) - h * .8], [sx + 20, f(20) + 3]]);
+      poly('#e8fbff', [[sx - 16, f(-16)], [sx - 8, f(0) - h + 4], [sx - 3, f(-3)]], 0);
+      for (const d of [-22, -6, 14, 28]) poly(d % 4 ? '#e8fbff' : '#8a6a52', [[sx + d - 7, f(d - 7) + 3], [sx + d, f(d) - 8 - rnd(i + d) * 6], [sx + d + 8, f(d + 8) + 3]], 1.5); } }
+  // Frost breath: a cone of freezing mist from the mouth down to the ground, as long as its real reach.
+  if (blow > 0) { const mx = x - 92, my = G - 188, far = 360 * ease(p, .28, .52), end = mx - far;
+    const mist = g.createLinearGradient(mx, my, mx - 360, G); mist.addColorStop(0, '#ffffffee'); mist.addColorStop(.5, '#bfeafdaa'); mist.addColorStop(1, '#9bdcf700');
+    g.globalAlpha = blow * .75; g.fillStyle = mist; g.beginPath(); g.moveTo(mx, my - 8);
+    g.quadraticCurveTo(mx - far * .5, my - 30 + Math.sin(t * 13) * 8, end, G + gy(end) - 110); g.quadraticCurveTo(end - 46, G + gy(end) - 40, end, G + gy(end) + 4);
+    g.quadraticCurveTo(mx - far * .5, G - 40 + Math.sin(t * 11) * 8, mx, my + 14); g.closePath(); g.fill();
+    for (let i = 0; i < 60; i++) { const q = (t * 1.3 + rnd(i)) % 1, px = mx - q * far, py = my + (G + gy(px) - 45 - my) * q + (rnd(i + 2) - .5) * (18 + q * 120) + Math.sin(t * 9 + i) * 5, r = 4 + q * 20;
+      g.globalAlpha = blow * (1 - q * q) * .55; oval(i % 3 ? '#ffffff' : '#cdeffd', px, py, r, r * .8);
+      if (i % 4 === 0) { g.globalAlpha = blow * (1 - q * .5); const a = t * 5 + i; for (let n = 0; n < 3; n++) { const dx = Math.cos(a + n * 1.047) * (5 + q * 8), dy = Math.sin(a + n * 1.047) * (5 + q * 8); stroke('#ffffff', 2.2, [[px - dx, py - dy], [px + dx, py + dy]]); } } }
+    for (let i = 0; i < 9; i++) { const sx = mx - 70 - i * 34; if (sx < end) continue; const h = (10 + rnd(i + 3) * 20) * ease(p, .36 + i * .025, .52 + i * .025);
+      if (h > 2) { g.globalAlpha = blow; poly('#bfeafd', [[sx - 12, G + gy(sx - 12) + 2], [sx - 2, G + gy(sx) - h], [sx + 5, G + gy(sx) - h * .4], [sx + 13, G + gy(sx + 13) + 2]], 1.5); } }
+    g.globalAlpha = 1; }
   if (rage) { for (const s of [.18, .34, .5, .66]) ring(x - 60, -190, (p - s) / .28, '#ff6a4d'); burst(x, G, (p - .35) / .3, 20, 90); }
   if (dead) { const bx = x + 140; burst(bx, G, (p - .63) / .26, 70, 170); oval('#f4f9ff', bx, G + 14, 140 * ease(p, .72, 1), 38 * ease(p, .72, 1)); }
   return { frozen: blow > .6 && p > .5, hit: lob ? bump(p, .72, .86) : slamA ? bump(p, .72, .86) : 0 };
@@ -3626,10 +3651,10 @@ const SFX = {
   roar(k = 1) { tone(150, 55, 1.3 * k, .3, 'sawtooth', 27); tone(92, 40, 1.4 * k, .3, 'square', 19); noise(1.2 * k, .25, 900, 200, 'bandpass'); },
   step() { tone(75, 30, .3, .6); noise(.22, .2, 500, 150); },
   grunt() { tone(130, 80, .35, .25, 'sawtooth', 22); },
-  whoosh() { noise(.6, .35, 300, 2600, 'bandpass'); },
+  whoosh() { noise(.6, .35, 300, 2600, 'bandpass', 1.45); },
   crash() { noise(.7, .7, 2400, 200); tone(90, 30, .6, .6); },
-  slam() { tone(65, 22, 1.2, .9); noise(1, .6, 600, 80); for (let i = 0; i < 9; i++) noise(.09, .3, 5000, 2500, 'highpass', .12 + i * .06); },
-  breath() { noise(2, .5, 700, 3200, 'bandpass'); noise(2, .2, 4000, 6000, 'highpass'); },
+  slam() { noise(.5, .25, 250, 1800, 'bandpass', 1.1); tone(65, 22, 1.2, .9, 'sine', 0, 1.65); noise(1, .6, 600, 80, 'lowpass', 1.65); for (let i = 0; i < 9; i++) noise(.09, .3, 5000, 2500, 'highpass', 1.77 + i * .11); },
+  breath() { noise(2.1, .5, 700, 3200, 'bandpass', 1.15); noise(2.1, .2, 4000, 6000, 'highpass', 1.15); },
   die() { tone(170, 35, 2.2, .35, 'sawtooth', 9); tone(100, 28, 2.4, .25, 'square', 6); },
   thud() { tone(55, 20, 1, 1); noise(.8, .6, 400, 60); },
 };
@@ -3643,6 +3668,8 @@ const SFX = {
     const t = performance.now() / 1000;
     const p = a === 'Mati' ? k.dieP : k.act ? Math.min(.999, (performance.now() - k.actAt) / 1000 / DUR[a]) : (t % DUR[a]) / DUR[a];
     g = ctx; stepPhase = (k.walk || 0) / (120 * k.h / 280) * TAU;   // feet follow the ground covered
+    const side = face < 0 ? 1 : -1;
+    gy = k.act ? (lx) => (Terrain.y((x + side * lx * unit) / c) * c - foot) / unit : () => 0;
     g.save(); g.translate(x, foot); g.scale(face < 0 ? unit : -unit, unit);
     yeti(a, p, t);
     g.restore();
@@ -3778,7 +3805,10 @@ const Sfx = (() => {
     hiss: (v) => noise(.45, .3 * v, 5200),
     click: (v) => tone(700, 500, .05, .1 * v, 'square'),
     windup: (v) => { tone(180, 520, 1.1, .22 * v, 'sawtooth'); tone(183, 530, 1.1, .16 * v, 'square'); },
-    quake: (v) => { noise(1.3, .75 * v, 220); tone(70, 22, 1.1, .7 * v); setTimeout(() => noise(.7, .35 * v, 600), 180); },
+    quake: (v) => { noise(1.6, .8 * v, 180); tone(60, 18, 1.4, .8 * v); tone(115, 30, .35, .45 * v, 'triangle');
+      for (let i = 0; i < 9; i++) setTimeout(() => { noise(.12, (.55 - i * .04) * v, 2600 - i * 180); tone(95 - i * 5, 35, .16, .3 * v); }, 70 + i * 90); },
+    charge: (v) => SOUNDS.windup(v),
+    burn: (v) => { noise(.5, .22 * v, 650); for (let i = 0; i < 4; i++) setTimeout(() => noise(.025, (.12 + Math.random() * .2) * v, 7000), Math.random() * 280); },
     grab: (v) => shot('grab', v),
     sirenDeath: (v) => { shot('death', v); },
     collapse: (v) => { for (const [d, a, b] of [[0, 700, 300], [500, 520, 140], [1100, 330, 45]]) setTimeout(() => tone(a, b, .6, .3 * v, 'sawtooth'), d); setTimeout(() => { noise(1, .8 * v, 250); tone(60, 20, .9, .7 * v); }, 3100); },
@@ -3786,7 +3816,7 @@ const Sfx = (() => {
   // x = where it happens; far sounds are quieter.
   function play(name, x = ear) {
     const v = 1 - Math.abs(x - ear) / 90, now = performance.now();
-    if (!Settings.sound || !ctx || v <= 0 || now - (last[name] || 0) < 60) return;
+    if (!Settings.sound || !ctx || v <= 0 || now - (last[name] || 0) < (name === 'burn' ? 280 : name === 'charge' ? 1100 : 60)) return;
     last[name] = now;
     SOUNDS[name](v);
   }
@@ -4027,19 +4057,20 @@ const Weapons = (() => {
       vx: Math.random() * 14 - 7, vy: crushed ? -Math.random() * 7 : -6 - Math.random() * 12, a: 0, va: Math.random() * 14 - 7, r: .3 + Math.random() * .4, color: k.debris, life: 1.4, max: 1.4 });
   }
   // Siren Head attacks: 'warn' while charging, then 'scream' or 'stomp' toward one side (dir); 'land' = a thrown tank hits.
-  function boss(move, x, y, dir = 1, kind) {
+  function boss(move, x, y, dir = 1, kind, src) {
     if (kind === 'sirenhead') Sfx.sirenMove(move);
     const add = (f) => fx.push({ ...f, max: f.life });
-    const arc = (r, life) => add({ kind: 'arc', x: x + dir * 2, y: y - 8.5, dir, r, color: '#ff3b1f', life });
+    const later = (f, wait) => fx.push({ ...f, src, max: f.life, life: f.life + wait });
+    const arc = (r, life, wait = 0) => later({ kind: 'arc', x: x + dir * 2, y: y - 8.5, dir, r, color: '#ff3b1f', life }, wait);
     const dust = (px) => puff(px, Terrain.y(px), 0, -5 - Math.random() * 6, .9, .8, '#a98a6a');
     if (move === 'warn') arc(4, .4);
-    else if (move === 'scream') { for (const life of [.6, .8, 1, 1.2]) arc(40, life); for (const life of [.35, .55, .75]) add({ kind: 'wave', x, y: y - 9, r: 14, color: '#ff6a4d', life }); shake = Math.max(shake, .3); }
+    else if (move === 'scream') { for (const wait of [0, 1, 2]) { for (const life of [.8, .9, 1]) arc(40, life, wait); for (const life of [.35, .55, .75]) later({ kind: 'wave', x, y: y - 9, r: 6, color: '#ff6a4d', life }, wait); } shake = Math.max(shake, .3); }
     else if (move === 'stomp') {
-      add({ kind: 'quake', x, y: 0, dir, r: 45, color: '#ffb21b', life: .9 });
+      add({ kind: 'quake', x, y: 0, dir, r: kind === 'godzilla' ? 29 : 45, color: kind === 'godzilla' ? '#5ec8ff' : '#ff5a36', life: 1.3 });
       if (kind !== 'sirenhead') Sfx.play('quake', x);
       for (let d = 2; d <= 45; d += 2.5) { dust(x + dir * d); const px = x + dir * d, floor = Terrain.y(px); add({ kind: 'chunk', x: px, y: floor, floor, vx: Math.random() * 4 - 2, vy: -7 - Math.random() * 9, a: 0, va: Math.random() * 8 - 4, r: .3 + Math.random() * .5, color: '#7a5c42', life: 1.1 }); }
       shake = Math.max(shake, .45);
-    } else { for (let d = -6; d <= 6; d += 2) dust(x + d); shake = Math.max(shake, .27); }
+    } else { if (kind === 'godzilla') Sfx.play('boom', x); for (let d = -6; d <= 6; d += 2) dust(x + d); shake = Math.max(shake, .27); }
   }
 
   return { RANGE, wreck, warn, die, boss, group, ROCKET, isRocket, reset, pose, shoot, look, add, listen, splinter, sparks, smoke, explode, update, shells: () => shells, fx: () => fx, shake: () => shake };
@@ -4531,13 +4562,15 @@ const SceneRenderer = (() => {
     ctx.restore();
   }
   // See-through wall at an end of the boss area.
-  function wall(at, c) {
+  function wall(at, kind, c) {
+    // Biru khusus Godzilla; Siren Head merah, Yeti putih es.
+    const [top, low, line] = { godzilla: ['120,220,255', '90,205,255', '190,240,255'], sirenhead: ['255,80,60', '190,25,20', '255,150,130'] }[kind] || ['235,240,245', '225,232,240', '255,255,255'];
     const x = at * c, y = Terrain.y(at) * c, h = 34 * c, wide = 1.4 * c, shine = .8 + Math.sin(performance.now() / 350) * .15;
     const fade = ctx.createLinearGradient(0, y - h, 0, y);
-    fade.addColorStop(0, 'rgba(120,220,255,0)'); fade.addColorStop(1, 'rgba(90,205,255,.7)');
+    fade.addColorStop(0, `rgba(${top},0)`); fade.addColorStop(1, `rgba(${low},.7)`);
     ctx.save();
     ctx.fillStyle = fade; ctx.fillRect(x - wide / 2, y - h, wide, h);
-    ctx.strokeStyle = `rgba(190,240,255,${shine})`; ctx.lineWidth = .2 * c;
+    ctx.strokeStyle = `rgba(${line},${shine})`; ctx.lineWidth = .2 * c;
     for (const side of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + side * wide / 2, y); ctx.lineTo(x + side * wide / 2, y - h * .7); ctx.stroke(); }
     for (let i = 1; i < 7; i++) { ctx.beginPath(); ctx.moveTo(x - wide / 2, y - i * 3.5 * c); ctx.lineTo(x + wide / 2, y - (i * 3.5 + 1.4) * c); ctx.stroke(); }
     ctx.restore();
@@ -4589,6 +4622,52 @@ const SceneRenderer = (() => {
     }
     ctx.restore();
   }
+  // The tank drawn off screen, then cut into two flat shapes: a white rim and a see-through ice coat.
+  const icePads = [0, 1].map(() => document.createElement('canvas'));
+  function iceOf(rig, c, dpr) {
+    rig.iceR ??= Math.max(...rig.items.map((it) => Math.hypot(it.x, it.y) + Math.max(...Geometry.size(it)))) + 2;
+    const size = Math.ceil(rig.iceR * 2 * c * dpr), [rim, coat] = icePads, main = ctx;
+    for (const pad of icePads) { if (pad.width !== size) pad.width = pad.height = size; }
+    ctx = rim.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, size, size);
+    ctx.setTransform(dpr, 0, 0, dpr, size / 2 - rig.body.x * c * dpr, size / 2 - rig.body.y * c * dpr);
+    tank(rig, c);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const pen = coat.getContext('2d');
+    pen.globalCompositeOperation = 'source-over'; pen.clearRect(0, 0, size, size); pen.drawImage(rim, 0, 0);
+    pen.globalCompositeOperation = 'source-in';
+    const shade = pen.createLinearGradient(0, size * .3, size * .14, size * .72);
+    for (const [at, color] of [[0, '#ffffff'], [.3, '#bfeafd'], [.42, '#f4fcff'], [.55, '#9bdcf7'], [1, '#6fbfe8']]) shade.addColorStop(at, color);
+    pen.fillStyle = shade; pen.fillRect(0, 0, size, size);
+    ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = '#e8fbff'; ctx.fillRect(0, 0, size, size);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx = main;
+    return { rim, coat, x: rig.body.x * c - size / dpr / 2, y: rig.body.y * c - size / dpr / 2, w: size / dpr };
+  }
+  const putIce = (ice, pad, dx, dy) => ctx.drawImage(pad, ice.x + dx, ice.y + dy, ice.w, ice.w);
+  // Coat over the tank, crystals standing on top of it and glints.
+  function frost(ice, rig, c) {
+    ctx.save();
+    ctx.globalAlpha = .62; putIce(ice, ice.coat, 0, 0); ctx.globalAlpha = 1;
+    const b = rig.body, cos = Math.cos(b.a), sin = Math.sin(b.a), t = performance.now() / 1000;
+    const parts = rig.items.filter((it) => !it.broken && !it.floating).map((it) => [it, ...Geometry.size(it)]);
+    const left = Math.min(...parts.map(([it, w]) => it.x - w / 2)), right = Math.max(...parts.map(([it, w]) => it.x + w / 2));
+    ctx.translate(b.x * c, b.y * c); ctx.rotate(b.a);
+    ctx.fillStyle = '#d9f4ffee'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1;
+    for (let x = left + .8, n = 0; x < right - .5; x += 1.7, n++) {
+      const under = parts.filter(([it, w]) => Math.abs(it.x - x) <= w / 2 && !['barrel', 'sticker', 'decor'].includes(PARTS_CATALOG.PARTS[it.type].shape));
+      if (!under.length) continue;
+      const y = Math.min(...under.map(([it, , h]) => it.y - h / 2)) + .25, h = 1 + (n * 7 % 3) * .55;
+      ctx.beginPath(); ctx.moveTo((x - .55) * c, y * c); ctx.lineTo((x + (n % 2 ? .3 : -.3)) * c, (y - h) * c); ctx.lineTo((x + .55) * c, y * c); ctx.fill(); ctx.stroke();
+    }
+    ctx.lineWidth = 1.5;
+    for (let n = 0; n < 6; n++) {
+      const q = (t * .8 + n * .37) % 1, size = Math.sin(q * Math.PI) * .7 * c, [it] = parts[(n * 5 + Math.floor(t * .8 + n * .37)) % parts.length], x = it.x * c, y = it.y * c;
+      ctx.beginPath(); ctx.moveTo(x - size, y); ctx.lineTo(x + size, y); ctx.moveTo(x, y - size); ctx.lineTo(x, y + size); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function tank(rig, c) {
     const b = rig.body;
     const place = (it, x, y, turn) => {
@@ -4796,14 +4875,48 @@ const SceneRenderer = (() => {
       } else if (f.kind === 'flat') {
         ctx.fillStyle = f.color; ctx.beginPath(); ctx.ellipse(f.x * c, f.y * c, f.r * c, .3 * c, 0, 0, Math.PI * 2); ctx.fill();
       } else if (f.kind === 'arc') {
-        const mid = f.dir > 0 ? .4 : Math.PI - .4;
-        ctx.strokeStyle = f.color; ctx.lineWidth = .55 * c; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(f.x * c, f.y * c, (1.5 + f.r * (1 - t)) * c, mid - .5, mid + .5); ctx.stroke();
+        if (t > 1) { ctx.globalAlpha = 1; continue; }   // belum waktunya
+        if (f.src?.hp <= 0) { ctx.globalAlpha = 1; continue; }
+        if (f.src?.head) { f.x = f.src.head.x + f.dir * 2; f.y = f.src.head.y; }   // ikut kepala
+        const mid = f.dir > 0 ? .4 : Math.PI - .4, R = 1.5 + f.r * (1 - t), now = performance.now() / 40;
+        ctx.globalAlpha = Math.min(1, t * 1.8); ctx.lineCap = ctx.lineJoin = 'round';
+        for (const [color, width, amp] of [[f.color, .65, .6], ['#fff2e8', .16, .6]]) {
+          ctx.strokeStyle = color; ctx.lineWidth = width * c; ctx.beginPath();
+          for (let i = 0; i <= 16; i++) { const a = mid - .55 + i * 1.1 / 16, r = R + (i % 2 ? amp : -amp) * Math.abs(Math.sin(now + i * 2.3)) * Math.sin(i / 16 * Math.PI); ctx.lineTo((f.x + Math.cos(a) * r) * c, (f.y + Math.sin(a) * r) * c); }
+          ctx.stroke();
+        }
       } else if (f.kind === 'quake') {
-        ctx.strokeStyle = f.color; ctx.lineWidth = .45 * c; ctx.beginPath();
-        for (let d = 0, i = 0; d <= f.r * Math.min(1, (1 - t) * 1.6); d += 1.5, i++) { const px = f.x + f.dir * d; ctx.lineTo(px * c, (Terrain.y(px) - (i % 2 ? 1.6 : -.3)) * c); }
-        ctx.stroke();
+        const front = f.r * Math.min(1, (1 - t) * 1.6), Y = (px) => Terrain.y(px) * c, fade = Math.min(1, t * 2.5);
+        const shape = (color, pts) => { ctx.fillStyle = color; ctx.beginPath(); pts.forEach(([a, b]) => ctx.lineTo(a * c, b * c)); ctx.closePath(); ctx.fill(); };
+        ctx.globalAlpha = fade; ctx.lineCap = ctx.lineJoin = 'round';
+        for (const [color, width] of [['#2a1a12', .6], [f.color, .22]]) {
+          ctx.strokeStyle = color; ctx.lineWidth = width * c; ctx.beginPath();
+          for (let d = 0; d <= front; d += 1.2) { const px = f.x + f.dir * d; ctx.lineTo(px * c, Y(px) + .12 * c); }
+          ctx.stroke();
+        }
+        for (let d = 1.5, i = 0; d <= front; d += 2.2, i++) {
+          const px = f.x + f.dir * d, up = Math.min(1, (front - d) / 3) * fade, h = (1.2 + (i * 7 % 5) * .35) * up, lean = f.dir * .35;
+          ctx.save(); ctx.translate(px * c, Y(px)); ctx.rotate(Math.atan(Terrain.y(px + .5) - Terrain.y(px - .5)));
+          shape('#4a3426', [[-.9, .2], [-.15 + lean, -h], [.25, -h * .5], [.6 + lean, -h * .7], [1, .2]]);
+          shape('#8a6848', [[-.7, .1], [-.15 + lean, -h], [0, .1]]);
+          shape(f.color, [[-.25 + lean * .7, -h * .72], [-.15 + lean, -h], [.05 + lean * .7, -h * .7]]);
+          shape('#6b4c35', [[-1.2, .25], [-.7, -.35 * up], [-.1, -.1], [.5, -.45 * up], [1.3, .25]]);
+          ctx.restore();
+          if (front - d < 3) { ctx.globalAlpha = fade * .5; disc('#c9ab85', px * c, Y(px) - .6 * c, (1.3 - (front - d) * .25) * c); ctx.globalAlpha = fade; }
+        }
       } else if (f.kind === 'wave') {
-        ctx.strokeStyle = f.color; ctx.lineWidth = .6 * c; ctx.beginPath(); ctx.arc(f.x * c, f.y * c, f.r * (1 - t) * c, 0, Math.PI * 2); ctx.stroke();
+        if (t > 1) { ctx.globalAlpha = 1; continue; }   // belum waktunya
+        if (f.src?.hp <= 0) { ctx.globalAlpha = 1; continue; }
+        if (f.src?.head) { f.x = f.src.head.x; f.y = f.src.head.y; }   // ikut kepala
+        const R = f.r * (1 - t), now = performance.now() / 55;
+        ctx.globalAlpha = t; ctx.lineJoin = 'round';
+        for (const [color, width] of [['rgba(120,0,0,.45)', 1.3], [f.color, .45], ['#fff', .12]]) {
+          ctx.strokeStyle = color; ctx.lineWidth = width * c; ctx.beginPath();
+          const n = width > 1 ? 0 : 40; if (!n) ctx.arc(f.x * c, f.y * c, Math.max(0, R) * c, 0, Math.PI * 2);
+          for (let i = 0; n && i <= n; i++) { const a = i / n * Math.PI * 2, r = R + (i % 2 ? .55 : -.55) * Math.abs(Math.sin(i * 2.3 + now)); ctx.lineTo((f.x + Math.cos(a) * r) * c, (f.y + Math.sin(a) * r) * c); }
+          ctx.stroke();
+        }
+        for (let i = 0; i < 14; i++) { const a = i * 2.4 + Math.floor(now), r = R * (.75 + (i % 4) * .08); ctx.fillStyle = i % 2 ? '#fff' : '#ff3b1f'; ctx.fillRect((f.x + Math.cos(a) * r) * c, (f.y + Math.sin(a) * r) * c, (.5 + i % 3 * .4) * c, .14 * c); }
       } else if (f.kind === 'fire') {
         const r = f.r * c * (.45 + (1 - t) * .9);
         disc('#d9483b', f.x * c, f.y * c, r); disc('#f28c28', f.x * c, f.y * c - r * .08, r * .76);
@@ -4924,7 +5037,7 @@ const SceneRenderer = (() => {
     }
   }
 
-  function godzilla(k, local) {
+  function godzilla(k, local, floor) {
     const now = performance.now() / 1000, act = k.act, T = k.at || 0, dead = k.dead || 0;
     const clamp = (v) => Math.max(0, Math.min(1, v)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
     const OUT = '#0d1013';
@@ -4936,7 +5049,7 @@ const SceneRenderer = (() => {
 
     let kneel = 0, open = .05, head = Math.sin(now * 1.1) * .07, lean = 0, sq = 1, swing = Math.sin(now * 1.6) * .06, reach = 0, up = 0, fw = 0;
     let fin = (i) => (Math.sin(now * 2.2 - i * .5) + 1) / 5;
-    const gx = act === 'breath' ? local(k.from + (k.aimX - k.from) * ease((T - 2) / 2.4)) : 0;
+    const gx = act === 'breath' ? local(k.from + (k.aimX - k.from) * clamp((T - 2) / 2.4)) : 0;
     if (act === 'claw') {
       const wind = ease(T / .8), hit = ease((T - .95) / .2), back = ease((T - 1.6) / .7);
       swing = (-1.3 * wind + 2 * hit) * (1 - back); reach = 46 * hit * (1 - back);
@@ -5014,16 +5127,34 @@ const SceneRenderer = (() => {
 
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    if (act === 'claw' && T > 1.02 && T < 1.5) {
-      const f = 1 - (T - 1.02) / .48;
-      for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(255,255,255,${f})`; ctx.lineWidth = 9 * f; ctx.beginPath(); ctx.arc(110, -155, 95 + i * 24, -.55, .85); ctx.stroke(); }
+    if (act === 'claw' && T > 1.02 && T < 1.6) {
+      const q = (T - 1.02) / .58, f = 1 - q, sweep = ease(q * 2.2);
+      for (let i = 0; i < 3; i++) {
+        const R = 70 + i * 24, a0 = -.9 + sweep * .25, a1 = -.6 + sweep * 1.7;
+        for (const [color, thick] of [[`rgba(60,170,255,${f * .7})`, 26], [`rgba(255,255,255,${f})`, 7]]) {
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(105, -150, R, a0, a1); ctx.arc(105 - thick * .8, -150, R - thick * .2, a1, a0, true); ctx.fill();
+        }
+      }
+      // Goresan dan percikan di tanah.
+      for (let i = 0; i < 14; i++) { const px = 100 + i * 9, b = floor(px); if (px > 100 + sweep * 115) break;
+        ray(`rgba(255,190,90,${f})`, 3, [[px, b], [px + 14 + q * 50, b - (8 + i * 7 % 30) * (.4 + q * 2)]]);
+        ray(`rgba(150,230,255,${f})`, 6, [[px, floor(px) + 2], [px + 13, floor(px + 13) + 2]]); }
+    }
+    if (act === 'nuke' && T < 3.6) {
+      // Mengisi tenaga: energi tersedot ke badan, tanah retak menyala.
+      const q = clamp(T / 3.6);
+      if (T > 1.1 && T < 2.6) Sfx.play('charge', k.x);
+      dot(`rgba(60,160,255,${q * .3})`, 0, -130, 70 + q * 80 + Math.sin(now * 30) * 8);
+      for (let i = 0; i < 28; i++) { const p = (now * (.7 + q) + i * .173) % 1, a = i * 2.4, r = (1 - p) * 260 + 40;
+        ray(`rgba(150,230,255,${p * q})`, 2 + p * 4, [[Math.cos(a) * r, -130 + Math.sin(a) * r], [Math.cos(a) * (r - 30), -130 + Math.sin(a) * (r - 30)]]); }
+      for (const s of [-1, 1]) ray(`rgba(120,220,255,${q})`, 3 + q * 4, Array.from({ length: 12 }, (_, i) => { const px = 30 + s * i * 24 * q; return [px, floor(px) + (i % 2 ? 9 : 1)]; }));
     }
     if (act === 'breath' && T < 1.85) {
       const r = ease(T / 1.8) * 22;
       dot('rgba(40,130,255,.35)', mx, my, r * 2 + Math.sin(now * 40) * 3); dot('rgba(190,240,255,.9)', mx, my, r);
     }
     if (act === 'breath' && T >= 1.85 && T < 4.8) {
-      const g = clamp((T - 1.85) / .15), ex = mx + (gx - mx) * g, ey = my * (1 - g), len = Math.hypot(ex - mx, ey - my) || 1, nx = -(ey - my) / len, ny = (ex - mx) / len;
+      const g = clamp((T - 1.85) / .15), ex = mx + (gx - mx) * g, ey = my + (floor(gx) - my) * g, len = Math.hypot(ex - mx, ey - my) || 1, nx = -(ey - my) / len, ny = (ex - mx) / len;
       for (const [color, width] of [['rgba(30,90,255,.28)', 56], ['rgba(50,160,255,.6)', 30], ['#8fe0ff', 15], ['#fff', 6]]) ray(color, width + Math.sin(now * 45 + width) * 4, [[mx, my], [ex, ey]]);
       for (const s of [-1, 1]) ray('#7dd3fc', 2, Array.from({ length: 13 }, (_, i) => { const f = i / 12, o = s * (14 + Math.sin(f * 22 - now * 30 + s) * 9) * Math.sin(f * 3.14 + .3); return [mx + (ex - mx) * f + nx * o, my + (ey - my) * f + ny * o]; }));
       dot('rgba(255,255,255,.9)', mx, my, 13 + Math.sin(now * 50) * 3); dot('rgba(60,160,255,.45)', ex, ey, 40 + Math.sin(now * 33) * 8); dot('rgba(220,250,255,.9)', ex, ey, 18);
@@ -5033,22 +5164,47 @@ const SceneRenderer = (() => {
       // The rings travel 30 cells a second, the same speed the damage does.
       const go = T - 3.6, speed = 30 * 270 / Terrain.KINDS.godzilla.h;
       for (let i = 0; i < 3; i++) {
-        const t = go - i * .25;
-        if (t < 0 || t > 1.7) continue;
-        const a = 1 - t / 1.7;
-        for (const [color, width] of [[`rgba(80,190,255,${a * .8})`, 30 - i * 7], [`rgba(230,250,255,${a})`, 5]]) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.arc(0, -100, t * speed, 0, Math.PI * 2); ctx.stroke(); }
+        const t = go - i * .22;
+        if (t < 0 || t > 1.5) continue;
+        const a = 1 - t / 1.5, R = t * speed;
+        for (const [color, width, amp] of [[`rgba(50,140,255,${a * .55})`, 34 - i * 7, 6], [`rgba(235,252,255,${a})`, 5, 14]]) {
+          ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
+          const pts = width > 6 ? 0 : 40; if (!pts) ctx.arc(30, -100, R, 0, Math.PI * 2);
+          for (let n = 0; pts && n <= pts; n++) { const g = n / pts * Math.PI * 2, r = R + (n % 2 ? amp : -amp) * Math.abs(Math.sin(n * 2.3 + now * 25)); ctx.lineTo(30 + Math.cos(g) * r, -100 + Math.sin(g) * r); }
+          ctx.stroke();
+        }
       }
+      const boom = clamp(1 - go / .9);
+      for (let i = 0; i < 10; i++) { const g = i * Math.PI / 5 + .2, r = 100 + go * 500; ray(`rgba(220,250,255,${boom})`, 9 * boom + 1, [[Math.cos(g) * r * .5, -100 + Math.sin(g) * r * .5], [Math.cos(g) * r, -100 + Math.sin(g) * r]]); }
       dot(`rgba(150,220,255,${clamp(.8 - go * .5)})`, 0, -100, 90 + go * 130);
+      dot(`rgba(255,255,255,${boom})`, 0, -100, 60 + go * 90);
     }
     ctx.restore();
-    // Burning ground left behind the breath.
-    if (act === 'breath' && T > 2) {
-      const from = local(k.from);
-      for (let px = from, i = 0; (gx - px) * Math.sign(gx - from) > 0 && i < 40; px += 24 * Math.sign(gx - from), i++) {
-        const flame = 22 + Math.sin(now * 17 + i) * 9;
-        dot('rgba(0,0,0,.55)', px, 2, 9);
-        poly(i % 2 ? '#ff8a24' : '#5ec8ff', [[px - 8, 0], [px + Math.sin(now * 11 + i) * 4, -flame], [px + 8, 0]]);
+    const flame = (px, size, i) => {
+      const b = floor(px), tall = size * (1 + Math.sin(now * 17 + i * 2) * .3), sway = Math.sin(now * 11 + i) * 7;
+      dot('rgba(20,10,5,.5)', px, b + 2, 11);
+      for (const [color, wide, high] of [['rgba(30,110,255,.75)', 15, 1.25], ['#ff5a1f', 12, 1], ['#ffb02e', 8, .7], ['#fff3b0', 4, .4]]) {
+        ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(px - wide, floor(px - wide) + 3);
+        ctx.quadraticCurveTo(px - wide, b - tall * high * .4, px + sway * high, b - tall * high);
+        ctx.quadraticCurveTo(px + wide, b - tall * high * .4, px + wide, floor(px + wide) + 3); ctx.fill();
       }
+      const e = (now * 1.4 + i * .37) % 1;
+      dot(`rgba(255,190,80,${1 - e})`, px + Math.sin(i + now * 5) * 12, b - tall - e * 45, 3 * (1 - e) + 1);
+    };
+    // Api di jalur bekas semburan.
+    if (act === 'breath' && T > 2) {
+      const from = local(k.from), s = Math.sign(gx - from), fade = 1 - clamp((T - 4.8) / 1.2);
+      ctx.save(); ctx.globalAlpha = fade;
+      for (let px = from, i = 0; (gx - px) * s > 0 && i < 40; px += 22 * s, i++) flame(px, 34 + (i * 13 % 17), i);
+      ctx.restore();
+      if (fade > .2) Sfx.play('burn', k.x);
+    }
+    // Gelombang nuklir menjalar di tanah ke dua arah.
+    if (act === 'nuke' && T > 3.6 && T < 5.3) {
+      const go = T - 3.6, front = Math.min(45, go * 30) * 270 / Terrain.KINDS.godzilla.h;
+      ctx.save(); ctx.globalAlpha = 1 - go / 1.7;
+      for (const s of [-1, 1]) for (let n = 0; n < 3; n++) if (front > n * 30) flame(30 + s * (front - n * 30), 55 - n * 8, n);
+      ctx.restore();
     }
   }
 
@@ -5247,7 +5403,7 @@ const SceneRenderer = (() => {
       // Godzilla in its own units: feet at 0, about 270 tall, facing right.
       const unit = h / 270;
       ctx.translate(0, .5); ctx.scale(unit / w, 1 / 270); ctx.translate(-30, 0);
-      godzilla(k, (wx) => (wx - x) * face / unit + 30);
+      godzilla(k, (wx) => (wx - x) * face / unit + 30, (lx) => (Terrain.y(x + (lx - 30) * unit * face) - y - h / 2) / unit);
     } else if (kind === 'sirenhead') {
       // Siren Head, in its own units: feet at 0, about 423 tall.
       const now = performance.now() / 1000, lunge = k.lunge || 0, dead = k.dead || 0;
@@ -5255,6 +5411,8 @@ const SceneRenderer = (() => {
       const wind = k.charge > 0 ? 1 - k.charge / 1.4 : 0, lift = k.move === 'stomp' ? wind : 0, howl = k.move === 'scream' ? wind : 0;
       const buckle = ramp(.3, .48) * (1 - ramp(.55, .7)), hip = 180 - buckle * 28 - Math.abs(step) * 6 * (1 - buckle);
       const sway = Math.sin(now * 1.8) * (1 - ramp(.3, .6)) + (dead && dead < .35 ? Math.sin(now * 38) * .8 : 0) + howl * Math.sin(now * 30) * .25;
+      const tilt = sway * .03 + lunge * .1 - howl * .28 + lift * -.12 - ramp(.3, .5) * .14, unit = h / 423;
+      k.head = { x: x + face * (jump + Math.sin(tilt) * 215 * unit), y: y + h / 2 - (hip + Math.cos(tilt) * 215) * unit };
       ctx.translate(0, .5);
       ctx.scale(h / (423 * w), 1 / 423);
       ctx.lineCap = ctx.lineJoin = 'round';
@@ -5267,7 +5425,7 @@ const SceneRenderer = (() => {
           limb(color, 8 + rim, [[12 * s, -hip], [17 * s + swing * .5 + up * .55 + buckle * 16, -hip * .5 - up * .7], [14 * s + swing + up * .3 - buckle * 8, -up], [26 * s + swing + up * .3 - buckle * 12, 2 - up]]);
         }
         ctx.translate(0, -hip);
-        ctx.rotate(sway * .03 + lunge * .1 - howl * .28 + lift * -.12 - ramp(.3, .5) * .14);
+        ctx.rotate(tilt);
         ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(0, 0, 16 + rim / 2, 10 + rim / 2, 0, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = color; ctx.lineWidth = 10 + rim;
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(sway * 15, -75, 0, -150); ctx.stroke();
@@ -5480,15 +5638,10 @@ const SceneRenderer = (() => {
     for (const r of [mate?.rig, dead ? null : rig].filter(Boolean).sort((p, q) => bulk(q) - bulk(p))) {
       const was = PartRenderer.lights.on;
       if (r !== rig && r.lamp !== undefined) PartRenderer.lights.on = r.lamp;
+      const ice = r.frozen ? iceOf(r, c, dpr) : null;
+      if (ice) for (let i = 0; i < 8; i++) putIce(ice, ice.rim, Math.cos(i * Math.PI / 4) * 3, Math.sin(i * Math.PI / 4) * 3);
       tank(r, c);
-      if (r.frozen) {   // ice shell over the frozen tank
-        const { x, y } = r.body;
-        ctx.save();
-        ctx.fillStyle = '#9bdcf766'; ctx.strokeStyle = '#e8fbff'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse(x * c, y * c, 7 * c, 4.5 * c, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        for (const dx of [-5, -2, 1, 4]) { ctx.beginPath(); ctx.moveTo((x + dx) * c, (y - 2.5) * c); ctx.lineTo((x + dx + .6) * c, (y - 6) * c); ctx.lineTo((x + dx + 1.4) * c, (y - 2.5) * c); ctx.fill(); ctx.stroke(); }
-        ctx.restore();
-      }
+      if (ice) frost(ice, r, c);
       PartRenderer.lights.on = was;
     }
     if (rope) towChain(rope[0], rope[1], c);
@@ -5531,9 +5684,12 @@ const SceneRenderer = (() => {
     if (fires.length && (rig.fireSpots ||= spots(rig.items, 1)).length) fire(burning(rig.fireSpots, fires).map(([x, y, l]) => [...TankPhysics.world(rig.body, x, y), l]));
     if (lowHp) smoke(rig.body.x, rig.body.y - 2);
     for (const b of balls) {
-      for (const [dx, dy, r, color] of [[0, 0, 2.2, '#6f9cc4'], [-.1, -.1, 1.9, '#f4f9ff'], [.45, .4, .45, '#b9d3e8']]) {
-        ctx.fillStyle = color; ctx.beginPath(); ctx.arc((b.x + dx) * c, (b.y + dy) * c, r * c, 0, Math.PI * 2); ctx.fill();
-      }
+      const v = Math.hypot(b.vx, b.vy) || 1, dx = b.vx / v, dy = b.vy / v, t = performance.now() / 1000;
+      const dot = (x, y, r, color) => disc(color, x * c, y * c, r * c);
+      for (let i = 7; i > 0; i--) dot(b.x - dx * i * .9 + Math.sin(t * 17 + i * 2) * .25, b.y - dy * i * .9 + Math.cos(t * 13 + i) * .25, 1.7 - i * .18, `rgba(232,248,255,${.75 - i * .09})`);
+      dot(b.x, b.y, 2.4, '#172433'); dot(b.x, b.y, 2.15, '#eef8ff'); dot(b.x + .45, b.y + .5, 1.35, '#c2e1f4');
+      for (let i = 0; i < 4; i++) dot(b.x + Math.cos(t * 7 * Math.sign(b.vx) + i * 1.6) * 1.35, b.y + Math.sin(t * 7 * Math.sign(b.vx) + i * 1.6) * 1.35, .3, i % 2 ? '#ffffff' : '#8fc3e3');
+      dot(b.x - .8, b.y - .9, .5, '#ffffff');
     }
     for (const k of crates) {
       if (!k.foe) {
@@ -5563,7 +5719,7 @@ const SceneRenderer = (() => {
     for (const { dots, ready, color } of paths) { ctx.globalAlpha = ready ? 1 : .35; ctx.fillStyle = ready ? color || '#fff' : '#fff'; dots.forEach(([x, y], i) => { if (!(i % 2)) ctx.fillRect(x * c - 2, y * c - 2, 4, 4); }); }
     ctx.globalAlpha = 1;
     for (const k of crates) if (k.shield && k.hp > 0) dome(k, c);
-    for (const x of walls) wall(x, c);
+    for (const [x, kind] of walls) wall(x, kind, c);
     projectiles(c);
     for (const [r, text, high] of says) if (text) speech(r.body, text, high, c, dpr);
     ctx.restore();
@@ -6503,17 +6659,16 @@ const GameEngine = (() => {
       if (w.roll) { w.vy = 0; w.vx *= 1 - .5 * dt; } else if (w.blast) { w.vy = w.va = 0; w.vx *= Math.max(0, 1 - 6 * dt); } else w.vx = w.vy = w.va = 0;
     }
     wrecks = wrecks.filter((w) => w.life > 0);
-    const [left, right] = extent();
     heals = heals.filter((m) => {
       if (!guest()) {
         m.vy += 30 * dt;
         m.y = Math.min(m.y + m.vy * dt, Terrain.y(m.x) - 1.4);
         if (m.y >= Terrain.y(m.x) - 1.4) m.vy = 0;
       }
-      if (!m.spare && !m.tool && ally?.hp > 0 && ally.hp < maxHp() && (ally.hp / maxHp() <= hp / maxHp() || Math.abs(m.x - rig.body.x) > 30) && Math.abs(m.x - ally.rig.body.x) < 8 && Math.abs(m.y - ally.rig.body.y) < 12) {
+      if (!m.spare && !m.tool && ally?.hp > 0 && ally.hp < maxHp() && (ally.hp / maxHp() <= hp / maxHp() || Math.abs(m.x - rig.body.x) > 30) && touches_(ally.rig, m)) {
         ally.hp = Math.min(maxHp(), ally.hp + (m.heal || 150)); Sfx.play('heal'); MenuScreen.toast('AI picked up a kit'); return false;
       }
-      if (crew === 'gunner' || (m.spare ? !needsSpare() : m.tool ? !needsRepair() : hp >= maxHp()) || m.x < left - 1.5 || m.x > right + 1.5 || Math.abs(m.y - rig.body.y) > 12) return true;
+      if (crew === 'gunner' || (m.spare ? !needsSpare() : m.tool ? !needsRepair() : hp >= maxHp()) || !touches_(rig, m)) return true;
       if (co) { co.taken.add(m.id); if (!co.host) Net.send({ t: 'take', id: m.id }); }
       if (m.spare) { useSpare(); return false; }
       if (m.tool) { fixWheels(); Sfx.play('heal'); MenuScreen.toast('Wheels and armor repaired'); return false; }
@@ -6524,7 +6679,21 @@ const GameEngine = (() => {
     });
   }
 
-  // Leftmost and rightmost point of the player's tank.
+  // Does any part of the tank, out to its very tip, reach this item? Measured on the real parts, tilt included.
+  const ITEM = 1;   // half the width of a drop icon
+  function touches_(r, m) {
+    const b = r.body, c = Math.cos(b.a), n = Math.sin(b.a);
+    let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+    for (const it of solidParts(r)) {
+      const [w, h] = Geometry.half(it);
+      for (const [sx, sy] of [[-w, -h], [w, -h], [-w, h], [w, h]]) {
+        const lx = it.x + sx, ly = it.y + (it.drop || 0) + sy, x = b.x + lx * c - ly * n, y = b.y + lx * n + ly * c;
+        left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
+      }
+    }
+    return m.x >= left - ITEM && m.x <= right + ITEM && m.y >= top - 2 && m.y <= bottom + 3;
+  }
+
   // Tow hook. A chain from the back of your tank drags the partner behind you; it snaps if something holds them too hard.
   let tow = false;
   let allyTow = false;
@@ -6565,7 +6734,7 @@ const GameEngine = (() => {
   // Wild animals run at the tank and bite when they reach it.
   // Siren Head alternates a long range scream and a heavy stomp, with a warning first. [range, damage]
   const SIREN = { scream: [40, 40], stomp: [45, 50] }, DROP_DMG = 65, CHEW = 3.2, WINDUP = 1.4;
-  const bossFx = (move, k) => { Weapons.boss(move, k.x, k.y, k.dir, k.kind); if (co) Net.send({ t: 'boss', kind: k.kind, move, x: k.x, y: k.y, dir: k.dir }); };
+  const bossFx = (move, k) => { Weapons.boss(move, k.x, k.y, k.dir, k.kind, k); if (co) Net.send({ t: 'boss', id: k.id, kind: k.kind, move, x: k.x, y: k.y, dir: k.dir }); };
 
   // Grab: lift the tank to the speakers, chew (may tear a gun off), then throw it. Damage comes from the landing.
   let held = null, tossNext = false;
@@ -6655,16 +6824,28 @@ const GameEngine = (() => {
     mirrorRig(rig);
     if (co) Net.send({ t: 'flip' });
   }
+  function sirenBlast(k, dt) {
+    const b = k.blast, [range, base] = SIREN[b.move], scream = b.move === 'scream';
+    const waves = scream ? 3 : 1, speed = scream ? 50 : 55, kick = scream ? 0 : 6, dmg = base * threat() / waves, m = friend();
+    b.t += dt;
+    if (scream) b.x = k.x;   // gelombang ikut bergerak bersama boss
+    const strike = (who, x, apply) => {
+      if (!((x - b.x) * b.dir > -3 && Math.abs(x - b.x) < range)) return;
+      for (let i = 0; i < waves; i++) if (!b.done[who + i] && b.t >= i + Math.abs(x - b.x) / speed) { b.done[who + i] = true; apply(); }
+    };
+    strike('me', rig.body.x, () => { hp -= dmg; rig.body.vy -= kick; tellDriver({ t: 'hurt', dmg, kick }); });
+    if (m) strike('friend', m.rig.body.x, () => Net.send({ t: 'hurt', dmg, kick }));
+    if (ally?.hp > 0) strike('ai', ally.rig.body.x, () => { ally.hp -= dmg; ally.rig.body.vy -= kick; });
+    if (b.t > waves + 1) k.blast = null;
+  }
   function sirenAttack(k, dt) {
+    if (k.blast) sirenBlast(k, dt);
     if (k.charge > 0) {
+      k.face = k.dir;
       k.charge -= dt; k.pulse -= dt;
       if (k.charge > 0) { if (k.pulse <= 0) { k.pulse = .3; bossFx('warn', k); } return true; }
-      const [range, base] = SIREN[k.move], dmg = base * threat(), m = friend(), kick = k.move === 'stomp' ? 6 : 0;
-      const inPath = (x) => (x - k.x) * k.dir > -3 && Math.abs(x - k.x) < range;
       bossFx(k.move, k);
-      if (inPath(rig.body.x)) { hp -= dmg; rig.body.vy -= kick; tellDriver({ t: 'hurt', dmg, kick }); }
-      if (m && inPath(m.rig.body.x)) Net.send({ t: 'hurt', dmg, kick });
-      if (ally?.hp > 0 && inPath(ally.rig.body.x)) { ally.hp -= dmg; ally.rig.body.vy -= kick; }
+      k.blast = { t: 0, move: k.move, x: k.x, dir: k.dir, done: {} };
       return true;
     }
     k.rest = (k.rest ?? 2) - dt;
@@ -6730,25 +6911,26 @@ const GameEngine = (() => {
   }
 
   function yetiAct(k, act) {
-    Object.assign(k, { act, actAt: performance.now(), struck: false, moving: false });
+    Object.assign(k, { act, actAt: performance.now(), struck: false, moving: false, dir: k.face });
     YetiArt.voice(YETI[act][3]);
     if (co && co.host) Net.send({ t: 'yeti', id: k.id, act });
   }
   function yetiTurn(k, dt, gap, face, speed) {
     k.y = Terrain.y(k.x) - k.h / 2;
     if (k.act) {
+      face = k.face = k.dir;
       const [dmg, reach, at] = YETI[k.act], p = (performance.now() - k.actAt) / 1000 / YetiArt.DUR[k.act];
       if (!k.struck && p >= at && k.act === 'Lempar bola') {
         k.struck = true;
         throwBalls(k, face, gap);
-      } else if (!k.struck && p >= at && dmg) {
-        k.struck = true;
-        const inReach = (body) => { const d = (body.x - k.x) * face; return d > -6 && d < reach; }, hit = dmg * threat(), m = friend();
-        const freeze = k.act === 'Napas beku' ? CHILL : 0;
-        if (inReach(rig.body)) { hp -= hit; rig.body.vy -= 6; if (freeze) chillOut(freeze); tellDriver({ t: 'hurt', dmg: hit, kick: 6, freeze }); }
-        if (m && inReach(m.rig.body)) Net.send({ t: 'hurt', dmg: hit, kick: 6, freeze });
-        if (ally?.hp > 0 && inReach(ally.rig.body)) hurtAlly(hit, freeze);
-        YetiArt.voice(k.act === 'Napas beku' ? 'grunt' : 'crash');
+      } else if (dmg) {
+        const slam = k.act === 'Hantam es', q = Math.max(0, Math.min(1, slam ? (p - .46) / .26 : (p - .28) / .24)), grow = q * q * (3 - 2 * q);
+        const front = q > 0 ? ((slam ? 110 : 92) + (slam ? 450 : 360) * grow) * k.h / 280 : 0;   // ujung efek yang terlihat
+        const done = k.struck || (k.struck = {}), hit = dmg * threat(), m = friend(), freeze = slam ? 0 : CHILL;
+        const strike = (who, body, apply) => { const d = (body.x - k.x) * face; if (!done[who] && front && d > -6 && d < reach && d <= front) { done[who] = true; apply(); YetiArt.voice(slam ? 'crash' : 'grunt'); } };
+        strike('me', rig.body, () => { hp -= hit; rig.body.vy -= 6; if (freeze) chillOut(freeze); tellDriver({ t: 'hurt', dmg: hit, kick: 6, freeze }); });
+        if (m) strike('friend', m.rig.body, () => Net.send({ t: 'hurt', dmg: hit, kick: 6, freeze }));
+        if (ally?.hp > 0) strike('ai', ally.rig.body, () => hurtAlly(hit, freeze));
       }
       if (p >= 1) { k.act = null; k.rest = k.mad ? 1 : 2.2; }
       return;
@@ -6785,11 +6967,21 @@ const GameEngine = (() => {
     if (crossed && (k.act === 'claw' || k.act === 'nuke')) bossFx('land', k);
     // Each attack hurts each player once.
     const strike = (who, x, half, remote) => {
+      const burnKey = who + 'Fire';
+      if (k.act === 'breath' && k.at > at && k.at >= (k.struck[burnKey] || 0)) {
+        const end = k.from + (k.aimX - k.from) * Math.min(1, (k.at - at) / 2.4);
+        if (x + half > Math.min(k.from, end) && x - half < Math.max(k.from, end)) {
+          k.struck[burnKey] = k.at + .5;
+          const dmg = 5 * threat();
+          if (who === 'ai') irradiate(ally.glow ||= { rad: 0, rate: 0 }, dmg);
+          else if (remote) Net.send({ t: 'hurt', dmg, rad: true }); else { irradiate(glow, dmg); tellDriver({ t: 'hurt', dmg, rad: true }); }
+        }
+      }
       if (k.struck[who]) return;
       const ahead = (x - k.x) * k.dir, near = ahead - half - k.w / 2;
       let hit = false;
       if (k.act === 'claw') hit = crossed && ahead > 0 && near <= 7;
-      else if (k.act === 'stomp') hit = crossed && ahead > 0 && near <= 20;
+      else if (k.act === 'stomp') hit = k.at > at && ahead > 0 && near <= 20 && ahead - half <= (k.at - at) * (k.w / 2 + 23) / .8;
       else if (k.act === 'breath') hit = k.at > at && k.at < 4.8 && Math.abs(k.from + (k.aimX - k.from) * Math.min(1, (k.at - at) / 2.4) - x) < half + 1;
       else hit = k.at > at && Math.abs(x - k.x) - half <= Math.min(45, (k.at - at) * 30);
       if (!hit) return;
@@ -7307,7 +7499,7 @@ const GameEngine = (() => {
     else if (msg.t === 'wipe') { if (co.seats[msg.f || 0]?.role === 'gunner') return; if (waiting) { wipe(); comeBack('Both of you are out. Back to the start'); } else wipe(); }
     else if (msg.t === 'flip') { const m = friend(); if (co.seats[msg.f || 0]?.team === co.team) mirrorRig(rig); else if (m) mirrorRig(m.rig); }
     else if (msg.t === 'yeti') { const k = crates.find((o) => o.id === msg.id); if (k) { Object.assign(k, { act: msg.act, actAt: performance.now() }); setTimeout(() => { if (k.act === msg.act) k.act = null; }, YetiArt.DUR[msg.act] * 1000); } }
-    else if (msg.t === 'boss') Weapons.boss(msg.move, msg.x, msg.y, msg.dir, msg.kind);
+    else if (msg.t === 'boss') Weapons.boss(msg.move, msg.x, msg.y, msg.dir, msg.kind, crates.find((o) => o.id === msg.id));
     else if (msg.t === 'dig') Terrain.crater(msg.x, msg.r, true);
     else if (msg.t === 'take') { co.taken.add(msg.id); heals = heals.filter((h) => h.id !== msg.id); }
     else if (msg.t === 'gone') {
@@ -7406,7 +7598,7 @@ const GameEngine = (() => {
     const walls = [];
     for (const k of crates) {
       if (k.kind === 'godzilla') k.shield = shieldUp(k);
-      if (rig.arena === k.id && k.hp > 0) walls.push(k.home - WALL_BACK - span(rig), k.home + WALL_FRONT + span(rig));
+      if (rig.arena === k.id && k.hp > 0) walls.push([k.home - WALL_BACK - span(rig), k.kind], [k.home + WALL_FRONT + span(rig), k.kind]);
     }
     SceneRenderer.draw({ cam, rig, crates: booms.length ? crates.concat(booms.map((o) => ({ ...o.k, hp: o.k.max, x: o.x + Math.random() * .24 - .12 }))) : crates, spikes, wrecks, heals, pools, balls, sick: poison > 0 || glow.rad > 0, fires, lowHp: hp < maxHp() * .3, paper, paths: paths(), checkpoint, walls, rope: rope(), says: co ? [[rig, Chat.bubble('me'), 11], ...(co.mate ? [[co.mate.rig, Chat.bubble('friend'), 16]] : [])] : [], dead: dying > 0, mate: friend() ? (friend().out || friend().life <= 0 ? null : Object.assign(friend(), { name: co.mateName || team?.name || 'Friend' })) : (ally?.hp > 0 ? { rig: ally.rig, life: ally.hp / maxHp() } : null) });
     if (Settings.info && now - hudAt > 100) { hudAt = now; input.hud(hud()); }
@@ -8063,9 +8255,11 @@ const GarageScreen = (() => {
   function showPeople() {
     const guest = team && !team.host;
     byId('people').querySelector('ul').replaceChildren(...players.map((p) => {
-      const row = document.createElement('li'), name = document.createElement('span');
+      const row = document.createElement('li'), face = document.createElement('em'), name = document.createElement('span');
+      face.textContent = [...p.name.trim()][0]?.toUpperCase() || '?';
+      if (p.id === uid) row.className = 'me';
       name.textContent = p.id === uid ? `${p.name} (you)` : p.name;
-      row.append(name);
+      row.append(face, name);
       if (p.id !== uid && !guest) {
         const button = document.createElement('button');
         button.textContent = 'Invite';
